@@ -1,0 +1,219 @@
+'use strict';
+
+const groups = {
+  'Towers & Units': ['towers', 'units'],
+  'Enemies & Bosses': ['enemies', 'bosses'],
+  'Gameplay': ['maps', 'gamemodes', 'waves', 'modifiers'],
+  'Progression': ['mastery', 'skins', 'cores', 'achievements'],
+};
+const icons = {
+  towers: 'tower', units: 'units', enemies: 'enemy', bosses: 'boss',
+  maps: 'maps', gamemodes: 'gamemodes', waves: 'wave', modifiers: 'modifiers',
+  mastery: 'mastery', skins: 'skins', cores: 'core', achievements: 'achievements',
+  journal: 'journal',
+};
+const categories = Object.values(groups).flat();
+const sections = [...categories, 'journal'];
+const $ = selector => document.querySelector(selector);
+const $$ = selector => document.querySelectorAll(selector);
+const input = $('#query');
+const results = $('#results');
+
+function label(id) {
+  return id[0].toUpperCase() + id.slice(1);
+}
+
+function titleWithIcon(id) {
+  return '<img src="assets/ui/' + icons[id] + '.png" alt="">' + label(id);
+}
+
+function link(id) {
+  return '<a href="#' + id + '">' + titleWithIcon(id) + '</a>';
+}
+
+function buildNavigation() {
+  const menus = Object.entries(groups).map(([group, ids]) => {
+    const menuID = 'menu-' + ids[0];
+    return '<div class="dropdown">' +
+      '<button type="button" aria-expanded="false" aria-controls="' + menuID + '">' +
+        group + '<svg class="chevron" aria-hidden="true"><use href="#down"/></svg>' +
+      '</button>' +
+      '<div class="popup" id="' + menuID + '" hidden>' + ids.map(link).join('') + '</div>' +
+    '</div>';
+  });
+  $('#nav').innerHTML = '<a href="#home">Main Page</a>' + menus.join('') + '<a href="#journal">Journal</a>';
+
+  const topics = ['units', 'enemies', 'mastery', 'maps', 'skins', 'gamemodes', 'cores', 'waves', 'achievements', 'modifiers'];
+  $('.topics').innerHTML = topics.map(link).join('');
+  $('#directory').innerHTML = [...categories].sort().map(link).join('');
+}
+
+function readHistory() {
+  try {
+    return (localStorage.getItem('tde.recent') || '').split(',').filter(id => sections.includes(id));
+  } catch {
+    return [];
+  }
+}
+let recent = readHistory();
+
+function showRecent(item) {
+  if (item) {
+    recent = [item, ...recent.filter(id => id !== item)].slice(0, 6);
+    try {
+      localStorage.setItem('tde.recent', recent.join(','));
+    } catch {
+      // The list remains available in memory if storage is disabled.
+    }
+  }
+  $('#recent').innerHTML = recent.length ? recent.map(link).join('') : '<p>No recent pages.</p>';
+}
+
+function setMenu(toggle, open) {
+  toggle.setAttribute('aria-expanded', open);
+  const target = document.getElementById(toggle.getAttribute('aria-controls'));
+  if (toggle.id === 'mobile') {
+    target.classList.toggle('open', open);
+    $('#mobile use').setAttribute('href', open ? '#close' : '#bars');
+  } else {
+    target.hidden = !open;
+  }
+}
+
+function dismissMenus(keepNav = false) {
+  $$('header button[aria-expanded="true"]').forEach(toggle => {
+    if (keepNav && toggle.id === 'mobile') return;
+    setMenu(toggle, false);
+  });
+}
+
+$('header').addEventListener('click', event => {
+  const toggle = event.target.closest('button[aria-controls]');
+  if (toggle) {
+    const open = toggle.getAttribute('aria-expanded') === 'false';
+    dismissMenus(!!toggle.closest('nav'));
+    setMenu(toggle, open);
+  }
+});
+window.matchMedia('(max-width: 860px)').addEventListener('change', () => dismissMenus());
+
+let active = -1;
+function closeSearch() {
+  $('#matches').hidden = true;
+  input.setAttribute('aria-expanded', 'false');
+  input.removeAttribute('aria-activedescendant');
+  active = -1;
+}
+function resetSearch() {
+  closeSearch();
+  input.value = '';
+  $('#clear').hidden = true;
+}
+function search() {
+  const query = input.value.toLowerCase().trim();
+  $('#clear').hidden = !input.value;
+  closeSearch();
+  if (!query) return;
+  const matches = sections.filter(id => id.includes(query));
+  results.innerHTML = matches.map(id =>
+    '<a role="option" aria-selected="false" tabindex="-1" id="match-' + id +
+    '" href="#' + id + '">' + titleWithIcon(id) + '</a>'
+  ).join('');
+  $('.no-results').hidden = matches.length > 0;
+  $('#matches').hidden = false;
+  input.setAttribute('aria-expanded', 'true');
+}
+input.addEventListener('input', search);
+input.addEventListener('focus', search);
+input.addEventListener('click', search);
+input.addEventListener('keydown', event => {
+  const count = results.childElementCount;
+  if ($('#matches').hidden || !count || !['ArrowUp', 'ArrowDown'].includes(event.key)) return;
+  event.preventDefault();
+  const next = event.key === 'ArrowDown' ? active + 1 : (active < 0 ? -1 : active - 1);
+  active = (next + count) % count;
+  const option = results.children[active];
+  for (const el of results.children) el.setAttribute('aria-selected', option === el);
+  input.setAttribute('aria-activedescendant', option.id);
+  option.scrollIntoView({ block: 'nearest' });
+});
+$('.finder').addEventListener('submit', event => {
+  event.preventDefault();
+  if (!input.value.trim()) {
+    input.focus();
+    return;
+  }
+  if ($('#matches').hidden) search();
+  const chosen = results.children[Math.max(active, 0)];
+  if (chosen) chosen.click();
+  else input.focus();
+});
+$('#clear').addEventListener('click', () => { resetSearch(); input.focus(); });
+
+document.addEventListener('keydown', event => {
+  if (event.key === '/' && !event.ctrlKey && !event.metaKey && !event.altKey && event.target !== input) {
+    event.preventDefault();
+    input.focus();
+    input.select();
+  }
+  if (event.key === 'Escape') {
+    event.preventDefault();
+    const open = $('.dropdown [aria-expanded="true"]') || $('#mobile[aria-expanded="true"]');
+    if (open) {
+      setMenu(open, false);
+      open.focus();
+    } else {
+      resetSearch();
+      input.blur();
+    }
+  }
+});
+
+function dismissOutside(event) {
+  if (!event.target.closest('.finder')) closeSearch();
+  if (!event.target.closest('#nav, #mobile, .history')) dismissMenus();
+}
+document.addEventListener('pointerdown', dismissOutside);
+document.addEventListener('focusin', dismissOutside);
+
+function renderPage(move = true) {
+  const hash = location.hash.slice(1);
+  const item = sections.includes(hash) ? hash : null;
+  const directory = hash === 'categories';
+  const home = !item && !directory;
+  dismissMenus();
+  resetSearch();
+  $('#index').hidden = !home;
+  $('#directory').hidden = !directory;
+  $('#section').hidden = !item;
+  $('.crumbs').hidden = home;
+  $('.crumbs span').hidden = $('.crumbs a:last-child').hidden = directory || item === 'journal';
+  $('.switch').hidden = !home;
+  const heading = item ? label(item) : directory ? 'All Categories' : 'Explore';
+  $('h1').innerHTML = item ? titleWithIcon(item) : heading;
+  document.title = (home ? '' : heading + ' · ') + 'Tower Defense Elite Wiki';
+  showRecent(item);
+  $$('[aria-current]').forEach(el => el.removeAttribute('aria-current'));
+  const current = item || (home ? 'home' : 'categories');
+  $$('header a[href="#' + current + '"]').forEach(el => el.setAttribute('aria-current', 'page'));
+  if (move) {
+    $('h1').focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }
+}
+
+document.addEventListener('click', event => {
+  const anchor = event.target.closest('a[href^="#"]');
+  if (!anchor || event.ctrlKey || event.shiftKey || event.altKey || event.metaKey) return;
+  if (anchor.hash === '#top') {
+    event.preventDefault();
+    window.scrollTo(0, 0);
+    $('.brand').focus({ preventScroll: true });
+  } else if (anchor.hash === location.hash) {
+    event.preventDefault();
+    renderPage();
+  }
+});
+window.addEventListener('hashchange', () => renderPage());
+buildNavigation();
+renderPage(false);
