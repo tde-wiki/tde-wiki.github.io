@@ -13,18 +13,21 @@ const icons = {
   journal: 'journal',
 };
 const categories = Object.values(groups).flat();
-const sections = [...categories, 'journal'];
+const towerPages = new Map(towerList.map(tower => ['towers/' + tower.id, tower]));
+const sections = [...categories, 'journal', ...towerPages.keys()];
 const $ = selector => document.querySelector(selector);
 const $$ = selector => document.querySelectorAll(selector);
 const input = $('#query');
 const results = $('#results');
 
 function label(id) {
+  if (towerPages.has(id)) return towerPages.get(id).name;
   return id[0].toUpperCase() + id.slice(1);
 }
 
 function titleWithIcon(id) {
-  return '<img src="assets/ui/' + icons[id] + '.png" alt="">' + label(id);
+  const image = towerPages.get(id)?.image || 'assets/ui/' + icons[id] + '.png';
+  return '<img src="' + image + '" alt="">' + label(id);
 }
 
 function link(id) {
@@ -114,7 +117,7 @@ function search() {
   $('#clear').hidden = !input.value;
   closeSearch();
   if (!query) return;
-  const matches = sections.filter(id => id.includes(query));
+  const matches = sections.filter(id => label(id).toLowerCase().includes(query));
   results.innerHTML = matches.map(id =>
     '<a role="option" aria-selected="false" tabindex="-1" id="match-' + id +
     '" href="#' + id + '">' + titleWithIcon(id) + '</a>'
@@ -177,7 +180,8 @@ document.addEventListener('pointerdown', dismissOutside);
 document.addEventListener('focusin', dismissOutside);
 
 function renderPage(move = true) {
-  const hash = location.hash.slice(1);
+  const pathB = location.hash === '#towers/orbital-striker/b';
+  const hash = pathB ? 'towers/orbital-striker' : location.hash.slice(1);
   const item = sections.includes(hash) ? hash : null;
   const directory = hash === 'categories';
   const home = !item && !directory;
@@ -185,16 +189,25 @@ function renderPage(move = true) {
   resetSearch();
   $('#index').hidden = !home;
   $('#directory').hidden = !directory;
-  $('#section').hidden = !item;
+  const tower = towerPages.get(item);
+  const inTowers = item === 'towers' || !!tower;
+  $('#section').hidden = !item || inTowers;
+  const content = $('#tower-content');
+  content.hidden = !inTowers;
+  content.replaceChildren();
+  if (inTowers) renderTowers(content, tower, pathB);
+  const parent = $('.crumbs a:last-child');
+  parent.href = tower ? '#towers' : '#categories';
+  parent.textContent = tower ? 'Towers' : 'All Categories';
   $('.crumbs').hidden = home;
-  $('.crumbs span').hidden = $('.crumbs a:last-child').hidden = directory || item === 'journal';
+  $('.crumbs span').hidden = parent.hidden = directory || item === 'journal';
   $('.switch').hidden = !home;
   const heading = item ? label(item) : directory ? 'All Categories' : 'Explore';
-  $('h1').innerHTML = item ? titleWithIcon(item) : heading;
+  $('h1').innerHTML = item && !tower ? titleWithIcon(item) : heading;
   document.title = (home ? '' : heading + ' · ') + 'Tower Defense Elite Wiki';
   showRecent(item);
   $$('[aria-current]').forEach(el => el.removeAttribute('aria-current'));
-  const current = item || (home ? 'home' : 'categories');
+  const current = tower ? 'towers' : item || (home ? 'home' : 'categories');
   $$('header a[href="#' + current + '"]').forEach(el => el.setAttribute('aria-current', 'page'));
   if (move) {
     $('h1').focus({ preventScroll: true });

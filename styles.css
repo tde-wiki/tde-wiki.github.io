@@ -57,7 +57,7 @@ svg {
 [aria-expanded="true"] .chevron { transform: rotate(180deg) }
 
 /* Header */
-header { position: relative; z-index: 1 }
+header { position: relative; z-index: 3 }
 .masthead, .navbar, nav, nav > a, .search-bar, .heading, footer {
   display: flex;
   align-items: center;
@@ -192,8 +192,8 @@ h1 img { width: 39px }
   filter: blur(28px) brightness(.54);
 }
 .squad::before { background-image: url(assets/towers/cryotech.png); background-position: left 39% }
-.boss::before { background-image: url(assets/bosses/ashen-reaper.png); background-position: center 31% }
-.boss img { height: 117%; bottom: -9% }
+.boss::before { background-image: url(assets/ui/boss.png); background-position: center 31% }
+.boss img { height: 76%; bottom: 12% }
 .squad .left { left: 19%; height: 100%; bottom: -5% }
 .squad .right { left: 80%; height: 100%; bottom: -5% }
 .squad .fourth { height: 112%; bottom: -9%; left: 63% }

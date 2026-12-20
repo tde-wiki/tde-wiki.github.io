@@ -8,6 +8,9 @@
   <title>Tower Defense Elite Wiki</title>
   <link rel="icon" type="image/png" href="assets/logo.png">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="towers.css">
+  <script defer src="tower-data.js"></script>
+  <script defer src="towers.js"></script>
   <script defer src="wiki.js"></script>
 </head>
 <body>
@@ -36,7 +39,7 @@
         </div>
         <div class="popup" id="matches" hidden>
           <div id="results" role="listbox" aria-label="Search results"></div>
-          <p class="no-results" role="status" hidden>No matching sections.</p>
+          <p class="no-results" role="status" hidden>No matching pages.</p>
         </div>
       </form>
       <div class="dropdown history">
@@ -82,7 +85,7 @@
           <span class="caption"><img src="assets/ui/tower.png" alt="">Towers</span>
         </a>
         <a href="#bosses">
-          <span class="picture boss" aria-hidden="true"><img src="assets/bosses/ashen-reaper.png" alt=""></span>
+          <span class="picture boss" aria-hidden="true"><img src="assets/ui/boss.png" alt=""></span>
           <span class="caption"><img src="assets/ui/boss.png" alt="">Bosses</span>
         </a>
 
@@ -90,6 +93,7 @@
       <div class="topics"></div>
     </div>
     <div id="directory" hidden></div>
+    <div id="tower-content" hidden></div>
     <section id="section" hidden>
       <h2>Articles</h2>
       <p>There are no articles in this section yet.</p>
