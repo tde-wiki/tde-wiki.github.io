@@ -3,6 +3,8 @@
 const towerList = [
   {
     "id": "striker",
+    "category": "Starter",
+    "tokens": 0,
     "name": "Striker",
     "image": "assets/towers/striker.png",
     "role": "Single target",
@@ -26,6 +28,8 @@ const towerList = [
   },
   {
     "id": "survivalist",
+    "category": "Starter",
+    "tokens": 200,
     "name": "Survivalist",
     "image": "assets/towers/survivalist.png",
     "role": "Melee",
@@ -55,6 +59,8 @@ const towerList = [
   },
   {
     "id": "anarchist",
+    "category": "Starter",
+    "tokens": 500,
     "name": "Anarchist",
     "image": "assets/towers/anarchist.png",
     "role": "Burn damage",
@@ -93,6 +99,8 @@ const towerList = [
   },
   {
     "id": "cryotech",
+    "category": "Intermediate",
+    "tokens": 1000,
     "name": "Cryotech",
     "image": "assets/towers/cryotech.png",
     "role": "Chill and freeze",
@@ -123,6 +131,8 @@ const towerList = [
   },
   {
     "id": "assault-outpost",
+    "category": "Elite",
+    "tokens": 75000,
     "name": "Assault Outpost",
     "image": "assets/towers/assault-outpost.png",
     "role": "Unit spawning",
@@ -166,6 +176,8 @@ const towerList = [
   },
   {
     "id": "factory",
+    "category": "Intermediate",
+    "tokens": 3000,
     "name": "Factory",
     "image": "assets/ui/cash.png",
     "role": "Income",
@@ -191,11 +203,11 @@ const towerList = [
   },
   {
     "id": "orbital-striker",
+    "category": "Unreleased",
     "name": "Orbital Striker",
     "image": "assets/ui/laser.png",
     "role": "Branching upgrades",
     "description": "Both paths share levels 1–3. Path A switches to laser shots and strengthens the damage buff. Path B keeps bullet fire and adds a pulsing beam.",
-    "unreleased": true,
     "levels": ["1", "2", "3", "4A", "5A", "6A", "4B", "5B", "6B"],
     "groups": {
       "Attack": {
@@ -235,11 +247,11 @@ const towerList = [
   },
   {
     "id": "ashen-reaper",
+    "category": "Admin Only",
     "name": "The Ashen Reaper",
     "image": "assets/towers/ashen-reaper.png",
     "role": "Splash damage",
     "description": "The Ashen Reaper damages enemies around its target. Its splash range increases at every level. The listed placement limit is 6.",
-    "unreleased": true,
     "levels": ["1", "2", "3", "4", "5"],
     "groups": {
       "Attack": {
