@@ -1,5 +1,13 @@
 'use strict';
 
+// Start with scheduled enemies and follow summons and transformations recursively.
+const scheduledNames = new Set(modeList.flatMap(mode =>
+  mode.waves.flatMap(wave => wave.groups.map(group => group.name))));
+for (const name of scheduledNames) {
+  const enemy = enemyCatalog.find(entry => entry.name === name);
+  for (const related of enemy.related || []) scheduledNames.add(related);
+}
+const enemyList = enemyCatalog.filter(enemy => scheduledNames.has(enemy.name));
 const enemyByName = new Map(enemyList.map(enemy => [enemy.name, enemy]));
 const encounterPages = new Map([
   ...enemyList.map(e => ['enemies/' + e.id, e]),

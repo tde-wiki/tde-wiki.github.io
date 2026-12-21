@@ -2,6 +2,7 @@
 const { chromium } = require('playwright');
 const fs = require('node:fs');
 const path = require('node:path');
+const { createHash } = require('node:crypto');
 const origin = 'https://tde-wiki.github.io';
 
 async function build(browser) {
@@ -16,7 +17,15 @@ async function build(browser) {
   await page.goto(origin);
   if (errors.length) throw Error(errors.join('\n'));
 
-  const pages = await page.evaluate(() => {
+  // Give changed scripts fresh URLs so cached data cannot overwrite newer article HTML.
+  const scripts = await page.locator('script[src]').evaluateAll(nodes => nodes.map(n => new URL(n.src).pathname));
+  const versions = Object.fromEntries(scripts.map(src => [src,
+    createHash('sha256').update(fs.readFileSync(path.join(__dirname, src))).digest('hex').slice(0, 12)]));
+  const pages = await page.evaluate(versions => {
+    for (const script of document.querySelectorAll('script[src]')) {
+      const src = new URL(script.src).pathname;
+      script.setAttribute('src', src + '?v=' + versions[src]);
+    }
     const paths = new Set(['/', '/categories/', ...sections.map(id => '/' + id + '/')]);
     const pages = [];
     // Follow rendered links too, including wave schedules, galleries and upgrade paths.
@@ -50,8 +59,15 @@ async function build(browser) {
       if (url !== '/' && !html.querySelector('#index').hidden) throw Error('Unknown page ' + url);
       pages.push({ url, index: index && canonical === location.href, html: '<!doctype html>\n' + html.outerHTML + '\n' });
     }
+    for (const enemy of enemyCatalog) {
+      if (enemyByName.has(enemy.name)) continue;
+      pages.push({ url: '/enemies/' + enemy.id + '/', index: false,
+        html: '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Enemies · Tower Defense Elite Wiki</title>' +
+          '<meta name="robots" content="noindex,follow"><meta http-equiv="refresh" content="0;url=/enemies/">' +
+          '</head><body><a href="/enemies/">Enemies</a></body></html>\n' });
+    }
     return pages;
-  });
+  }, versions);
   if (errors.length) throw Error(errors.join('\n'));
   const sitemap = [];
   for (const page of pages) {

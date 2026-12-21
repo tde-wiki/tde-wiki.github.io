@@ -33,21 +33,22 @@ function towerProfile(tower, indices, pathB) {
     portrait(tower) + '<span>View gallery <svg aria-hidden="true"><use href="#external"/></svg></span></a>' +
     '<p class="tower-role"><strong>' + tower.category + '</strong> · ' + tower.role + '</p>' +
     '<dl>' + unlock + '<div><dt>Placement</dt><dd>' + formatStat('Price', Price[0]) + '</dd></div>' +
+    (tower.limit ? '<div><dt>Placement limit</dt><dd>' + tower.limit + '</dd></div>' : '') +
     '<div><dt>Max level</dt><dd>' + tower.levels[last] + '</dd></div>' +
     '<div><dt>Total cost</dt><dd>' + formatStat('Total spent', total[last]) + '</dd></div></dl></aside>';
 }
 
 const levelStats = {
-  anarchist: ['Minimum DPS', 'Maximum DPS', 'Range', 'Cooldown', 'Burn stacks', 'Bomb count'],
+  anarchist: ['Burn DPS', 'Stacked burn DPS', 'Range', 'Cooldown', 'Burn stacks', 'Bomb count'],
   factory: ['Cash per wave', 'Total payback', 'HP', 'Range', 'Bonus per tower', 'Maximum bonus'],
-  'assault-outpost': ['HP', 'Cooldown', 'Spawn gap', 'Cycle duration', 'Unit HP per cycle', 'Unit HP per second'],
+  'assault-outpost': ['HP', 'Range', 'Spawn gap', 'Cycle duration', 'Unit HP per cycle', 'Unit HP per second'],
   'orbital-striker': ['Damage', 'Cooldown', 'Range', 'Shot DPS', 'HP', 'Shot type'],
   'ashen-reaper': ['Damage', 'Cooldown', 'Range', 'DPS', 'HP', 'Splash range'],
   cryotech: ['Damage', 'Cooldown or aim', 'Range', 'DPS', 'HP', 'Chill per hit'],
 };
 
 function levelSummary(tower, indices, position) {
-  const stats = Object.assign({}, ...Object.values(tower.groups));
+  const stats = towerStats(tower);
   const index = indices[position];
   const previous = indices[position - 1];
   const fields = levelStats[tower.id] || ['Damage', 'Cooldown', 'Range', 'DPS', 'HP', 'Detection'];
@@ -84,23 +85,33 @@ function upgradePanel(tower, indices, pathB) {
 }
 
 function towerArticle(root, tower, pathB) {
-  const { levels, groups, units } = tower;
+  const { levels, groups, mastery } = tower;
   const indices = levels.map((_, i) => i).filter(i => !levels[i].endsWith(pathB ? 'A' : 'B'));
   const intro = '<div class="article-lead" data-category="' + tower.category + '">' +
     towerProfile(tower, indices, pathB) + '<div class="article-body"><h2>Overview</h2>' +
-    '<p>' + tower.description + '</p>' + upgradePanel(tower, indices, pathB) + '</div></div>';
-  let tables = Object.entries(groups).map(([title, rows]) =>
-    statTable(title, levels, rows, indices)).join('');
-  if (units) {
-    tables += '<h2>Unit stats</h2><p class="scroll-hint">Scroll sideways to see all six units.</p>' +
-      statTable('Unit', units.names, units.stats, units.names.map((_, i) => i), true);
+    '<p><em>“' + tower.gameDescription + '”</em></p><p>' + tower.description + '</p>' +
+    upgradePanel(tower, indices, pathB) + '</div></div>';
+  let tables = Object.entries(groups).map(([title, rows]) => {
+    let note = '';
+    if (title === 'Units per cycle') note = '<p class="table-note">The first unit of each type starts two seconds after the previous type. Repeated units are spaced evenly within the cycle. HP totals exclude shields and Vanguard.</p>';
+    if (title === 'Humvee') note = '<h2>Unit stats by outpost level</h2>';
+    if (title === 'Vanguard') note = '<h2>Direct control</h2><p>At level 6, press F to buy a Vanguard or take control of this outpost’s existing Vanguard.</p>';
+    return note + statTable(title, levels, rows, indices);
+  }).join('');
+  if (tower.id === 'anarchist') {
+    tables += '<p class="table-note">Burn DPS assumes one active stack. Stacked burn DPS uses the maximum number of stacks. Bomb damage is listed separately.</p>';
   }
   if (tower.id === 'factory') {
     tables += '<p class="table-note">Total payback counts the waves needed to recover all costs at the current income rate. ' +
-      'Upgrade payback uses only the extra income from that upgrade. Both round up to full waves.</p>';
+      'Upgrade payback uses only the extra income from that upgrade. Both exclude placement bonuses and round up to full waves.</p>';
   }
   if (levels.includes('4B')) {
-    tables += '<p class="table-note">Shot DPS covers regular attacks. Cost per DPS includes the average contribution from buffs or the beam.</p>';
+    tables += '<p class="table-note">Shot DPS covers regular attacks. Average DPS estimates assume continuous fire against one target. Cost per DPS includes the average contribution from Overcharge or the beam.</p>';
+  }
+  if (mastery) {
+    tables += '<h2>Mastery</h2><p>The first upgrade costs ' + mastery.start.Modules + ' Modules and ' +
+      mastery.start.Tokens + ' Tokens. Each row shows the total bonus earned during that stage.</p>' +
+      guideTable('Mastery', ['Levels', 'Stat', 'Stage bonus'], mastery.stages);
   }
   root.innerHTML = intro + '<h2 class="full-heading">Level stats</h2>' +
     '<p class="scroll-hint">Scroll sideways to compare levels. The tables move together.</p>' + tables +
@@ -196,7 +207,7 @@ function renderTowers(root, tower, pathB, gallery = false) {
     else galleryIndex(root);
   } else if (tower) {
     towerArticle(root, tower, pathB);
-    root.insertAdjacentHTML('beforeend', '<p class="balance-note">Balance table · December 20, 2026. In-game values may vary. A dash means no value is listed.</p>');
+    root.insertAdjacentHTML('beforeend', '<p class="balance-note">Core Game · December 21, 2026. Level stats exclude Mastery and external buffs. A dash means no value is listed.</p>');
   } else {
     towerIndex(root);
   }

@@ -1,6 +1,6 @@
 'use strict';
 
-const statNumber = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 });
+const statNumber = new Intl.NumberFormat('en-US', { maximumFractionDigits: 3 });
 const statIcons = [
   [/price|total spent|cost per/i, 'price'],
   [/payback|per wave|bonus per tower|maximum bonus/i, 'cash'],
@@ -70,8 +70,15 @@ function towerCategory(category) {
 
 const columns = ['Tower', 'Total spent', 'Damage', 'Cooldown', 'Range', 'HP', 'DPS'];
 
+function towerStats(tower) {
+  const groups = tower.groups;
+  // A deployment table is followed by per-unit rows with their own HP, prices and cooldowns.
+  return groups.Deployment ? { ...groups.Deployment, ...groups.Upgrades } :
+    Object.assign({}, ...Object.values(groups));
+}
+
 function overviewRow(tower, i) {
-  const stats = Object.assign({}, ...Object.values(tower.groups));
+  const stats = towerStats(tower);
   const get = key => formatStat(key, stats[key]?.[i]);
   const level = tower.levels[i];
   const branch = level.match(/[AB]$/)?.[0];
@@ -81,10 +88,10 @@ function overviewRow(tower, i) {
   if (stats['Cash per wave']) subtitle = get('Cash per wave') + ' per wave';
   if (stats['Unit HP per cycle']) subtitle = get('Unit HP per cycle') + ' unit HP per cycle';
   if (stats['Shot DPS']) subtitle = get('Shot type') + ' · Shot DPS only';
-  const dps = stats['Minimum DPS'] ? get('Minimum DPS') + '–' + get('Maximum DPS') :
+  const dps = stats['Burn DPS'] ? get('Burn DPS') + (stats['Burn DPS'][i] === stats['Stacked burn DPS'][i] ? '' : '–' + get('Stacked burn DPS')) :
     get(stats['Shot DPS'] ? 'Shot DPS' : 'DPS');
   const values = [get('Total spent'), get('Damage'), get(stats['Cooldown or aim'] ?
-    'Cooldown or aim' : 'Cooldown'), get('Range'), get('HP'), dps];
+    'Cooldown or aim' : stats['Cycle duration'] ? 'Cycle duration' : 'Cooldown'), get('Range'), get('HP'), dps];
   return '<tr><th scope="row"><a href="' + href + '">' + portrait(tower) +
     '<span>' + tower.name + suffix + '<small>' + subtitle + '</small></span></a></th>' +
     values.map((value, j) => '<td data-label="' + columns[j + 1] + '">' + value + '</td>').join('') + '</tr>';
@@ -120,7 +127,7 @@ function towerIndex(root) {
     buttons.forEach(button => button.setAttribute('aria-pressed', button.textContent === comparisonMode));
     root.querySelector('.comparison-body').innerHTML = comparison(
       towerList.filter(t => t.tokens != null), 'Shop towers', max) +
-      '<p class="table-note">Total spent includes placement and upgrades. Anarchist shows minimum and maximum DPS.' +
+      '<p class="table-note">Total spent includes placement and upgrades. Anarchist shows burn DPS from one stack to the stack cap.' +
       (max ? ' Cryotech shows aim time in the cooldown column.' : '') + '</p>' +
       ['Unreleased', 'Admin Only'].map(category =>
         '<h3>' + category + '</h3>' + comparison(towerList.filter(t => t.category === category), category, max)

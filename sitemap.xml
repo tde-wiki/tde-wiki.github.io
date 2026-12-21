@@ -11,6 +11,7 @@
   <url><loc>https://tde-wiki.github.io/towers/survivalist/</loc></url>
   <url><loc>https://tde-wiki.github.io/towers/anarchist/</loc></url>
   <url><loc>https://tde-wiki.github.io/towers/cryotech/</loc></url>
+  <url><loc>https://tde-wiki.github.io/towers/sharpshooter/</loc></url>
   <url><loc>https://tde-wiki.github.io/towers/assault-outpost/</loc></url>
   <url><loc>https://tde-wiki.github.io/towers/factory/</loc></url>
   <url><loc>https://tde-wiki.github.io/towers/orbital-striker/</loc></url>
@@ -27,10 +28,8 @@
   <url><loc>https://tde-wiki.github.io/enemies/executioner/</loc></url>
   <url><loc>https://tde-wiki.github.io/enemies/faded/</loc></url>
   <url><loc>https://tde-wiki.github.io/enemies/flesh-cluster/</loc></url>
-  <url><loc>https://tde-wiki.github.io/enemies/frozen/</loc></url>
   <url><loc>https://tde-wiki.github.io/enemies/heavy/</loc></url>
   <url><loc>https://tde-wiki.github.io/enemies/hellspawn/</loc></url>
-  <url><loc>https://tde-wiki.github.io/enemies/iced/</loc></url>
   <url><loc>https://tde-wiki.github.io/enemies/imp/</loc></url>
   <url><loc>https://tde-wiki.github.io/enemies/ironclad/</loc></url>
   <url><loc>https://tde-wiki.github.io/enemies/leasher/</loc></url>
@@ -43,19 +42,15 @@
   <url><loc>https://tde-wiki.github.io/enemies/rock1/</loc></url>
   <url><loc>https://tde-wiki.github.io/enemies/rock2/</loc></url>
   <url><loc>https://tde-wiki.github.io/enemies/rock3/</loc></url>
-  <url><loc>https://tde-wiki.github.io/enemies/santa-executioner/</loc></url>
   <url><loc>https://tde-wiki.github.io/enemies/scavenger/</loc></url>
   <url><loc>https://tde-wiki.github.io/enemies/slinger/</loc></url>
-  <url><loc>https://tde-wiki.github.io/enemies/snowy/</loc></url>
   <url><loc>https://tde-wiki.github.io/enemies/spiky/</loc></url>
   <url><loc>https://tde-wiki.github.io/enemies/splatter/</loc></url>
   <url><loc>https://tde-wiki.github.io/enemies/swift/</loc></url>
   <url><loc>https://tde-wiki.github.io/enemies/the-bastion/</loc></url>
   <url><loc>https://tde-wiki.github.io/enemies/torcher/</loc></url>
-  <url><loc>https://tde-wiki.github.io/enemies/umbras-soul/</loc></url>
   <url><loc>https://tde-wiki.github.io/enemies/warden/</loc></url>
   <url><loc>https://tde-wiki.github.io/enemies/wasted/</loc></url>
-  <url><loc>https://tde-wiki.github.io/enemies/wendigo/</loc></url>
   <url><loc>https://tde-wiki.github.io/gamemodes/tutorial/</loc></url>
   <url><loc>https://tde-wiki.github.io/gamemodes/casual/</loc></url>
   <url><loc>https://tde-wiki.github.io/gamemodes/standard/</loc></url>

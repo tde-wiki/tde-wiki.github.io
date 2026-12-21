@@ -1,5 +1,5 @@
 // Player-facing stats from Core Game. Party rows list cash, tower limit, enemy HP factor and shared bonus factor.
-const enemyList = [
+const enemyCatalog = [
   {"id":"abwasted","name":"Abwasted","hp":350,"speed":3.35,"size":"Massive","cash":200,"journal":25,"damage":{"Collision":0.5,"Melee":0.25,"Bullet":-0.1,"Explosion":-0.1},"about":"Abwasted is a much tougher version of Wasted. It resists collisions and melee attacks but takes extra damage from bullets and explosions."},
   {"id":"alchemist","name":"Alchemist","hp":550,"speed":3.5,"size":"Normal","cash":800,"journal":35,"about":"Alchemist throws potions that heal, speed up or permanently conceal allies. It can heal itself below half health. Its potions leave puddles with a radius of 4.5 studs."},
   {"id":"brute","name":"Brute","hp":8000,"speed":3,"size":"Huge","cash":4000,"journal":50,"about":"Brute enters with a Leasher. The tether limits its movement until the Leasher dies, at which point Brute speeds up.","related":["Leasher"]},
