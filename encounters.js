@@ -265,6 +265,26 @@ function mapGuide() {
     ).join('') + '</div>');
 }
 
+function coreGuide() {
+  const cores = [
+    ['Starter', 'Common', 3, 'casual', 'Castle Crasher, One Man Army, Know Your Enemy',
+      [['striker', '4–12'], ['survivalist', '4–12'], ['anarchist', '4–12']]],
+    ['Intermediate', 'Common', 5, 'standard', 'Against the Odds, Back to Basics, On a Budget, Fortress, War of Attrition',
+      [['cryotech', '4–12'], ['factory', '4–12']]],
+    ['Overclocked', 'Rare', 7, null, 'Last Man Standing, Battle Tested',
+      [['factory', '8–18'], ['anarchist', '8–22'], ['assault-outpost', '8–22']]]
+  ];
+  return '<p>Cores contain tower Modules used for <a href="/mastery/">Mastery</a>. A single tower can receive Modules from more than one Core. For example, Factory Modules appear in both Intermediate and Overclocked Cores.</p>' +
+    titleBlock('Where to get Cores', guideTable('Core rewards', ['Core', 'Rarity', 'Victory', 'Daily reward'],
+      cores.map(([name, rarity, day, mode]) => [name, rarity, mode ? modeAnchor(modeList.find(m => m.id === mode)) : '—', 'Day ' + day])) +
+      '<p class="fine">Daily rewards become available 24 hours after each claim. After 48 hours without a claim, the cycle resets to day 1.</p>') +
+    cores.map(([name, , , , achievements, drops]) => titleBlock(name + ' Core',
+      '<p>Achievement rewards include this Core for completing ' + achievements + '.</p>' +
+      guideTable(name + ' Core drops', ['Tower', 'Modules per drop'], drops.map(([id, amount]) =>
+        ['<a href="/towers/' + id + '/">' + label('towers/' + id) + '</a>', amount])))).join('') +
+    '<p class="fine">The tables cover released towers. Orbital Striker is listed in the Overclocked Core configuration but remains unreleased.</p>';
+}
+
 function modifierGuide() {
   const modifiers = [
     ["Lifespan","Towers expire after 60 seconds. Selling them gives no cash.",44],
@@ -296,7 +316,8 @@ function modifierGuide() {
 function renderGuide(root, key, wave) {
   root.replaceChildren();
   const entry = encounterPages.get(key);
-  if (key === 'modifiers') root.innerHTML = modifierGuide();
+  if (key === 'cores') root.innerHTML = coreGuide();
+  else if (key === 'modifiers') root.innerHTML = modifierGuide();
   else if (key === 'maps') root.innerHTML = mapGuide();
   else if (key === 'mastery') root.innerHTML = masteryGuide();
   else if (key === 'units') root.innerHTML = unitGuide();
