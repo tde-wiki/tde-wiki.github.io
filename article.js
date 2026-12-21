@@ -2,10 +2,12 @@
 
 // Map each skin's level keys to local image paths, e.g. { '4A': 'assets/gallery/orbital-striker/default/4a.png' }.
 // The standalone tower artwork has no confirmed level and stays separate.
+const starterLevels = id => Object.fromEntries([1, 2, 3, 4, 5].map(level =>
+  [level, 'assets/gallery/' + id + '/default/' + level + '.png']));
 const skinRenders = {
-  striker: { Default: {} },
-  survivalist: { Default: {}, Elite: {} },
-  anarchist: { Default: {} },
+  striker: { Default: starterLevels('striker') },
+  survivalist: { Default: starterLevels('survivalist'), Elite: {} },
+  anarchist: { Default: starterLevels('anarchist') },
   cryotech: { Default: {} },
   factory: { Default: {} },
   'assault-outpost': { Default: {} },
@@ -113,7 +115,11 @@ function towerArticle(root, tower, pathB) {
     });
   }
   const levelButtons = root.querySelectorAll('.level-picker button');
+  const renders = skinRenders[tower.id]?.Default;
+  const model = root.querySelector('.portrait-link img');
+  if (renders?.[1]) model.src = renders[1];
   levelButtons.forEach((button, j) => button.addEventListener('click', () => {
+    model.src = renders?.[levels[indices[j]]] || tower.image;
     levelButtons.forEach(b => b.setAttribute('aria-pressed', b === button));
     root.querySelector('.level-readout').innerHTML = levelSummary(tower, indices, j);
   }));
