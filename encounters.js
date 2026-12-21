@@ -209,10 +209,39 @@ function modePage(root, mode, waveNumber) {
   });
 }
 
+function unitGuide() {
+  const { groups, levels } = towerList.find(tower => tower.id === 'assault-outpost');
+  const counts = groups['Units per cycle'];
+  const roster = levels.map((level, i) => {
+    const units = Object.keys(counts).filter(name => counts[name][i]);
+    return ['Lv. ' + level, groups.Deployment['Cycle duration'][i] + 's',
+      units.map(name => counts[name][i] + ' × ' + name).join('<br>'),
+      fmt(groups.Deployment['Unit HP per cycle'][i])];
+  });
+  const rows = Object.entries(counts).flatMap(([name, count]) =>
+    levels.flatMap((level, i) => {
+      if (!count[i]) return [];
+      const stats = groups[name];
+      const stat = key => formatStat(key, stats[key]?.[i]);
+      return [[name, level, stat('HP'), stat('Speed'), stat('Shot damage'), stat('Shot cooldown'), stat('Range')]];
+    }));
+  const v = groups.Vanguard;
+  const max = levels.length - 1;
+  return '<p><a href="/towers/assault-outpost/">Assault Outpost</a> sends vehicles and infantry along the path toward incoming enemies. The outpost level determines which units deploy and how strong they are.</p>' +
+    titleBlock('Deployment cycles', guideTable('Deployment cycles', ['Level', 'Cycle', 'Units deployed', 'Total HP'], roster) +
+      '<p class="fine">Each unit type starts two seconds after the previous type. Repeated units of the same type deploy at even intervals. Total HP excludes shields and Vanguard.</p>') +
+    titleBlock('Unit stats by outpost level', guideTable('Unit stats', ['Unit', 'Level', 'HP', 'Speed', 'Shot damage', 'Cooldown', 'Range'], rows) +
+      '<p class="fine">Shot damage covers the primary weapon. Both tanks also fire shells, and the Elite Tank adds rocket salvos. See <a href="/towers/assault-outpost/">Assault Outpost</a> for splash damage and weapon cooldowns.</p>') +
+    titleBlock('Vanguard', '<p>At level ' + levels[max] + ', press <strong>F</strong> to buy a Vanguard for ' +
+      cash(v.Price[max]) + ' or take control of the one your outpost already has. Vanguard has ' + fmt(v.HP[max]) +
+      ' HP and a ' + v.Cooldown[max] + '-second cooldown. It deploys separately from the regular cycle.</p>');
+}
+
 function renderGuide(root, key, wave) {
   root.replaceChildren();
   const entry = encounterPages.get(key);
-  if (key === 'enemies' || key === 'bosses') enemyIndex(root,key === 'bosses');
+  if (key === 'units') root.innerHTML = unitGuide();
+  else if (key === 'enemies' || key === 'bosses') enemyIndex(root,key === 'bosses');
   else if (key === 'gamemodes') modeIndex(root);
   else if (key === 'waves') {
     root.innerHTML = modeList.map(m => titleBlock(modeAnchor(m), '<div class="wave-picker">' +

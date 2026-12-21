@@ -205,7 +205,7 @@ function renderPage(move = true) {
   const tower = towerPages.get(item);
   const inTowers = item === 'towers' || !!tower;
   const guide = $('#guide');
-  const inGuide = !!entry || ['enemies','bosses','gamemodes','waves'].includes(item);
+  const inGuide = !!entry || ['units','enemies','bosses','gamemodes','waves'].includes(item);
   const category = entry ? (entry.waves ? 'gamemodes' : entry.size === 'Boss' ? 'bosses' : 'enemies') :
     tower ? 'towers' : null;
   guide.hidden = !inGuide;
@@ -229,6 +229,7 @@ function renderPage(move = true) {
     '': 'Explore Tower Defense Elite on Roblox. Browse tower upgrades, enemies, bosses, gamemodes and wave schedules.',
     categories: 'Browse all Tower Defense Elite Wiki categories, from towers and enemies to gamemodes and waves.',
     towers: 'Compare tower unlock prices, placement costs and stats in Tower Defense Elite. Browse shop, unreleased and admin-only towers.',
+    units: 'Compare Assault Outpost units at every level in Tower Defense Elite. Check deployment counts, health, speed, weapons and Vanguard controls.',
     enemies: 'Find Tower Defense Elite enemies by name and check their health, speed, traits and wave appearances.',
     bosses: 'Explore Tower Defense Elite bosses, their phases, abilities and wave appearances.',
     gamemodes: 'Compare Tower Defense Elite gamemodes, wave counts, party scaling and rewards.',
