@@ -265,10 +265,39 @@ function mapGuide() {
     ).join('') + '</div>');
 }
 
+function modifierGuide() {
+  const modifiers = [
+    ["Lifespan","Towers expire after 60 seconds. Selling them gives no cash.",44],
+    ["Fragile","The base has 1 HP and can't be healed.",42],
+    ["Frail","Towers have 1 HP.",40],
+    ["Mutagen","Enemies spawn with more HP each wave.",34],
+    ["Cloaked","From wave 5 onward, all enemies are Hidden.",28],
+    ["Lowtech","Towers max out at a lower level.",28],
+    ["Inflation","Placing and upgrading towers costs 50% more.",27],
+    ["Immunity","Enemies ignore status effects.",22],
+    ["Stream","Enemy groups in the same wave can spawn at the same time.",22],
+    ["Regen","Enemies recover 10% of their maximum HP every 2 seconds.",21],
+    ["Pillage","Enemies that reach the base deal half damage to it, destroy a random tower, and hurt all players.",20],
+    ["Haste","Enemies move 25% faster.",18],
+    ["Crossroads","Enemies spawn on every path unless restricted to a single path.",18],
+    ["Legion","More enemies spawn in each wave.",17],
+    ["Fortified","Enemies spawn with extra shield.",17],
+    ["Fog","Hides enemy HP, speed, and damage numbers shown on enemies.",5],
+    ["Timelapse","Game speed is locked at 3x.",-10],
+    ["Bounty","Damaging enemies earns more cash.",-10],
+    ["Overflow","Removes tower placement limits.",-12],
+  ];
+  return '<p>Modifiers change the rules of a match. The percentages below apply to final rewards. Availability and values can vary by match.</p>' +
+    '<div class="trials">' + modifiers.map(([name, effect, bonus]) =>
+      '<div><strong>' + name + '</strong><p>' + effect + '</p><small>' +
+      (bonus > 0 ? '+' : '') + bonus + '% Final Rewards</small></div>').join('') + '</div>';
+}
+
 function renderGuide(root, key, wave) {
   root.replaceChildren();
   const entry = encounterPages.get(key);
-  if (key === 'maps') root.innerHTML = mapGuide();
+  if (key === 'modifiers') root.innerHTML = modifierGuide();
+  else if (key === 'maps') root.innerHTML = mapGuide();
   else if (key === 'mastery') root.innerHTML = masteryGuide();
   else if (key === 'units') root.innerHTML = unitGuide();
   else if (key === 'enemies' || key === 'bosses') enemyIndex(root,key === 'bosses');
