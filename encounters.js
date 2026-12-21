@@ -237,10 +237,25 @@ function unitGuide() {
       ' HP and a ' + v.Cooldown[max] + '-second cooldown. It deploys separately from the regular cycle.</p>');
 }
 
+function masteryGuide() {
+  const towers = towerList.filter(t => t.mastery).sort((a, b) => a.tokens - b.tokens);
+  const rows = towers.map(({ id, name, mastery: { start, stages } }) => [
+    '<a href="/towers/' + id + '/">' + name + '</a>',
+    start.Modules + ' Modules<br>' + tokenText(start.Tokens),
+    ...stages.map(([levels, stat, bonus]) => 'Lv. ' + levels + '<br>' + stat + ' ' + bonus)
+  ]);
+  return '<p>Mastery improves a tower across matches. Each stage adds a bonus over several levels. Earlier bonuses carry over when the next stage begins.</p>' +
+    titleBlock('Tower progression', guideTable('Mastery by tower',
+      ['Tower', 'First upgrade', 'Stage 1', 'Stage 2', 'Stage 3'], rows) +
+      '<p class="fine">Costs cover the upgrade from level 1 to 2. Percentages show the total gain across each stage. A lower cooldown means less time between attacks or deployments.</p>') +
+    titleBlock('How bonuses add up', '<p>At Mastery level 7, <a href="/towers/striker/">Striker</a> has gained 20% damage. At level 12 it keeps that damage and gains 10% range. At level 16 its cooldown is also 25% shorter.</p>');
+}
+
 function renderGuide(root, key, wave) {
   root.replaceChildren();
   const entry = encounterPages.get(key);
-  if (key === 'units') root.innerHTML = unitGuide();
+  if (key === 'mastery') root.innerHTML = masteryGuide();
+  else if (key === 'units') root.innerHTML = unitGuide();
   else if (key === 'enemies' || key === 'bosses') enemyIndex(root,key === 'bosses');
   else if (key === 'gamemodes') modeIndex(root);
   else if (key === 'waves') {
