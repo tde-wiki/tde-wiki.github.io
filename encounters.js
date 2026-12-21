@@ -265,6 +265,51 @@ function mapGuide() {
     ).join('') + '</div>');
 }
 
+function achievementGuide() {
+  const groups = {
+    'Casual': [
+      ["Head Hunter","Beat Casual.",100],
+      ["Clean Sweep","Beat Casual without taking base damage.",150],
+      ["One Man Army","Beat Casual solo.",200,"Starter Core"],
+      ["Back to Basics","Beat Casual using only Strikers as a team.",300,"Intermediate Core"],
+    ],
+    'Standard': [
+      ["Castle Crasher","Beat Standard.",250,"Starter Core"],
+      ["On a Budget","Beat Standard with no Factories on the team.",400,"Intermediate Core"],
+      ["Lone Wolf","Beat Standard solo.",600,"Lone Wolf nametag"],
+      ["Untouchable","Beat Standard without taking base damage.",500,"Untouchable nametag"],
+    ],
+    'Trial': [
+      ["Against the Odds","Win a Trial.",350,"Intermediate Core"],
+      ["Three of a Kind","Win a Trial with a team of three.",300],
+      ["Last Man Standing","Win a Trial solo.",750,"Overclocked Core"],
+    ],
+    'Any mode': [
+      ["On the Clock","Earn the speedrun bonus in any mode.",250],
+    ],
+    'Progress milestones': [
+      ["Field Notes","Discover 10 enemies in the journal.",100],
+      ["Know Your Enemy","Discover 25 enemies in the journal.",250,"Starter Core"],
+      ["Full Loadout","Own 5 different towers.",250],
+      ["Groundwork","Place 100 towers across matches.",200],
+      ["Fortress","Place 500 towers across matches.",400,"Intermediate Core"],
+      ["Crowd Control","Defeat 1,000 enemies as a team.",200],
+      ["War of Attrition","Defeat 10,000 enemies as a team.",500,"Intermediate Core"],
+      ["Regular","Win 10 matches.",300],
+      ["Battle Tested","Win 50 matches.",750,"Overclocked Core"],
+      ["Overlord","Win 100 matches.",1500,"Overlord nametag"],
+    ],
+  };
+  const all = Object.values(groups).flat();
+  return '<p>Complete all ' + all.length + ' achievements to earn ' +
+    tokenText(all.reduce((sum, row) => sum + row[2], 0)) +
+    ', 10 <a href="/cores/">Cores</a> and 3 nametags. Each reward can be claimed once.</p>' +
+    Object.entries(groups).map(([group, rows]) => titleBlock(group,
+      '<div class="trials">' + rows.map(([name, goal, tokens, extra]) =>
+        '<div><strong>' + name + '</strong><p>' + goal + '</p><small>' + tokenText(tokens) +
+        (extra ? ' · ' + extra : '') + '</small></div>').join('') + '</div>')).join('');
+}
+
 function coreGuide() {
   const cores = [
     ['Starter', 'Common', 3, 'casual', 'Castle Crasher, One Man Army, Know Your Enemy',
@@ -316,7 +361,8 @@ function modifierGuide() {
 function renderGuide(root, key, wave) {
   root.replaceChildren();
   const entry = encounterPages.get(key);
-  if (key === 'cores') root.innerHTML = coreGuide();
+  if (key === 'achievements') root.innerHTML = achievementGuide();
+  else if (key === 'cores') root.innerHTML = coreGuide();
   else if (key === 'modifiers') root.innerHTML = modifierGuide();
   else if (key === 'maps') root.innerHTML = mapGuide();
   else if (key === 'mastery') root.innerHTML = masteryGuide();
