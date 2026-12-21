@@ -1,0 +1,215 @@
+'use strict';
+
+const enemyByName = new Map(enemyList.map(enemy => [enemy.name, enemy]));
+const encounterPages = new Map([
+  ...enemyList.map(e => ['enemies/' + e.id, e]),
+  ...modeList.map(m => ['gamemodes/' + m.id, m]),
+]);
+const encounterIcon = entry => entry.waves ? 'gamemodes' : entry.size === 'Boss' ? 'boss' : 'enemy';
+const artPath = entry => 'assets/ui/' + encounterIcon(entry) + '.png';
+const fmt = value => value.toLocaleString('en-US', {maximumFractionDigits: 3});
+const cash = value => '$' + fmt(value);
+const icon = name => '<img src="assets/ui/' + name + '.png" alt="">';
+const tokenText = value => '<span class="token-text">' + icon('token') + fmt(value) + ' Tokens</span>';
+const enemyAnchor = name => '<a href="#enemies/' + enemyByName.get(name).id + '">' + name + '</a>';
+const modeAnchor = (mode, number, title) => '<a href="#gamemodes/' + mode.id +
+  (number ? '/' + number : '') + '">' + (title || mode.name) + '</a>';
+const titleBlock = (title, body) => '<section class="guide-section"><h2>' + title + '</h2>' + body + '</section>';
+const factList = rows => '<dl class="guide-facts">' + rows.map(([key, value]) =>
+  '<div><dt>' + key + '</dt><dd>' + value + '</dd></div>').join('') + '</dl>';
+function guideTable(title, headers, rows) {
+  return '<div class="guide-scroll" tabindex="0" role="region" aria-label="' + title +
+    '"><table><thead><tr>' + headers.map(h => '<th scope="col">' + h + '</th>').join('') +
+    '</tr></thead><tbody>' + rows.map(row => '<tr><th scope="row">' + row[0] + '</th>' +
+    row.slice(1).map(cell => '<td>' + cell + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>';
+}
+
+function appearances(enemy, mode) {
+  return mode.waves.flatMap((w, index) => {
+    const groups = w.groups.filter(g => g.name === enemy.name);
+    if (!groups.length) return [];
+    return [{number:index + 1, count:groups.reduce((sum,g) => sum + g.count, 0),
+      boss:groups.some(g => g.traits?.includes('Boss'))}];
+  });
+}
+const direct = new Map(enemyList.map(enemy =>
+  [enemy, modeList.filter(mode => appearances(enemy, mode).length)]));
+const parents = enemy => enemyList.filter(e => e.related?.includes(enemy.name));
+
+function enemyClass(enemy) {
+  if (enemy.size === 'Boss') return 'Bosses';
+  if (direct.get(enemy).length) return 'Wave enemies';
+  if (parents(enemy).length) return 'Summons and transformations';
+  return 'Other enemies';
+}
+
+function enemyCard(enemy) {
+  return '<a class="foe-card" href="#enemies/' + enemy.id + '">' +
+    '<span class="guide-art ' + encounterIcon(enemy) + '-art">' + icon(encounterIcon(enemy)) + '</span>' +
+    '<span><strong>' + enemy.name + '</strong><small>' + fmt(enemy.hp) + ' HP · ' +
+    fmt(enemy.speed) + ' speed</small></span></a>';
+}
+
+function enemyIndex(root, bosses) {
+  const tabs = '<div class="page-tabs" role="navigation" aria-label="Enemy pages">' +
+    ['Enemies', 'Bosses'].map((name,i) => '<a href="#' + name.toLowerCase() + '"' +
+      (Boolean(i) === bosses ? ' aria-current="page"' : '') + '>' + name + '</a>').join('') + '</div>';
+  if (bosses) {
+    const leaders = enemyList.filter(e => e.size !== 'Boss' &&
+      direct.get(e).some(m => appearances(e,m).some(a => a.boss)));
+    root.innerHTML = tabs + '<div class="boss-list">' +
+      enemyList.filter(e => e.size === 'Boss').map(e => '<a class="boss-entry" href="#enemies/' + e.id +
+      '"><span class="guide-art boss-art">' + icon('boss') + '</span><strong>' + e.name + '</strong>' +
+      '<span>' + fmt(e.hp) + ' base HP</span><small>' +
+      (direct.get(e).map(m => m.name).join(' · ') || 'No scheduled waves') + '</small></a>').join('') +
+      '</div>' + titleBlock('Wave bosses', '<p>These enemies have the Boss attribute on specific waves.</p>' +
+        '<div class="foe-grid">' + leaders.map(enemyCard).join('') + '</div>');
+    return;
+  }
+  root.innerHTML = tabs + '<div class="foe-filters"><input type="search" placeholder="Find an enemy" aria-label="Find an enemy">' +
+    '<select aria-label="Filter by scheduled waves"><option value="">All enemies</option>' +
+    modeList.map(m => '<option value="' + m.id + '">' + m.name + ' waves</option>').join('') +
+    '</select><span aria-live="polite"></span></div><div class="foe-results"></div>';
+  const search = root.querySelector('input');
+  const select = root.querySelector('select');
+  function filter() {
+    const query = search.value.toLowerCase().trim().replaceAll('’', "'");
+    const entries = enemyList.filter(e => e.name.toLowerCase().includes(query) &&
+      (!select.value || direct.get(e).some(m => m.id === select.value)));
+    root.querySelector('.foe-filters span').textContent = entries.length + ' / ' + enemyList.length;
+    const sections = ['Wave enemies', 'Bosses', 'Summons and transformations', 'Other enemies'];
+    root.querySelector('.foe-results').innerHTML = sections.map(group => {
+      const match = entries.filter(e => enemyClass(e) === group);
+      return match.length ? titleBlock(group, '<div class="foe-grid">' +
+        match.map(enemyCard).join('') + '</div>') : '';
+    }).join('') || '<p>No matching enemies.</p>';
+  }
+  search.addEventListener('input', filter);
+  select.addEventListener('change', filter);
+  filter();
+}
+
+function resistanceList(label, values) {
+  return values ? titleBlock(label, factList(Object.entries(values).map(([name,value]) =>
+    [name, fmt(value * 100) + '%']))) : '';
+}
+
+function enemyPage(root, e) {
+  const stats = [['Base HP', fmt(e.hp)], ['Speed', fmt(e.speed)], ['Size', e.size]];
+  if (e.shield) stats.push(['Shield',fmt(e.shield)]);
+  if (e.traits) stats.push(['Attributes',e.traits.join(', ')]);
+  stats.push(['Base cash',cash(e.cash)], ['Journal',tokenText(e.journal)]);
+  const scheduled = direct.get(e);
+  let body = '<h2>Overview</h2><p>' + e.about + '</p>';
+  if (e.phases) body += titleBlock('Phases', '<ol class="phases">' + e.phases.map(([title,desc]) =>
+    '<li><strong>' + title + '</strong><p>' + desc + '</p></li>').join('') + '</ol>');
+  if (e.attack) body += titleBlock('Tower attack', factList(Object.entries(e.attack).map(([k,v]) =>
+    [k,fmt(v) + (['Stun','Cooldown'].includes(k) ? 's' : '')])));
+  const from = parents(e);
+  if (from.length) body += titleBlock('Can appear through', '<p>' + from.map(p => enemyAnchor(p.name)).join(' · ') + '</p>');
+  if (e.related) body += titleBlock('Related enemies', '<p>' + e.related.map(enemyAnchor).join(' · ') + '</p>');
+  const rounds = scheduled.map(mode => {
+    const events = appearances(e,mode);
+    const waveLinks = events.map(w => modeAnchor(mode,w.number, w.number + (w.boss ? ' ★' : ''))).join('');
+    return '<div class="mode-waves"><strong>' + modeAnchor(mode) + '</strong><div>' + waveLinks + '</div></div>';
+  }).join('');
+  const marked = scheduled.some(mode => appearances(e, mode).some(w => w.boss));
+  body += titleBlock('Wave appearances', rounds ? rounds + (marked ? '<p class="fine">★ Boss attribute on this wave.</p>' : '') :
+    '<p>No direct spawns in the current wave schedules.</p>');
+  const changes = scheduled.filter(m => m.overrides?.[e.name]);
+  if (changes.length) body += titleBlock('Gamemode changes', changes.map(mode => {
+    const o = mode.overrides[e.name];
+    const fields = [fmt(o.HP) + ' HP'];
+    if (o.Speed != null) fields.push(fmt(o.Speed) + ' speed');
+    if (o.Reward != null) fields.push(cash(o.Reward) + ' base cash');
+    if (o.DamageResistances) fields.push(fmt(o.DamageResistances.Bullet * 100) + '% bullet resistance');
+    if (mode.id === 'tutorial') fields.push('Weak variant without special abilities or resistances');
+    return '<p>' + modeAnchor(mode) + ' · ' + fields.join(' · ') + '</p>';
+  }).join(''));
+  const sidebar = '<aside class="guide-info"><div class="guide-art ' + encounterIcon(e) + '-art">' +
+    icon(encounterIcon(e)) + '</div>' + factList(stats) + '</aside>';
+  root.innerHTML = '<div class="guide-layout">' + sidebar + '<div class="guide-copy">' + body +
+    '</div></div><div class="resist">' + resistanceList('Damage resistance',e.damage) +
+    resistanceList('Effect resistance',e.effects) + '</div>' +
+    '<p class="fine">Base stats can change with the gamemode, wave, party size and modifiers.' +
+    (e.damage || e.effects ? ' Negative resistance indicates a weakness.' : '') + '</p>';
+}
+
+function modeIndex(root) {
+  root.innerHTML = '<p>Each gamemode has its own wave schedule and rewards. Difficulty is a property of the map.</p>' +
+    '<div class="mode-index">' + modeList.map(mode => {
+      const boss = mode.waves.at(-1).groups.find(g => enemyByName.get(g.name).size === 'Boss');
+      return '<a class="mode-entry ' + mode.id + '" href="#gamemodes/' + mode.id + '">' +
+        '<span class="guide-art">' + icon('gamemodes') + '</span><span class="mode-summary">' +
+        '<strong>' + mode.name + '</strong><span>' + mode.waves.length + ' waves · ' +
+        fmt(mode.base) + ' base HP</span><small>Final boss · ' + boss.name + '</small></span>' +
+        '<span class="mode-loot">' + tokenText(mode.tokens) + '<span>' + fmt(mode.xp) + ' XP</span></span></a>';
+    }).join('') + '</div><p class="fine">Rewards shown are base victory rewards before bonuses and modifiers.</p>';
+}
+
+function modePage(root, mode, waveNumber) {
+  const reward = [['Waves',mode.waves.length],['Base HP',fmt(mode.base)],
+    ['Victory',tokenText(mode.tokens)],['Experience',fmt(mode.xp) + ' XP']];
+  if (mode.core) reward.push(['Core', mode.core]);
+  if (mode.speedrun) reward.push(['Speedrun',mode.speedrun / 60 + ' min']);
+  if (mode.id === 'trial') reward.push(['Player limit',mode.party.length]);
+  if (mode.props) reward.push(['Prop cost','×' + mode.props]);
+  const roster = enemyList.filter(e => direct.get(e).includes(mode));
+  const firstWave = e => appearances(e,mode)[0].number;
+  roster.sort((a,b) => firstWave(a) - firstWave(b));
+  const intro = '<div class="guide-layout ' + mode.id + '"><aside class="guide-info">' +
+    '<div class="guide-art">' + icon('gamemodes') + '</div>' + factList(reward) + '</aside>' +
+    '<div class="guide-copy"><h2>Overview</h2><p>' + mode.about + '</p>' +
+    '<p class="fine">Victory rewards are listed before bonuses and modifiers.' +
+    (mode.speedrun ? ' Winning within 10 minutes adds a 10% speedrun bonus.' : '') + '</p>' +
+    titleBlock('Scheduled enemies','<p class="roster-links">' + roster.map(e => enemyAnchor(e.name)).join(' · ') + '</p>') +
+    (mode.id === 'tutorial' ? titleBlock('Starting loadout','<p><a href="#towers/striker">Striker</a> · $600 starting cash</p>') :
+    titleBlock('Party scaling',guideTable('Party scaling',['Players','Starting cash','Tower limit','Enemy HP','Bonus pool'],
+      mode.party.map(([start,limit,health,pool],i)=>[i+1,cash(start),limit,'×'+health,'×'+pool])))) + '</div></div>';
+  const allWaves = mode.waves.map((w,i) => {
+    const boss = w.groups.some(g => g.traits?.includes('Boss') || enemyByName.get(g.name).size === 'Boss');
+    return '<a href="#gamemodes/' + mode.id + '/' + (i+1) + '"' +
+      (waveNumber === i+1 ? ' aria-current="page"' : '') + (boss ? ' class="boss-wave"' : '') +
+      ' aria-label="Wave ' + (i+1) + (boss ? ', boss wave' : '') + '">' + (i+1) + '</a>';
+  }).join('');
+  const w = mode.waves[waveNumber-1];
+  const count = w.groups.reduce((n,g) => n + g.count,0);
+  const groups = [...w.groups].sort((a,b) => (a.delay || 0) - (b.delay || 0)).map(g => {
+    const changes = [...(g.traits || [])];
+    if (g.mults) for (const [k,v] of Object.entries(g.mults)) changes.push(k + ' ×' + v);
+    return [enemyAnchor(g.name),g.count,(g.delay ?? 0)+'s',g.count > 1 ? g.interval+'s' : '—',changes.join(' · ') || ''];
+  });
+  const schedule = '<section class="guide-section wave-guide"><h2>Waves</h2>' +
+    '<div class="wave-picker" role="navigation" aria-label="Select a wave">' + allWaves + '</div>' +
+    '<p class="fine">Gold numbers mark boss waves. Counts exclude summons and modifiers.</p>' +
+    '<h3 tabindex="-1">Wave ' + waveNumber + '</h3><div class="wave-info"><span>' + count +
+    ' enemies</span><span>' + (w.clear ? 'Clear all enemies' : w.time + 's timer') + '</span><span>Base bonus ' + cash(w.bonus) +
+    '</span>' + (waveNumber < mode.waves.length && w.skip < w.time ? '<span>Skip vote after ' + w.skip + 's</span>' : '') + '</div>' +
+    guideTable('Spawn groups',['Enemy','Count','Delay','Interval','Wave changes'], groups) +
+    '<p class="fine">Delays start at the beginning of the wave. The bonus pool is split between players.</p></section>';
+  const challenges = mode.challenges ? titleBlock('Trial variants',
+    '<p class="fine">Variants change the match rules. Availability depends on the map.</p>' +
+    '<div class="trials">' + mode.challenges.map(t => '<div><strong>' + t.name + '</strong><p>' +
+      t.description + '</p>' + (t.restricted ? '<small>Restricted to hidden maps</small>' : '') + '</div>').join('') + '</div>') : '';
+  const milestones = titleBlock('Defeat rewards',
+    '<p>Rewards between these waves scale gradually from one checkpoint to the next.</p>' +
+    guideTable('Base defeat rewards',['Wave','Tokens','XP'],mode.checkpoints.map(r=>r.map(fmt))));
+  root.innerHTML = intro + schedule + challenges + milestones;
+  root.querySelector('.wave-picker [aria-current]').addEventListener('click', event => {
+    event.stopPropagation();
+    event.preventDefault();
+  });
+}
+
+function renderGuide(root, key, wave) {
+  root.replaceChildren();
+  const entry = encounterPages.get(key);
+  if (key === 'enemies' || key === 'bosses') enemyIndex(root,key === 'bosses');
+  else if (key === 'gamemodes') modeIndex(root);
+  else if (key === 'waves') {
+    root.innerHTML = modeList.map(m => titleBlock(modeAnchor(m), '<div class="wave-picker">' +
+      m.waves.map((w,i) => modeAnchor(m, i + 1, String(i + 1))).join('') + '</div>')).join('');
+  }
+  else if (entry?.waves) modePage(root, entry, wave || 1);
+  else if (entry) enemyPage(root, entry);
+}

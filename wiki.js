@@ -14,19 +14,20 @@ const icons = {
 };
 const categories = Object.values(groups).flat();
 const towerPages = new Map(towerList.map(tower => ['towers/' + tower.id, tower]));
-const sections = [...categories, 'journal', ...towerPages.keys()];
+const sections = [...categories, 'journal', ...towerPages.keys(), ...encounterPages.keys()];
 const $ = selector => document.querySelector(selector);
 const $$ = selector => document.querySelectorAll(selector);
 const input = $('#query');
 const results = $('#results');
 
 function label(id) {
+  if (encounterPages.has(id)) return encounterPages.get(id).name;
   if (towerPages.has(id)) return towerPages.get(id).name;
   return id[0].toUpperCase() + id.slice(1);
 }
 
 function titleWithIcon(id) {
-  const image = towerPages.get(id)?.image || 'assets/ui/' + icons[id] + '.png';
+  const image = encounterPages.has(id) ? artPath(encounterPages.get(id)) : towerPages.get(id)?.image || 'assets/ui/' + icons[id] + '.png';
   return '<img src="' + image + '" alt="">' + label(id);
 }
 
@@ -117,7 +118,7 @@ function search() {
   $('#clear').hidden = !input.value;
   closeSearch();
   if (!query) return;
-  const matches = sections.filter(id => label(id).toLowerCase().includes(query));
+  const matches = sections.filter(id => label(id).toLowerCase().includes(query.replaceAll('’', "'")));
   results.innerHTML = matches.map(id =>
     '<a role="option" aria-selected="false" tabindex="-1" id="match-' + id +
     '" href="#' + id + '">' + titleWithIcon(id) + '</a>'
@@ -155,7 +156,7 @@ $('#clear').addEventListener('click', () => { resetSearch(); input.focus(); });
 
 document.addEventListener('keydown', event => {
   if (document.querySelector('dialog[open]')) return;
-  if (event.key === '/' && !event.ctrlKey && !event.metaKey && !event.altKey && event.target !== input) {
+  if (event.key === '/' && !event.ctrlKey && !event.metaKey && !event.altKey && !event.target.matches('input, select, textarea')) {
     event.preventDefault();
     input.focus();
     input.select();
@@ -185,7 +186,10 @@ function renderPage(move = true) {
   const gallery = route.startsWith('towers/') && route.endsWith('/gallery');
   const page = gallery ? route.slice(0, -8) : route;
   const pathB = page === 'towers/orbital-striker/b';
-  const hash = pathB ? 'towers/orbital-striker' : page;
+  const waveRoute = page.match(/^gamemodes\/([a-z-]+)\/([1-9]\d?)$/);
+  const hash = pathB ? 'towers/orbital-striker' : waveRoute ? 'gamemodes/' + waveRoute[1] : page;
+  const entry = encounterPages.get(hash);
+  const wave = waveRoute && Number(waveRoute[2]) <= entry?.waves?.length ? Number(waveRoute[2]) : null;
   const item = sections.includes(hash) ? hash : null;
   const directory = hash === 'categories';
   const home = !item && !directory;
@@ -195,25 +199,34 @@ function renderPage(move = true) {
   $('#directory').hidden = !directory;
   const tower = towerPages.get(item);
   const inTowers = item === 'towers' || !!tower;
-  $('#section').hidden = !item || inTowers;
+  const guide = $('#guide');
+  const inGuide = !!entry || ['enemies','bosses','gamemodes','waves'].includes(item);
+  const category = entry ? (entry.waves ? 'gamemodes' : entry.size === 'Boss' ? 'bosses' : 'enemies') :
+    tower ? 'towers' : null;
+  guide.hidden = !inGuide;
+  renderGuide(guide, item, wave);
+  $('#section').hidden = !item || inTowers || inGuide;
   const content = $('#tower-content');
   content.hidden = !inTowers;
   content.replaceChildren();
   if (inTowers) renderTowers(content, tower, pathB, gallery);
   const parent = $('.crumbs a:last-child');
-  parent.href = tower ? '#towers' : '#categories';
-  parent.textContent = tower ? 'Towers' : 'All Categories';
+  parent.href = category ? '#' + category : '#categories';
+  parent.textContent = category ? label(category) : 'All Categories';
   $('.crumbs').hidden = home;
   $('.crumbs span').hidden = parent.hidden = directory || item === 'journal';
   $('.switch').hidden = !home;
   const heading = item ? label(item) : directory ? 'All Categories' : 'Explore';
-  $('h1').innerHTML = item && !tower ? titleWithIcon(item) : heading;
+  $('h1').innerHTML = item && !tower && !entry ? titleWithIcon(item) : heading;
   document.title = (home ? '' : heading + (gallery ? ' Gallery' : '') + ' · ') + 'Tower Defense Elite Wiki';
   showRecent(item);
   $$('header [aria-current]').forEach(el => el.removeAttribute('aria-current'));
-  const current = tower ? 'towers' : item || (home ? 'home' : 'categories');
+  const current = category || item || (home ? 'home' : 'categories');
   $$('header a[href="#' + current + '"]').forEach(el => el.setAttribute('aria-current', 'page'));
-  if (move) {
+  if (wave) {
+    $('.wave-guide h3').focus({ preventScroll: true });
+    $('.wave-guide').scrollIntoView();
+  } else if (move) {
     $('h1').focus({ preventScroll: true });
     window.scrollTo(0, 0);
   }
