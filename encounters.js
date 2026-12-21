@@ -251,10 +251,25 @@ function masteryGuide() {
     titleBlock('How bonuses add up', '<p>At Mastery level 7, <a href="/towers/striker/">Striker</a> has gained 20% damage. At level 12 it keeps that damage and gains 10% range. At level 16 its cooldown is also 25% shorter.</p>');
 }
 
+function mapGuide() {
+  const maps = [
+    ['Scorched Desert', 'Easy', 178, 'scorched-desert', 'A winding path through dunes, cacti and wooden fences.'],
+    ['Pinewood Isles', 'Normal', 195, 'pinewood-isles', 'Wooden bridges connect pine-covered islands across the river.']
+  ];
+  return '<p>Difficulty describes the map. The <a href="/gamemodes/">gamemode</a> determines which enemies appear in each <a href="/waves/">wave</a>.</p>' +
+    guideTable('Map comparison', ['Map', 'Difficulty', 'Path length'],
+      maps.map(([name, difficulty, length]) => [name, difficulty, length + ' studs'])) +
+    titleBlock('Map previews', '<div class="gallery-view">' + maps.map(([name, , , id, alt]) =>
+      '<figure><a href="/assets/maps/' + id + '.png"><img style="display:block;width:100%;height:auto" src="/assets/maps/' +
+      id + '.png" width="420" height="236" alt="' + alt + '"></a><figcaption>' + name + '</figcaption></figure>'
+    ).join('') + '</div>');
+}
+
 function renderGuide(root, key, wave) {
   root.replaceChildren();
   const entry = encounterPages.get(key);
-  if (key === 'mastery') root.innerHTML = masteryGuide();
+  if (key === 'maps') root.innerHTML = mapGuide();
+  else if (key === 'mastery') root.innerHTML = masteryGuide();
   else if (key === 'units') root.innerHTML = unitGuide();
   else if (key === 'enemies' || key === 'bosses') enemyIndex(root,key === 'bosses');
   else if (key === 'gamemodes') modeIndex(root);
