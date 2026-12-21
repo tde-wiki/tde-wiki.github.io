@@ -7,7 +7,7 @@ const skinRenders = {
   striker: { Default: starterLevels('striker') },
   survivalist: { Default: starterLevels('survivalist'), Elite: {} },
   anarchist: { Default: starterLevels('anarchist') },
-  cryotech: { Default: {} },
+  cryotech: { Default: starterLevels('cryotech') },
   factory: { Default: {} },
   'assault-outpost': { Default: {} },
   'orbital-striker': { Default: {} },

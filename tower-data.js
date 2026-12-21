@@ -102,7 +102,7 @@ const towerList = [
     "category": "Intermediate",
     "tokens": 1000,
     "name": "Cryotech",
-    "image": "/assets/ui/freeze.png",
+    "image": "/assets/gallery/cryotech/default/1.png",
     "role": "Chill and freeze",
     "description": "Levels 1–3 have a cooldown after each shot. At levels 4–5, Cryotech aims before firing. Switching targets keeps the charge unless no detectable enemies remain in range.",
     "levels": ["1", "2", "3", "4", "5"],
