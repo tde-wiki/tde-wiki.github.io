@@ -8,7 +8,7 @@ const towerList = [
     "name": "Striker",
     "image": "assets/towers/striker.png",
     "role": "Single target",
-    "description": "Striker fires a steady stream of shots. Level 3 unlocks HD+, and the last two upgrades increase both damage and fire rate.",
+    "description": "Striker is a free Starter tower that fires at one enemy at a time. Its third level unlocks HD+ and doubles its damage per shot. The final two upgrades increase both damage and fire rate.",
     "levels": ["1", "2", "3", "4", "5"],
     "groups": {
       "Attack": {
@@ -33,7 +33,7 @@ const towerList = [
     "name": "Survivalist",
     "image": "assets/towers/survivalist.png",
     "role": "Melee",
-    "description": "From level 4, every fourth hit is a critical strike. At level 5, a critical hit also slows its target by 20% for 2 seconds.",
+    "description": "Survivalist is a melee tower with a short reach. From level 4, every fourth hit is a critical strike. At level 5, critical strikes also slow the target by 20% for 2 seconds.",
     "levels": ["1", "2", "3", "4", "5"],
     "groups": {
       "Attack": {
@@ -64,7 +64,7 @@ const towerList = [
     "name": "Anarchist",
     "image": "assets/towers/anarchist.png",
     "role": "Burn damage",
-    "description": "Anarchist leaves a burning area on the ground. Burn stacks increase at levels 3 and 5. Bombs add burst damage from level 4.",
+    "description": "Anarchist sets the ground on fire, burning enemies that pass through it. The burn can stack twice at level 3 and three times at level 5. From level 4, Anarchist also throws bombs.",
     "levels": ["1", "2", "3", "4", "5"],
     "groups": {
       "Attack": {
@@ -136,7 +136,7 @@ const towerList = [
     "name": "Assault Outpost",
     "image": "assets/towers/assault-outpost.png",
     "role": "Unit spawning",
-    "description": "Assault Outpost deploys vehicles one at a time and infantry in groups. Each cycle includes the cooldown and the gaps between deployments.",
+    "description": "Assault Outpost sends vehicles and infantry down the path. It starts with a single Humvee and adds Soldiers at level 2. Each deployment cycle includes the cooldown and the gaps between spawns.",
     "levels": ["1", "2", "3", "4", "5", "6"],
     "groups": {
       "Deployment": {
@@ -181,7 +181,7 @@ const towerList = [
     "name": "Factory",
     "image": "assets/ui/cash.png",
     "role": "Income",
-    "description": "An active Factory pays cash at the start of each wave. Placement bonuses begin at level 4.",
+    "description": "Factory generates cash at the start of each wave. From level 4, nearby Factories owned by the same player grant a placement bonus. At level 6, the bonus reaches its cap of 25% with three nearby Factories.",
     "levels": ["1", "2", "3", "4", "5", "6"],
     "groups": {
       "Income and range": {
@@ -251,7 +251,7 @@ const towerList = [
     "name": "The Ashen Reaper",
     "image": "assets/towers/ashen-reaper.png",
     "role": "Splash damage",
-    "description": "The Ashen Reaper damages enemies around its target. Its splash range increases at every level. The listed placement limit is 6.",
+    "description": "The Ashen Reaper is an admin-only tower. Each attack deals splash damage around its target. The splash radius grows from 4.5 to 7.5 across five levels. The placement limit is six.",
     "levels": ["1", "2", "3", "4", "5"],
     "groups": {
       "Attack": {

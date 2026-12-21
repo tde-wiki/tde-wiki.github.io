@@ -154,6 +154,7 @@ $('.finder').addEventListener('submit', event => {
 $('#clear').addEventListener('click', () => { resetSearch(); input.focus(); });
 
 document.addEventListener('keydown', event => {
+  if (document.querySelector('dialog[open]')) return;
   if (event.key === '/' && !event.ctrlKey && !event.metaKey && !event.altKey && event.target !== input) {
     event.preventDefault();
     input.focus();
@@ -180,8 +181,11 @@ document.addEventListener('pointerdown', dismissOutside);
 document.addEventListener('focusin', dismissOutside);
 
 function renderPage(move = true) {
-  const pathB = location.hash === '#towers/orbital-striker/b';
-  const hash = pathB ? 'towers/orbital-striker' : location.hash.slice(1);
+  const route = location.hash.slice(1);
+  const gallery = route.startsWith('towers/') && route.endsWith('/gallery');
+  const page = gallery ? route.slice(0, -8) : route;
+  const pathB = page === 'towers/orbital-striker/b';
+  const hash = pathB ? 'towers/orbital-striker' : page;
   const item = sections.includes(hash) ? hash : null;
   const directory = hash === 'categories';
   const home = !item && !directory;
@@ -195,7 +199,7 @@ function renderPage(move = true) {
   const content = $('#tower-content');
   content.hidden = !inTowers;
   content.replaceChildren();
-  if (inTowers) renderTowers(content, tower, pathB);
+  if (inTowers) renderTowers(content, tower, pathB, gallery);
   const parent = $('.crumbs a:last-child');
   parent.href = tower ? '#towers' : '#categories';
   parent.textContent = tower ? 'Towers' : 'All Categories';
@@ -204,9 +208,9 @@ function renderPage(move = true) {
   $('.switch').hidden = !home;
   const heading = item ? label(item) : directory ? 'All Categories' : 'Explore';
   $('h1').innerHTML = item && !tower ? titleWithIcon(item) : heading;
-  document.title = (home ? '' : heading + ' · ') + 'Tower Defense Elite Wiki';
+  document.title = (home ? '' : heading + (gallery ? ' Gallery' : '') + ' · ') + 'Tower Defense Elite Wiki';
   showRecent(item);
-  $$('[aria-current]').forEach(el => el.removeAttribute('aria-current'));
+  $$('header [aria-current]').forEach(el => el.removeAttribute('aria-current'));
   const current = tower ? 'towers' : item || (home ? 'home' : 'categories');
   $$('header a[href="#' + current + '"]').forEach(el => el.setAttribute('aria-current', 'page'));
   if (move) {
