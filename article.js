@@ -1,7 +1,6 @@
 'use strict';
 
 // Map each skin's level keys to local image paths, e.g. { '4A': 'assets/gallery/orbital-striker/default/4a.png' }.
-// The standalone tower artwork has no confirmed level and stays separate.
 const starterLevels = id => Object.fromEntries([1, 2, 3, 4, 5].map(level =>
   [level, 'assets/gallery/' + id + '/default/' + level + '.png']));
 const skinRenders = {
@@ -117,7 +116,6 @@ function towerArticle(root, tower, pathB) {
   const levelButtons = root.querySelectorAll('.level-picker button');
   const renders = skinRenders[tower.id]?.Default;
   const model = root.querySelector('.portrait-link img');
-  if (renders?.[1]) model.src = renders[1];
   levelButtons.forEach((button, j) => button.addEventListener('click', () => {
     model.src = renders?.[levels[indices[j]]] || tower.image;
     levelButtons.forEach(b => b.setAttribute('aria-pressed', b === button));
@@ -146,7 +144,7 @@ function galleryIndex(root) {
 function towerGallery(root, tower) {
   const skins = skinRenders[tower.id] || { Default: {} };
   const icon = tower.image.startsWith('assets/ui/');
-  const images = [{ src: tower.image, title: tower.name + (icon ? ' · Wiki icon' : ' · Tower render') }];
+  const images = [];
   let missing = false;
   const rows = Object.entries(skins).map(([skin, renders]) => {
     const cells = tower.levels.map(level => {
@@ -167,10 +165,10 @@ function towerGallery(root, tower) {
     '<img alt=""><svg aria-hidden="true"><use href="#external"/></svg></button><figcaption></figcaption></figure>' +
     '<div class="skin-list"><h2>Skins</h2>' + rows +
     (missing ? '<p class="table-note">Dimmed levels don’t have renders yet.</p>' : '') +
-    (images.length > 1 ? '<button class="original" type="button" data-image="0">Show original artwork</button>' : '') +
     '<p class="related"><a href="#towers/gallery">All tower galleries</a></p></div></div>' +
     '<dialog aria-label="Enlarged image"><button type="button" aria-label="Close image">' +
     '<svg><use href="#close"/></svg></button><img alt=""><p></p></dialog>';
+  if (!images.length) images.push({ src: tower.image, title: tower.name + ' · Wiki icon' });
   const preview = root.querySelector('.gallery-preview');
   const dialog = root.querySelector('dialog');
   const buttons = root.querySelectorAll('[data-image]');

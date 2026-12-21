@@ -191,13 +191,12 @@ h1 img { width: 39px }
   background: #222 center / cover no-repeat;
   filter: blur(28px) brightness(.54);
 }
-.squad::before { background-image: url(assets/towers/cryotech.png); background-position: left 39% }
+.squad::before { background-image: url(assets/gallery/striker/default/1.png); background-position: left 39% }
 .boss::before { background-image: url(assets/ui/boss.png); background-position: center 31% }
 .boss img { height: 76%; bottom: 12% }
-.squad .left { left: 19%; height: 100%; bottom: -5% }
-.squad .right { left: 80%; height: 100%; bottom: -5% }
-.squad .fourth { height: 112%; bottom: -9%; left: 63% }
-.squad .center { height: 116%; bottom: -12%; left: 37% }
+.squad .left { left: 23%; height: 100%; bottom: -5% }
+.squad .right { left: 77%; height: 100%; bottom: -5% }
+.squad .center { height: 116%; bottom: -12%; left: 50% }
 .caption {
   justify-content: center;
   font-weight: 700;
@@ -276,7 +275,7 @@ footer svg { transform: rotate(180deg); width: 16px; height: 16px }
   nav .popup { position: static; box-shadow: none; background: #1b1b1b; border: 0 }
   .picture { aspect-ratio: 1.8 }
   .squad .left, .squad .right { height: 81% }
-  .squad .center, .squad .fourth { height: 94% }
+  .squad .center { height: 94% }
   .heading { margin-bottom: 15px }
   h1 { font-size: 26px }
   .caption { height: 46px; font-size: 17px }
@@ -291,7 +290,6 @@ footer svg { transform: rotate(180deg); width: 16px; height: 16px }
   .topics a, #directory a { font-size: 15px; padding-inline: 9px; gap: 7px }
   .topics img, #directory img { width: 24px; height: 24px }
   .picture { aspect-ratio: 1.4 }
-  .squad .fourth { display: none }
   .squad .left { left: 22%; height: 90% }
   .squad .right { left: 78%; height: 92% }
   .squad .center { height: 106%; left: 50% }

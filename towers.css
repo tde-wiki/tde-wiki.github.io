@@ -75,8 +75,6 @@ main:has(.tower-overview) h1 img { display: none }
   filter: drop-shadow(0 3px 4px #0005);
 }
 .tower-card .symbol { width: 66%; bottom: 26%; padding: 0 }
-.tower-card[href$="/assault-outpost"] .portrait { width: 105%; bottom: 12% }
-.tower-card[href$="/ashen-reaper"] .portrait { width: 118%; bottom: 0 }
 .unlock { display: flex; align-items: center; gap: 5px }
 .unlock img { width: 1.15em; height: 1.15em }
 .tower-card .unlock { position: absolute; bottom: 9px; left: 8px; font-size: 18px; font-weight: 700 }

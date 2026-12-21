@@ -138,7 +138,6 @@ main:has(.gallery-grid) h1 img, .tower-overview::before { display: none }
 .skin-row img { width: 60px; height: 60px; object-fit: contain }
 .skin-row button:hover, .skin-row [aria-pressed="true"] { border-color: var(--link) }
 .pending { border-color: #484848; color: #aaa; background: #2b2b2b }
-.original { margin-top: 15px; color: var(--link) }
 .skin-list .related { border-top: 1px solid #494949; margin-top: 22px }
 dialog { background: #202020; border: 1px solid #555; border-radius: 5px; padding: 12px; color: white; text-align: center }
 dialog::backdrop { background: #000c }
