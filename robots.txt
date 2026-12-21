@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tde-wiki.github.io/sitemap.xml

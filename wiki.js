@@ -27,12 +27,12 @@ function label(id) {
 }
 
 function titleWithIcon(id) {
-  const image = encounterPages.has(id) ? artPath(encounterPages.get(id)) : towerPages.get(id)?.image || 'assets/ui/' + icons[id] + '.png';
+  const image = encounterPages.has(id) ? artPath(encounterPages.get(id)) : towerPages.get(id)?.image || '/assets/ui/' + icons[id] + '.png';
   return '<img src="' + image + '" alt="">' + label(id);
 }
 
 function link(id) {
-  return '<a href="#' + id + '">' + titleWithIcon(id) + '</a>';
+  return '<a href="/' + id + '/">' + titleWithIcon(id) + '</a>';
 }
 
 function buildNavigation() {
@@ -45,7 +45,7 @@ function buildNavigation() {
       '<div class="popup" id="' + menuID + '" hidden>' + ids.map(link).join('') + '</div>' +
     '</div>';
   });
-  $('#nav').innerHTML = '<a href="#home">Main Page</a>' + menus.join('') + '<a href="#journal">Journal</a>';
+  $('#nav').innerHTML = '<a href="/">Main Page</a>' + menus.join('') + '<a href="/journal/">Journal</a>';
 
   const topics = ['units', 'enemies', 'mastery', 'maps', 'skins', 'gamemodes', 'cores', 'waves', 'achievements', 'modifiers'];
   $('.topics').innerHTML = topics.map(link).join('');
@@ -121,7 +121,7 @@ function search() {
   const matches = sections.filter(id => label(id).toLowerCase().includes(query.replaceAll('’', "'")));
   results.innerHTML = matches.map(id =>
     '<a role="option" aria-selected="false" tabindex="-1" id="match-' + id +
-    '" href="#' + id + '">' + titleWithIcon(id) + '</a>'
+    '" href="/' + id + '/">' + titleWithIcon(id) + '</a>'
   ).join('');
   $('.no-results').hidden = matches.length > 0;
   $('#matches').hidden = false;
@@ -182,7 +182,12 @@ document.addEventListener('pointerdown', dismissOutside);
 document.addEventListener('focusin', dismissOutside);
 
 function renderPage(move = true) {
-  const route = location.hash.slice(1);
+  const legacy = location.hash.slice(1);
+  if (legacy && legacy !== 'top' && /^[a-z0-9-]+(?:\/[a-z0-9-]+)*$/.test(legacy) &&
+      (['home','categories'].includes(legacy) || sections.includes(legacy.split('/')[0]))) {
+    history.replaceState(null, '', legacy === 'home' ? '/' : '/' + legacy + '/');
+  }
+  const route = location.pathname.replace(/\/index\.html$/, '/').slice(1).replace(/\/$/, '');
   const gallery = route.startsWith('towers/') && route.endsWith('/gallery');
   const page = gallery ? route.slice(0, -8) : route;
   const pathB = page === 'towers/orbital-striker/b';
@@ -206,23 +211,50 @@ function renderPage(move = true) {
   guide.hidden = !inGuide;
   renderGuide(guide, item, wave);
   $('#section').hidden = !item || inTowers || inGuide;
+  $('#section').innerHTML = $('#section').hidden ? '' :
+    '<h2>Articles</h2><p>There are no articles in this section yet.</p>';
   const content = $('#tower-content');
   content.hidden = !inTowers;
   content.replaceChildren();
   if (inTowers) renderTowers(content, tower, pathB, gallery);
   const parent = $('.crumbs a:last-child');
-  parent.href = category ? '#' + category : '#categories';
+  parent.href = '/' + (category || 'categories') + '/';
   parent.textContent = category ? label(category) : 'All Categories';
   $('.crumbs').hidden = home;
   $('.crumbs span').hidden = parent.hidden = directory || item === 'journal';
   $('.switch').hidden = !home;
   const heading = item ? label(item) : directory ? 'All Categories' : 'Explore';
   $('h1').innerHTML = item && !tower && !entry ? titleWithIcon(item) : heading;
-  document.title = (home ? '' : heading + (gallery ? ' Gallery' : '') + ' · ') + 'Tower Defense Elite Wiki';
+  const summaries = {
+    '': 'Explore Tower Defense Elite on Roblox. Browse tower upgrades, enemies, bosses, gamemodes and wave schedules.',
+    categories: 'Browse all Tower Defense Elite Wiki categories, from towers and enemies to gamemodes and waves.',
+    towers: 'Compare tower unlock prices, placement costs and stats in Tower Defense Elite. Browse shop, unreleased and admin-only towers.',
+    enemies: 'Find Tower Defense Elite enemies by name and check their health, speed, traits and wave appearances.',
+    bosses: 'Explore Tower Defense Elite bosses, their phases, abilities and wave appearances.',
+    gamemodes: 'Compare Tower Defense Elite gamemodes, wave counts, party scaling and rewards.',
+    waves: 'Browse every wave by gamemode to see enemy counts, spawn timing, bonuses and boss waves.'
+  };
+  const suffix = gallery ? ' Gallery' : pathB ? ' · Path B' : wave ? ' · Wave ' + wave : '';
+  document.title = (home ? '' : heading + suffix + ' · ') + 'Tower Defense Elite Wiki';
+  let description = tower?.description || entry?.about || summaries[route];
+  if (entry && !entry.waves && !description.includes(entry.name)) {
+    description = entry.name + ' in Tower Defense Elite. ' + description;
+  }
+  if (gallery) description = 'Browse ' + (tower ? heading : 'tower') + ' skins and level images in Tower Defense Elite.';
+  if (pathB) description = heading + ' Path B upgrade costs, attack stats and level comparisons in Tower Defense Elite.';
+  if (wave) {
+    const groups = entry.waves[wave - 1].groups.map(g => g.count + ' × ' + g.name);
+    description = heading + ' wave ' + wave + ' in Tower Defense Elite. Spawn groups include ' + groups.slice(0, 5).join(', ') + '.';
+  }
+  const empty = !$('#section').hidden || (gallery && tower && !$('.skin-thumb'));
+  $('meta[name="robots"]').content = empty ? 'noindex,follow' : 'index,follow';
+  $('meta[name="description"]').content = description || heading + ' · Tower Defense Elite Wiki';
+  const canonical = wave === 1 ? item : route;
+  $('link[rel="canonical"]').href = 'https://tde-wiki.github.io/' + (canonical ? canonical + '/' : '');
   showRecent(item);
   $$('header [aria-current]').forEach(el => el.removeAttribute('aria-current'));
   const current = category || item || (home ? 'home' : 'categories');
-  $$('header a[href="#' + current + '"]').forEach(el => el.setAttribute('aria-current', 'page'));
+  $$('header a[href="' + (home ? '/' : '/' + current + '/') + '"]').forEach(el => el.setAttribute('aria-current', 'page'));
   if (wave) {
     $('.wave-guide h3').focus({ preventScroll: true });
     $('.wave-guide').scrollIntoView();
@@ -233,17 +265,18 @@ function renderPage(move = true) {
 }
 
 document.addEventListener('click', event => {
-  const anchor = event.target.closest('a[href^="#"]');
-  if (!anchor || event.ctrlKey || event.shiftKey || event.altKey || event.metaKey) return;
+  const anchor = event.target.closest('a[href]');
+  if (!anchor || anchor.target || anchor.origin !== location.origin || event.defaultPrevented || event.ctrlKey || event.shiftKey || event.altKey || event.metaKey) return;
   if (anchor.hash === '#top') {
     event.preventDefault();
     window.scrollTo(0, 0);
     $('.brand').focus({ preventScroll: true });
-  } else if (anchor.hash === location.hash) {
+  } else if (!anchor.hash && anchor.pathname.endsWith('/')) {
     event.preventDefault();
+    if (anchor.href !== location.href) history.pushState(null, '', anchor.href);
     renderPage();
   }
 });
-window.addEventListener('hashchange', () => renderPage());
+window.addEventListener('popstate', () => renderPage());
 buildNavigation();
 renderPage(false);

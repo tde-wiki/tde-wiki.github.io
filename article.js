@@ -1,8 +1,8 @@
 'use strict';
 
-// Map each skin's level keys to local image paths, e.g. { '4A': 'assets/gallery/orbital-striker/default/4a.png' }.
+// Map each skin's level keys to local image paths, e.g. { '4A': '/assets/gallery/orbital-striker/default/4a.png' }.
 const starterLevels = id => Object.fromEntries([1, 2, 3, 4, 5].map(level =>
-  [level, 'assets/gallery/' + id + '/default/' + level + '.png']));
+  [level, '/assets/gallery/' + id + '/default/' + level + '.png']));
 const skinRenders = {
   striker: { Default: starterLevels('striker') },
   survivalist: { Default: starterLevels('survivalist'), Elite: {} },
@@ -15,12 +15,12 @@ const skinRenders = {
 };
 
 function towerTabs(tower, pathB, gallery) {
-  const base = '#towers' + (tower ? '/' + tower.id : '') + (pathB ? '/b' : '');
+  const base = '/towers' + (tower ? '/' + tower.id : '') + (pathB ? '/b' : '');
   const active = ' aria-current="page"';
   return '<div class="page-tabs" role="navigation" aria-label="Tower pages">' +
-    '<a href="' + base + '"' + (gallery ? '' : active) + '>' + (tower ? 'Article' : 'Towers') + '</a>' +
-    '<a href="' + base + '/gallery"' + (gallery ? active : '') + '>' +
-    '<img src="assets/ui/camera.png" alt="">Gallery</a></div>';
+    '<a href="' + base + '/"' + (gallery ? '' : active) + '>' + (tower ? 'Article' : 'Towers') + '</a>' +
+    '<a href="' + base + '/gallery/"' + (gallery ? active : '') + '>' +
+    '<img src="/assets/ui/camera.png" alt="">Gallery</a></div>';
 }
 
 function towerProfile(tower, indices, pathB) {
@@ -29,7 +29,7 @@ function towerProfile(tower, indices, pathB) {
   const unlock = tower.tokens == null ? '' :
     '<div><dt>Unlock cost</dt><dd class="unlock">' + unlockPrice(tower) + '</dd></div>';
   return '<aside class="tower-intro" aria-label="Tower information">' +
-    '<a class="portrait-link art" href="#towers/' + tower.id + (pathB ? '/b' : '') + '/gallery">' +
+    '<a class="portrait-link art" href="/towers/' + tower.id + (pathB ? '/b' : '') + '/gallery/">' +
     portrait(tower) + '<span>View gallery <svg aria-hidden="true"><use href="#external"/></svg></span></a>' +
     '<p class="tower-role"><strong>' + tower.category + '</strong> · ' + tower.role + '</p>' +
     '<dl>' + unlock + '<div><dt>Placement</dt><dd>' + formatStat('Price', Price[0]) + '</dd></div>' +
@@ -104,7 +104,7 @@ function towerArticle(root, tower, pathB) {
   }
   root.innerHTML = intro + '<h2 class="full-heading">Level stats</h2>' +
     '<p class="scroll-hint">Scroll sideways to compare levels. The tables move together.</p>' + tables +
-    '<p class="related"><a href="#towers">All towers</a></p>';
+    '<p class="related"><a href="/towers/">All towers</a></p>';
   const scrollers = root.querySelectorAll('.stat-scroll:not([aria-label="Unit"])');
   for (const scroller of scrollers) {
     scroller.addEventListener('scroll', () => {
@@ -125,8 +125,8 @@ function towerArticle(root, tower, pathB) {
     button.addEventListener('click', () => {
       if (button.getAttribute('aria-pressed') === 'true') return;
       const selected = [...levelButtons].findIndex(b => b.getAttribute('aria-pressed') === 'true');
-      history.replaceState(null, '', '#towers/' + tower.id + (i ? '/b' : ''));
-      renderTowers(root, tower, !!i);
+      history.replaceState(null, '', '/towers/' + tower.id + (i ? '/b/' : '/'));
+      renderPage(false);
       root.querySelectorAll('.level-picker button')[selected].click();
       root.querySelector('.stat-switch [aria-pressed="true"]').focus({ preventScroll: true });
     });
@@ -136,14 +136,14 @@ function towerArticle(root, tower, pathB) {
 function galleryIndex(root) {
   const sorted = towerCategories.flatMap(group => towerList.filter(t => t.category === group));
   root.innerHTML = '<div class="gallery-grid">' + sorted.map(tower =>
-    '<a href="#towers/' + tower.id + '/gallery" data-category="' + tower.category + '">' +
+    '<a href="/towers/' + tower.id + '/gallery/" data-category="' + tower.category + '">' +
       '<span class="art">' + portrait(tower) + '</span><strong>' + tower.name +
       '</strong><small>' + tower.category + '</small></a>').join('') + '</div>';
 }
 
 function towerGallery(root, tower) {
   const skins = skinRenders[tower.id] || { Default: {} };
-  const icon = tower.image.startsWith('assets/ui/');
+  const icon = tower.image.startsWith('/assets/ui/');
   const images = [];
   let missing = false;
   const rows = Object.entries(skins).map(([skin, renders]) => {
@@ -165,7 +165,7 @@ function towerGallery(root, tower) {
     '<img alt=""><svg aria-hidden="true"><use href="#external"/></svg></button><figcaption></figcaption></figure>' +
     '<div class="skin-list"><h2>Skins</h2>' + rows +
     (missing ? '<p class="table-note">Dimmed levels don’t have renders yet.</p>' : '') +
-    '<p class="related"><a href="#towers/gallery">All tower galleries</a></p></div></div>' +
+    '<p class="related"><a href="/towers/gallery/">All tower galleries</a></p></div></div>' +
     '<dialog aria-label="Enlarged image"><button type="button" aria-label="Close image">' +
     '<svg><use href="#close"/></svg></button><img alt=""><p></p></dialog>';
   if (!images.length) images.push({ src: tower.image, title: tower.name + ' · Wiki icon' });

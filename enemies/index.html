@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en" translate="no"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#181818">
+  <meta name="google" content="notranslate">
+  <meta name="description" content="Find Tower Defense Elite enemies by name and check their health, speed, traits and wave appearances.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://tde-wiki.github.io/enemies/">
+  <title>Enemies · Tower Defense Elite Wiki</title>
+  <link rel="icon" type="image/png" href="/assets/logo.png">
+  <link rel="stylesheet" href="/styles.css?v=level1">
+  <link rel="stylesheet" href="/towers.css?v=level1">
+  <script defer="" src="/tower-data.js?v=static1"></script>
+  <script defer="" src="/towers.js?v=static1"></script>
+  <link rel="stylesheet" href="/article.css?v=level1">
+  <script defer="" src="/article.js?v=static1"></script>
+  <link rel="stylesheet" href="/encounters.css?v=level1">
+  <script defer="" src="/encounters-data.js?v=static1"></script>
+  <script defer="" src="/encounters.js?v=static1"></script>
+  <script defer="" src="/wiki.js?v=static1"></script>
+</head>
+<body id="top">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"></circle><path d="m16 16 5 5"></path></symbol>
+    <symbol id="bars" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"></path></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"></path></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M6 18 18 6H7m11 0v11"></path></symbol>
+  </svg>
+
+  <header class="wrap">
+    <div class="masthead">
+      <a class="brand" href="/">
+        <img src="/assets/logo.png" width="1829" height="1028" alt="">
+        <span>Tower Defense Elite Wiki</span>
+      </a>
+      <form class="finder" role="search">
+        <div class="search-bar">
+          <button type="submit" aria-label="Search"><svg><use href="#search"></use></svg></button>
+          <input id="query" type="search" placeholder="Search the wiki" autocomplete="off" spellcheck="false" role="combobox" aria-controls="results" aria-autocomplete="list" aria-expanded="false" aria-label="Search the wiki" aria-keyshortcuts="/" enterkeyhint="search">
+          <kbd aria-hidden="true">/</kbd>
+          <button id="clear" type="button" aria-label="Clear search" hidden=""><svg><use href="#close"></use></svg></button>
+        </div>
+        <div class="popup" id="matches" hidden="">
+          <div id="results" role="listbox" aria-label="Search results"></div>
+          <p class="no-results" role="status" hidden="">No matching pages.</p>
+        </div>
+      </form>
+      <div class="dropdown history">
+        <button type="button" aria-label="Recently viewed" title="Recently viewed" aria-controls="history" aria-expanded="false">
+          <img src="/assets/ui/history.png" alt="">
+        </button>
+        <div class="popup" id="history" hidden="">
+          <strong>Recently viewed</strong>
+          <div id="recent"></div>
+        </div>
+      </div>
+      <button type="button" id="mobile" aria-label="Navigation" aria-controls="nav" aria-expanded="false">
+        <svg><use href="#bars"></use></svg>
+      </button>
+    </div>
+    <div class="navbar">
+      <nav id="nav" aria-label="Main navigation"><a href="/">Main Page</a><div class="dropdown"><button type="button" aria-expanded="false" aria-controls="menu-towers">Towers &amp; Units<svg class="chevron" aria-hidden="true"><use href="#down"></use></svg></button><div class="popup" id="menu-towers" hidden=""><a href="/towers/"><img src="/assets/ui/tower.png" alt="">Towers</a><a href="/units/"><img src="/assets/ui/units.png" alt="">Units</a></div></div><div class="dropdown"><button type="button" aria-expanded="false" aria-controls="menu-enemies">Enemies &amp; Bosses<svg class="chevron" aria-hidden="true"><use href="#down"></use></svg></button><div class="popup" id="menu-enemies" hidden=""><a href="/enemies/" aria-current="page"><img src="/assets/ui/enemy.png" alt="">Enemies</a><a href="/bosses/"><img src="/assets/ui/boss.png" alt="">Bosses</a></div></div><div class="dropdown"><button type="button" aria-expanded="false" aria-controls="menu-maps">Gameplay<svg class="chevron" aria-hidden="true"><use href="#down"></use></svg></button><div class="popup" id="menu-maps" hidden=""><a href="/maps/"><img src="/assets/ui/maps.png" alt="">Maps</a><a href="/gamemodes/"><img src="/assets/ui/gamemodes.png" alt="">Gamemodes</a><a href="/waves/"><img src="/assets/ui/wave.png" alt="">Waves</a><a href="/modifiers/"><img src="/assets/ui/modifiers.png" alt="">Modifiers</a></div></div><div class="dropdown"><button type="button" aria-expanded="false" aria-controls="menu-mastery">Progression<svg class="chevron" aria-hidden="true"><use href="#down"></use></svg></button><div class="popup" id="menu-mastery" hidden=""><a href="/mastery/"><img src="/assets/ui/mastery.png" alt="">Mastery</a><a href="/skins/"><img src="/assets/ui/skins.png" alt="">Skins</a><a href="/cores/"><img src="/assets/ui/core.png" alt="">Cores</a><a href="/achievements/"><img src="/assets/ui/achievements.png" alt="">Achievements</a></div></div><a href="/journal/">Journal</a></nav>
+      <a class="play" href="https://www.roblox.com/games/99599514767659/" target="_blank" rel="noopener noreferrer">
+        <img src="/assets/ui/play.png" alt="">Play on Roblox<svg aria-hidden="true"><use href="#external"></use></svg>
+      </a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="crumbs">
+      <a href="/">Main Page</a>
+      <span aria-hidden="true">/</span>
+      <a href="/categories/">All Categories</a>
+    </div>
+    <div class="heading">
+      <h1 tabindex="-1"><img src="/assets/ui/enemy.png" alt="">Enemies</h1>
+      <a class="switch" href="/categories/" hidden="">All Categories <svg aria-hidden="true"><use href="#down"></use></svg></a>
+    </div>
+    <div id="index" hidden="">
+      <div class="features">
+        <a href="/towers/">
+          <span class="picture squad" aria-hidden="true">
+            <img class="left" src="/assets/gallery/anarchist/default/1.png" alt="">
+            <img class="right" src="/assets/gallery/survivalist/default/1.png" alt="">
+            <img class="center" src="/assets/gallery/striker/default/1.png" alt="">
+          </span>
+          <span class="caption"><img src="/assets/ui/tower.png" alt="">Towers</span>
+        </a>
+        <a href="/bosses/">
+          <span class="picture boss" aria-hidden="true"><img src="/assets/ui/boss.png" alt=""></span>
+          <span class="caption"><img src="/assets/ui/boss.png" alt="">Bosses</span>
+        </a>
+
+      </div>
+      <div class="topics"></div>
+    </div>
+    <div id="directory" hidden=""></div>
+    <div id="tower-content" hidden=""></div>
+    <div id="guide"><div class="page-tabs" role="navigation" aria-label="Enemy pages"><a href="/enemies/" aria-current="page">Enemies</a><a href="/bosses/">Bosses</a></div><div class="foe-filters"><input type="search" placeholder="Find an enemy" aria-label="Find an enemy"><select aria-label="Filter by scheduled waves"><option value="">All enemies</option><option value="tutorial">Tutorial waves</option><option value="casual">Casual waves</option><option value="standard">Standard waves</option><option value="trial">Trial waves</option></select><span aria-live="polite">41 / 41</span></div><div class="foe-results"><section class="guide-section"><h2>Wave enemies</h2><div class="foe-grid"><a class="foe-card" href="/enemies/abwasted/"><span class="guide-art enemy-art"><img src="/assets/ui/enemy.png" alt=""></span><span><strong>Abwasted</strong><small>350 HP · 3.35 speed</small></span></a><a class="foe-card" href="/enemies/alchemist/"><span class="guide-art enemy-art"><img src="/assets/ui/enemy.png" alt=""></span><span><strong>Alchemist</strong><small>550 HP · 3.5 speed</small></span></a><a class="foe-card" href="/enemies/brute/"><span class="guide-art enemy-art"><img src="/assets/ui/enemy.png" alt=""></span><span><strong>Brute</strong><small>8,000 HP · 3 speed</small></span></a><a class="foe-card" href="/enemies/bulky/"><span class="guide-art enemy-art"><img src="/assets/ui/enemy.png" alt=""></span><span><strong>Bulky</strong><small>250 HP · 3.15 speed</small></span></a><a class="foe-card" href="/enemies/bulwark/"><span class="guide-art enemy-art"><img src="/assets/ui/enemy.png" alt=""></span><span><strong>Bulwark</strong><small>8,000 HP · 3.1 speed</small></span></a><a class="foe-card" href="/enemies/delver/"><span class="guide-art enemy-art"><img src="/assets/ui/enemy.png" alt=""></span><span><strong>Delver</strong><small>4,500 HP · 2.5 speed</small></span></a><a class="foe-card" href="/enemies/demon/"><span class="guide-art enemy-art"><img src="/assets/ui/enemy.png" alt=""></span><span><strong>Demon</strong><small>300 HP · 3.5 speed</small></span></a><a class="foe-card" href="/enemies/dormant/"><span class="guide-art enemy-art"><img src="/assets/ui/enemy.png" alt=""></span><span><strong>Dormant</strong><small>800 HP · 2.25 speed</small></span></a><a class="foe-card" href="/enemies/faded/"><span class="guide-art enemy-art"><img src="/assets/ui/enemy.png" alt=""></span><span><strong>Faded</strong><small>35 HP · 4 speed</small></span></a><a class="foe-card" href="/enemies/flesh-cluster/"><span class="guide-art enemy-art"><img src="/assets/ui/enemy.png" alt=""></span><span><strong>Flesh Cluster</strong><small>40 HP · 3 speed</small></span></a><a class="foe-card" href="/enemies/heavy/"><span class="guide-art enemy-art"><img src="/assets/ui/enemy.png" alt=""></span><span><strong>Heavy</strong><small>30 HP · 3.3 speed</small></span></a><a class="foe-card" href="/enemies/hellspawn/"><span class="guide-art enemy-art"><img src="/assets/ui/enemy.png" alt=""></span><span><strong>Hellspawn</strong><small>1,500 HP · 3.2 speed</small></span></a><a class="foe-card" href="/enemies/ironclad/"><span class="guide-art enemy-art"><img src="/assets/ui/enemy.png" alt=""></span><span><strong>Ironclad</strong><small>800 HP · 3.35 speed</small></span></a><a class="foe-card" href="/enemies/mouse/"><span class="guide-art enemy-art"><img src="/assets/ui/enemy.png" alt=""></span><span><strong>Mouse</strong><small>69 HP · 5 speed</small></span></a><a class="foe-card" href="/enemies/occultist/"><span class="guide-art enemy-art"><img src="/assets/ui/enemy.png" alt=""></span><span><strong>Occultist</strong><small>2,900 HP · 1.675 speed</small></span></a><a class="foe-card" href="/enemies/plated/"><span class="guide-art enemy-art"><img src="/assets/ui/enemy.png" alt=""></span><span><strong>Plated</strong><small>175 HP · 3.45 speed</small></span></a><a class="foe-card" href="/enemies/raider/"><span class="guide-art enemy-art"><img src="/assets/ui/enemy.png" alt=""></span><span><strong>Raider</strong><small>1,400 HP · 7.5 speed</small></span></a><a class="foe-card" href="/enemies/rapid/"><span class="guide-art enemy-art"><img src="/assets/ui/enemy.png" alt=""></span><span><strong>Rapid</strong><small>12 HP · 5.25 speed</small></span></a><a class="foe-card" href="/enemies/regular/"><span class="guide-art enemy-art"><img src="/assets/ui/enemy.png" alt=""></span><span><strong>Regular</strong><small>5 HP · 3.7 speed</small></span></a><a class="foe-card" href="/enemies/scavenger/"><span class="guide-art enemy-art"><img src="/assets/ui/enemy.png" alt=""></span><span><strong>Scavenger</strong><small>500 HP · 3.1 speed</small></span></a><a class="foe-card" href="/enemies/slinger/"><span class="guide-art enemy-art"><img src="/assets/ui/enemy.png" alt=""></span><span><strong>Slinger</strong><small>150 HP · 3.65 speed</small></span></a><a class="foe-card" href="/enemies/spiky/"><span class="guide-art enemy-art"><img src="/assets/ui/enemy.png" alt=""></span><span><strong>Spiky</strong><small>60 HP · 3.15 speed</small></span></a><a class="foe-card" href="/enemies/splatter/"><span class="guide-art enemy-art"><img src="/assets/ui/enemy.png" alt=""></span><span><strong>Splatter</strong><small>2,200 HP · 2.5 speed</small></span></a><a class="foe-card" href="/enemies/swift/"><span class="guide-art enemy-art"><img src="/assets/ui/enemy.png" alt=""></span><span><strong>Swift</strong><small>7 HP · 5 speed</small></span></a><a class="foe-card" href="/enemies/torcher/"><span class="guide-art enemy-art"><img src="/assets/ui/enemy.png" alt=""></span><span><strong>Torcher</strong><small>1,080 HP · 2.75 speed</small></span></a><a class="foe-card" href="/enemies/warden/"><span class="guide-art enemy-art"><img src="/assets/ui/enemy.png" alt=""></span><span><strong>Warden</strong><small>9,000 HP · 2.85 speed</small></span></a><a class="foe-card" href="/enemies/wasted/"><span class="guide-art enemy-art"><img src="/assets/ui/enemy.png" alt=""></span><span><strong>Wasted</strong><small>7 HP · 3.35 speed</small></span></a></div></section><section class="guide-section"><h2>Bosses</h2><div class="foe-grid"><a class="foe-card" href="/enemies/executioner/"><span class="guide-art boss-art"><img src="/assets/ui/boss.png" alt=""></span><span><strong>Executioner</strong><small>15,000 HP · 2.55 speed</small></span></a><a class="foe-card" href="/enemies/santa-executioner/"><span class="guide-art boss-art"><img src="/assets/ui/boss.png" alt=""></span><span><strong>Santa Executioner</strong><small>30,000 HP · 2.21 speed</small></span></a><a class="foe-card" href="/enemies/the-bastion/"><span class="guide-art boss-art"><img src="/assets/ui/boss.png" alt=""></span><span><strong>The Bastion</strong><small>75,000 HP · 2.2 speed</small></span></a></div></section><section class="guide-section"><h2>Summons and transformations</h2><div class="foe-grid"><a class="foe-card" href="/enemies/enraged/"><span class="guide-art enemy-art"><img src="/assets/ui/enemy.png" alt=""></span><span><strong>Enraged</strong><small>4,000 HP · 5 speed</small></span></a><a class="foe-card" href="/enemies/frozen/"><span class="guide-art enemy-art"><img src="/assets/ui/enemy.png" alt=""></span><span><strong>Frozen</strong><small>25 HP · 3.55 speed</small></span></a><a class="foe-card" href="/enemies/iced/"><span class="guide-art enemy-art"><img src="/assets/ui/enemy.png" alt=""></span><span><strong>Iced</strong><small>205 HP · 3 speed</small></span></a><a class="foe-card" href="/enemies/imp/"><span class="guide-art enemy-art"><img src="/assets/ui/enemy.png" alt=""></span><span><strong>Imp</strong><small>25 HP · 3.75 speed</small></span></a><a class="foe-card" href="/enemies/leasher/"><span class="guide-art enemy-art"><img src="/assets/ui/enemy.png" alt=""></span><span><strong>Leasher</strong><small>20 HP · 2.2 speed</small></span></a><a class="foe-card" href="/enemies/rock1/"><span class="guide-art enemy-art"><img src="/assets/ui/enemy.png" alt=""></span><span><strong>Rock1</strong><small>175 HP · 0 speed</small></span></a><a class="foe-card" href="/enemies/rock2/"><span class="guide-art enemy-art"><img src="/assets/ui/enemy.png" alt=""></span><span><strong>Rock2</strong><small>175 HP · 0 speed</small></span></a><a class="foe-card" href="/enemies/rock3/"><span class="guide-art enemy-art"><img src="/assets/ui/enemy.png" alt=""></span><span><strong>Rock3</strong><small>175 HP · 0 speed</small></span></a><a class="foe-card" href="/enemies/snowy/"><span class="guide-art enemy-art"><img src="/assets/ui/enemy.png" alt=""></span><span><strong>Snowy</strong><small>25 HP · 3.55 speed</small></span></a></div></section><section class="guide-section"><h2>Other enemies</h2><div class="foe-grid"><a class="foe-card" href="/enemies/umbras-soul/"><span class="guide-art enemy-art"><img src="/assets/ui/enemy.png" alt=""></span><span><strong>Umbra's Soul</strong><small>100 HP · 3 speed</small></span></a><a class="foe-card" href="/enemies/wendigo/"><span class="guide-art enemy-art"><img src="/assets/ui/enemy.png" alt=""></span><span><strong>Wendigo</strong><small>30,000 HP · 5 speed</small></span></a></div></section></div></div>
+    <section id="section" hidden=""></section>
+  </main>
+
+  <footer class="wrap">
+    <span>Tower Defense Elite Wiki</span>
+    <a href="#top">Back to top<svg aria-hidden="true"><use href="#down"></use></svg></a>
+  </footer></body></html>

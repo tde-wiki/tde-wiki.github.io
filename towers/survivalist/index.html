@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en" translate="no"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#181818">
+  <meta name="google" content="notranslate">
+  <meta name="description" content="Survivalist is a melee tower with a short reach. From level 4, every fourth hit is a critical strike. At level 5, critical strikes also slow the target by 20% for 2 seconds.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://tde-wiki.github.io/towers/survivalist/">
+  <title>Survivalist · Tower Defense Elite Wiki</title>
+  <link rel="icon" type="image/png" href="/assets/logo.png">
+  <link rel="stylesheet" href="/styles.css?v=level1">
+  <link rel="stylesheet" href="/towers.css?v=level1">
+  <script defer="" src="/tower-data.js?v=static1"></script>
+  <script defer="" src="/towers.js?v=static1"></script>
+  <link rel="stylesheet" href="/article.css?v=level1">
+  <script defer="" src="/article.js?v=static1"></script>
+  <link rel="stylesheet" href="/encounters.css?v=level1">
+  <script defer="" src="/encounters-data.js?v=static1"></script>
+  <script defer="" src="/encounters.js?v=static1"></script>
+  <script defer="" src="/wiki.js?v=static1"></script>
+</head>
+<body id="top">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"></circle><path d="m16 16 5 5"></path></symbol>
+    <symbol id="bars" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"></path></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"></path></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M6 18 18 6H7m11 0v11"></path></symbol>
+  </svg>
+
+  <header class="wrap">
+    <div class="masthead">
+      <a class="brand" href="/">
+        <img src="/assets/logo.png" width="1829" height="1028" alt="">
+        <span>Tower Defense Elite Wiki</span>
+      </a>
+      <form class="finder" role="search">
+        <div class="search-bar">
+          <button type="submit" aria-label="Search"><svg><use href="#search"></use></svg></button>
+          <input id="query" type="search" placeholder="Search the wiki" autocomplete="off" spellcheck="false" role="combobox" aria-controls="results" aria-autocomplete="list" aria-expanded="false" aria-label="Search the wiki" aria-keyshortcuts="/" enterkeyhint="search">
+          <kbd aria-hidden="true">/</kbd>
+          <button id="clear" type="button" aria-label="Clear search" hidden=""><svg><use href="#close"></use></svg></button>
+        </div>
+        <div class="popup" id="matches" hidden="">
+          <div id="results" role="listbox" aria-label="Search results"></div>
+          <p class="no-results" role="status" hidden="">No matching pages.</p>
+        </div>
+      </form>
+      <div class="dropdown history">
+        <button type="button" aria-label="Recently viewed" title="Recently viewed" aria-controls="history" aria-expanded="false">
+          <img src="/assets/ui/history.png" alt="">
+        </button>
+        <div class="popup" id="history" hidden="">
+          <strong>Recently viewed</strong>
+          <div id="recent"></div>
+        </div>
+      </div>
+      <button type="button" id="mobile" aria-label="Navigation" aria-controls="nav" aria-expanded="false">
+        <svg><use href="#bars"></use></svg>
+      </button>
+    </div>
+    <div class="navbar">
+      <nav id="nav" aria-label="Main navigation"><a href="/">Main Page</a><div class="dropdown"><button type="button" aria-expanded="false" aria-controls="menu-towers">Towers &amp; Units<svg class="chevron" aria-hidden="true"><use href="#down"></use></svg></button><div class="popup" id="menu-towers" hidden=""><a href="/towers/" aria-current="page"><img src="/assets/ui/tower.png" alt="">Towers</a><a href="/units/"><img src="/assets/ui/units.png" alt="">Units</a></div></div><div class="dropdown"><button type="button" aria-expanded="false" aria-controls="menu-enemies">Enemies &amp; Bosses<svg class="chevron" aria-hidden="true"><use href="#down"></use></svg></button><div class="popup" id="menu-enemies" hidden=""><a href="/enemies/"><img src="/assets/ui/enemy.png" alt="">Enemies</a><a href="/bosses/"><img src="/assets/ui/boss.png" alt="">Bosses</a></div></div><div class="dropdown"><button type="button" aria-expanded="false" aria-controls="menu-maps">Gameplay<svg class="chevron" aria-hidden="true"><use href="#down"></use></svg></button><div class="popup" id="menu-maps" hidden=""><a href="/maps/"><img src="/assets/ui/maps.png" alt="">Maps</a><a href="/gamemodes/"><img src="/assets/ui/gamemodes.png" alt="">Gamemodes</a><a href="/waves/"><img src="/assets/ui/wave.png" alt="">Waves</a><a href="/modifiers/"><img src="/assets/ui/modifiers.png" alt="">Modifiers</a></div></div><div class="dropdown"><button type="button" aria-expanded="false" aria-controls="menu-mastery">Progression<svg class="chevron" aria-hidden="true"><use href="#down"></use></svg></button><div class="popup" id="menu-mastery" hidden=""><a href="/mastery/"><img src="/assets/ui/mastery.png" alt="">Mastery</a><a href="/skins/"><img src="/assets/ui/skins.png" alt="">Skins</a><a href="/cores/"><img src="/assets/ui/core.png" alt="">Cores</a><a href="/achievements/"><img src="/assets/ui/achievements.png" alt="">Achievements</a></div></div><a href="/journal/">Journal</a></nav>
+      <a class="play" href="https://www.roblox.com/games/99599514767659/" target="_blank" rel="noopener noreferrer">
+        <img src="/assets/ui/play.png" alt="">Play on Roblox<svg aria-hidden="true"><use href="#external"></use></svg>
+      </a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="crumbs">
+      <a href="/">Main Page</a>
+      <span aria-hidden="true">/</span>
+      <a href="/towers/">Towers</a>
+    </div>
+    <div class="heading">
+      <h1 tabindex="-1">Survivalist</h1>
+      <a class="switch" href="/categories/" hidden="">All Categories <svg aria-hidden="true"><use href="#down"></use></svg></a>
+    </div>
+    <div id="index" hidden="">
+      <div class="features">
+        <a href="/towers/">
+          <span class="picture squad" aria-hidden="true">
+            <img class="left" src="/assets/gallery/anarchist/default/1.png" alt="">
+            <img class="right" src="/assets/gallery/survivalist/default/1.png" alt="">
+            <img class="center" src="/assets/gallery/striker/default/1.png" alt="">
+          </span>
+          <span class="caption"><img src="/assets/ui/tower.png" alt="">Towers</span>
+        </a>
+        <a href="/bosses/">
+          <span class="picture boss" aria-hidden="true"><img src="/assets/ui/boss.png" alt=""></span>
+          <span class="caption"><img src="/assets/ui/boss.png" alt="">Bosses</span>
+        </a>
+
+      </div>
+      <div class="topics"></div>
+    </div>
+    <div id="directory" hidden=""></div>
+    <div id="tower-content"><div class="page-tabs" role="navigation" aria-label="Tower pages"><a href="/towers/survivalist/" aria-current="page">Article</a><a href="/towers/survivalist/gallery/"><img src="/assets/ui/camera.png" alt="">Gallery</a></div><div class="article-lead" data-category="Starter"><aside class="tower-intro" aria-label="Tower information"><a class="portrait-link art" href="/towers/survivalist/gallery/"><img class="portrait" src="/assets/gallery/survivalist/default/1.png" alt=""><span>View gallery <svg aria-hidden="true"><use href="#external"></use></svg></span></a><p class="tower-role"><strong>Starter</strong> · Melee</p><dl><div><dt>Unlock cost</dt><dd class="unlock"><img src="/assets/ui/token.png" alt="Tokens" title="Tokens">200</dd></div><div><dt>Placement</dt><dd>$550</dd></div><div><dt>Max level</dt><dd>5</dd></div><div><dt>Total cost</dt><dd>$16,500</dd></div></dl></aside><div class="article-body"><h2>Overview</h2><p>Survivalist is a melee tower with a short reach. From level 4, every fourth hit is a critical strike. At level 5, critical strikes also slow the target by 20% for 2 seconds.</p><div class="stat-toolbar"><h2>Upgrades</h2></div><div class="level-picker" role="group" aria-label="Tower level"><button type="button" aria-pressed="true"><span>Lv.</span> 1</button><button type="button" aria-pressed="false"><span>Lv.</span> 2</button><button type="button" aria-pressed="false"><span>Lv.</span> 3</button><button type="button" aria-pressed="false"><span>Lv.</span> 4</button><button type="button" aria-pressed="false"><span>Lv.</span> 5</button></div><div class="level-readout" aria-live="polite"><div class="level-cost"><strong>Placement · $550</strong><span>Total spent $550</span></div><dl class="level-facts"><div><dt><span class="stat-label"><img src="/assets/ui/damage.png" alt="">Damage</span></dt><dd>8</dd></div><div><dt><span class="stat-label"><img src="/assets/ui/cooldown.png" alt="">Cooldown</span></dt><dd>1s</dd></div><div><dt><span class="stat-label"><img src="/assets/ui/range.png" alt="">Range</span></dt><dd>4</dd></div><div><dt><span class="stat-label"><img src="/assets/ui/dps.png" alt="">DPS</span></dt><dd>8</dd></div><div><dt><span class="stat-label"><img src="/assets/ui/hp.png" alt="">HP</span></dt><dd>125</dd></div><div><dt><span class="stat-label"><img src="/assets/ui/detection.png" alt="">Detection</span></dt><dd><span class="absent">—</span></dd></div></dl></div></div></div><h2 class="full-heading">Level stats</h2><p class="scroll-hint">Scroll sideways to compare levels. The tables move together.</p><div class="stat-scroll" role="region" aria-label="Attack" tabindex="0"><table class="level-stats" aria-label="Attack"><thead><tr><th scope="col">Attack</th><th scope="col">Lv. 1</th><th scope="col">Lv. 2</th><th scope="col">Lv. 3</th><th scope="col">Lv. 4</th><th scope="col">Lv. 5</th></tr></thead><tbody><tr><th scope="row"><span class="stat-label"><img src="/assets/ui/damage.png" alt="">Damage</span></th><td>8</td><td>12</td><td>20</td><td>30</td><td>60</td></tr><tr><th scope="row"><span class="stat-label"><img src="/assets/ui/cooldown.png" alt="">Cooldown</span></th><td>1s</td><td>1s</td><td>0.9s</td><td>0.75s</td><td>0.65s</td></tr><tr><th scope="row"><span class="stat-label"><img src="/assets/ui/range.png" alt="">Range</span></th><td>4</td><td>4</td><td>5</td><td>6</td><td>6.5</td></tr><tr><th scope="row"><span class="stat-label"><img src="/assets/ui/dps.png" alt="">DPS</span></th><td>8</td><td>12</td><td>22.2</td><td>56.7</td><td>175</td></tr><tr><th scope="row"><span class="stat-label"><img src="/assets/ui/detection.png" alt="">Detection unlock</span></th><td><span class="absent">—</span></td><td><span class="absent">—</span></td><td>HD+</td><td><span class="absent">—</span></td><td><span class="absent">—</span></td></tr></tbody></table></div><div class="stat-scroll" role="region" aria-label="Upgrades" tabindex="0"><table class="level-stats" aria-label="Upgrades"><thead><tr><th scope="col">Upgrades</th><th scope="col">Lv. 1</th><th scope="col">Lv. 2</th><th scope="col">Lv. 3</th><th scope="col">Lv. 4</th><th scope="col">Lv. 5</th></tr></thead><tbody><tr><th scope="row"><span class="stat-label"><img src="/assets/ui/price.png" alt="">Price</span></th><td>$550</td><td>$450</td><td>$1,200</td><td>$4,200</td><td>$10,100</td></tr><tr><th scope="row"><span class="stat-label"><img src="/assets/ui/price.png" alt="">Total spent</span></th><td>$550</td><td>$1,000</td><td>$2,200</td><td>$6,400</td><td>$16,500</td></tr><tr><th scope="row"><span class="stat-label"><img src="/assets/ui/price.png" alt="">Cost per DPS</span></th><td>$68.8</td><td>$83.3</td><td>$99</td><td>$112.9</td><td>$94.3</td></tr><tr><th scope="row"><span class="stat-label"><img src="/assets/ui/hp.png" alt="">HP</span></th><td>125</td><td>200</td><td>350</td><td>550</td><td>1,000</td></tr></tbody></table></div><div class="stat-scroll" role="region" aria-label="Critical hits" tabindex="0"><table class="level-stats" aria-label="Critical hits"><thead><tr><th scope="col">Critical hits</th><th scope="col">Lv. 1</th><th scope="col">Lv. 2</th><th scope="col">Lv. 3</th><th scope="col">Lv. 4</th><th scope="col">Lv. 5</th></tr></thead><tbody><tr><th scope="row"><span class="stat-label"><img src="/assets/ui/critical.png" alt="">Critical damage</span></th><td><span class="absent">—</span></td><td><span class="absent">—</span></td><td><span class="absent">—</span></td><td>80</td><td>275</td></tr><tr><th scope="row"><span class="stat-label"><img src="/assets/ui/critical.png" alt="">Hits per critical</span></th><td><span class="absent">—</span></td><td><span class="absent">—</span></td><td><span class="absent">—</span></td><td>4</td><td>4</td></tr><tr><th scope="row"><span class="stat-label"><img src="/assets/ui/slow.png" alt="">Slow on critical</span></th><td><span class="absent">—</span></td><td><span class="absent">—</span></td><td><span class="absent">—</span></td><td><span class="absent">—</span></td><td>20%</td></tr><tr><th scope="row"><span class="stat-label"><img src="/assets/ui/timer.png" alt="">Slow duration</span></th><td><span class="absent">—</span></td><td><span class="absent">—</span></td><td><span class="absent">—</span></td><td><span class="absent">—</span></td><td>2s</td></tr></tbody></table></div><p class="related"><a href="/towers/">All towers</a></p><p class="balance-note">Balance table · December 20, 2026. In-game values may vary. A dash means no value is listed.</p></div>
+    <div id="guide" hidden=""></div>
+    <section id="section" hidden=""></section>
+  </main>
+
+  <footer class="wrap">
+    <span>Tower Defense Elite Wiki</span>
+    <a href="#top">Back to top<svg aria-hidden="true"><use href="#down"></use></svg></a>
+  </footer></body></html>

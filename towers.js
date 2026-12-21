@@ -22,7 +22,7 @@ const statIcons = [
 
 function statLabel(name) {
   const icon = statIcons.find(([pattern]) => pattern.test(name))?.[1] || 'units';
-  return '<span class="stat-label"><img src="assets/ui/' + icon + '.png" alt="">' + name + '</span>';
+  return '<span class="stat-label"><img src="/assets/ui/' + icon + '.png" alt="">' + name + '</span>';
 }
 
 function formatStat(key, value) {
@@ -41,7 +41,7 @@ function switcher(label, options, selected) {
 }
 
 function portrait(tower) {
-  const small = tower.image.startsWith('assets/ui/');
+  const small = tower.image.startsWith('/assets/ui/');
   return '<img class="portrait' + (small ? ' symbol' : '') + '" src="' + tower.image + '" alt="">';
 }
 
@@ -50,12 +50,12 @@ const towerCategories = ['Starter', 'Intermediate', 'Elite', 'Unreleased', 'Admi
 function unlockPrice(tower) {
   if (tower.tokens == null) return tower.category;
   if (tower.tokens === 0) return 'Free';
-  return '<img src="assets/ui/token.png" alt="Tokens" title="Tokens">' + statNumber.format(tower.tokens);
+  return '<img src="/assets/ui/token.png" alt="Tokens" title="Tokens">' + statNumber.format(tower.tokens);
 }
 
 function towerCard(tower) {
   const subtitle = tower.tokens == null ? tower.role : tower.category;
-  return '<a class="tower-card" href="#towers/' + tower.id + '">' +
+  return '<a class="tower-card" href="/towers/' + tower.id + '/">' +
     '<strong>' + tower.name + '</strong><small>' + subtitle + '</small>' +
     portrait(tower) + '<span class="unlock">' + unlockPrice(tower) + '</span></a>';
 }
@@ -75,7 +75,7 @@ function overviewRow(tower, i) {
   const get = key => formatStat(key, stats[key]?.[i]);
   const level = tower.levels[i];
   const branch = level.match(/[AB]$/)?.[0];
-  const href = '#towers/' + tower.id + (branch === 'B' ? '/b' : '');
+  const href = '/towers/' + tower.id + (branch === 'B' ? '/b/' : '/');
   const suffix = branch ? ' · ' + level : '';
   let subtitle = tower.role;
   if (stats['Cash per wave']) subtitle = get('Cash per wave') + ' per wave';
@@ -106,7 +106,7 @@ let comparisonMode = 'Placement';
 
 function towerIndex(root) {
   root.innerHTML =
-    '<div class="tower-overview"><p><strong>Towers</strong> defend the path against <a href="#enemies">enemies</a>. ' +
+    '<div class="tower-overview"><p><strong>Towers</strong> defend the path against <a href="/enemies/">enemies</a>. ' +
     'Some deal damage or slow enemies down, while others deploy units or earn cash each wave.</p>' +
     '<p>Unlock towers with Tokens in the lobby. During a match, use cash to place and upgrade them.</p></div>' +
     '<details class="compare"><summary>Compare tower stats</summary>' +
