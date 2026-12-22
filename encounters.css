@@ -20,46 +20,21 @@
 .guide-art.enemy-art { --tint: #4a474e }
 .guide-art.boss-art { --tint: #703b3c }
 .guide-art img.render { width: 100%; max-width: 100%; height: 100%; min-height: 0; min-width: 0 }
-.foe-card .guide-art img.render { max-height: 70px }
 .guide-info .guide-art img.render { max-height: 160px }
-.foe-filters { display: flex; align-items: center; gap: 12px; font-size: 15px }
-.foe-filters input, .foe-filters select {
-  border-radius: 4px;
-  background: #1d1d1d;
-  border: 1px solid #515151;
-  min-height: 42px;
-  font: inherit;
-  color: var(--text);
-  padding: 8px 12px;
-}
-.foe-filters input { width: 100%; max-width: 380px }
-.foe-filters input:focus, .foe-filters select:focus { outline: 1px solid var(--link) }
-.foe-filters span { color: var(--subtle); margin-left: auto }
-.foe-results > p { margin: 24px 0 }
-.foe-results section:first-child { border: 0; padding-top: 0 }
-.foe-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 14px }
-.foe-card, .mode-entry, .boss-entry, .guide-info {
+.mode-entry, .guide-info {
   border: 1px solid #464646;
   background: #2c2c2c;
   border-radius: 5px;
   overflow: hidden;
 }
-.foe-card { display: flex; align-items: center; gap: 12px; line-height: 1.3 }
-.foe-card .guide-art { flex: 0 0 64px; align-self: stretch; min-height: 70px }
-.foe-card small, .boss-entry small, .mode-entry small {
+.mode-entry small {
   display: block;
   font-size: 14px;
   color: #c6c6c6;
   margin-top: 4px;
 }
-#guide :is(.foe-card,.mode-entry,.boss-entry):hover { text-decoration: none; background-color: #363636; border-color: #97719f }
-#guide :is(.foe-card,.mode-entry,.boss-entry):hover strong { color: white }
-.boss-list { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px }
-.boss-entry { text-align: center; padding-bottom: 16px }
-.boss-entry strong { display: block; font-size: 19px; margin: 12px 0 6px }
-.boss-entry > span + strong + span { font-size: 15px; color: var(--text) }
-.boss-entry .guide-art { height: 145px }
-.boss-entry img { width: 98px }
+#guide .mode-entry:hover { text-decoration: none; background-color: #363636; border-color: #97719f }
+#guide .mode-entry:hover strong { color: white }
 #guide .tutorial { --accent: #cbb6ed; --tint: #5b4975 }
 #guide .casual { --accent: #a5e3b2; --tint: #345a40 }
 #guide .standard { --accent: #9dcffa; --tint: #315374 }
@@ -122,7 +97,6 @@
 .trials p { font-size: 15px; margin-top: 4px }
 
 @media (max-width: 1100px) {
-  .foe-grid { grid-template-columns: repeat(3,minmax(0,1fr)) }
   .mode-entry { gap: 11px }
   .mode-entry .guide-art { flex-basis: 21% }
   .mode-loot { margin-right: 10px; font-size: 14px }
@@ -132,9 +106,6 @@
   .mode-entry .guide-art { flex-basis: 110px; min-height: 112px }
   .mode-loot { margin-right: 18px }
   .guide-layout { gap: 20px; grid-template-columns: minmax(0,1fr) 235px }
-  .foe-card { font-size: 15px; gap: 8px }
-  .foe-card .guide-art { flex-basis: 52px }
-  .foe-card small { font-size: 13px }
   .guide-copy .guide-facts { grid-template-columns: 1fr }
 }
 @media (max-width: 780px) {
@@ -142,29 +113,12 @@
   .guide-info { display: grid; grid-template-columns: 34% auto }
   .guide-info .guide-art { height: auto }
   .guide-info .guide-art img { width: 60%; max-width: 116px }
-  .foe-grid { grid-template-columns: repeat(2,minmax(0,1fr)) }
-  .boss-list { gap: 8px }
-  .boss-entry strong { font-size: 16px }
-  .boss-entry .guide-art { height: 110px }
-  .boss-entry img { width: 74px }
-  .foe-filters input { font-size: 16px; max-width: none }
-  .foe-filters span { display: none }
   #guide h2 { font-size: 19px }
   #guide p { font-size: 15px }
   .guide-scroll table, .guide-scroll thead tr { font-size: 14px }
 }
 @media (max-width: 580px) {
-  .foe-filters { gap: 6px }
-  .foe-filters select { max-width: 49%; padding-inline: 5px; font-size: 14px }
-  .foe-grid { gap: 7px }
-  .foe-card { display: block; text-align: center; padding-bottom: 10px }
-  .foe-card .guide-art { min-height: 66px; margin-bottom: 8px }
-  .foe-card img { width: 42px }
-  .foe-card small { font-size: 12px }
-  .trials, .resist, .boss-list { grid-template-columns: 1fr }
-  .boss-entry { display: block; text-align: left; padding-bottom: 0 }
-  .boss-entry .guide-art { float: left; height: 106px; width: 30%; margin-right: 12px }
-  .boss-entry img { width: 60% }
+  .trials, .resist { grid-template-columns: 1fr }
   .mode-entry { display: grid; grid-template-columns: 28% auto; gap: 4px 11px }
   .mode-summary { padding-top: 9px }
   .mode-entry .guide-art { grid-row: span 2 }
@@ -194,4 +148,127 @@
   .wave-guide td:nth-child(4)::before { content: "Interval" }
   .wave-guide td:last-child { grid-column: 1 / -1; color: #ffce75; font-size: 13px }
   .wave-guide td:last-child:empty { display: none }
+}
+
+/* Enemy directory */
+.enemy-tools, .enemy-filters, .mode-pills, .enemy-filters label, .enemy-caption,
+.enemy-id, .first-waves, .boss-schedule, .boss-schedule div, .phase-strip, .boss-waves li, .boss-waves li a {
+  display: flex; align-items: center; gap: 10px;
+}
+.enemy-tools, .enemy-caption { justify-content: space-between; flex-wrap: wrap }
+.enemy-tools, .enemy-caption, .enemy-table, .boss-schedule, .boss-waves { font-size: 15px }
+.enemy-filters input, .enemy-filters select, .mode-pills {
+  background: #191919; border: 1px solid #494949; color: var(--text); border-radius: 5px;
+}
+.enemy-filters input, .enemy-filters select { font: inherit; padding: 9px 12px; height: 42px }
+.enemy-filters label { position: relative; min-width: 0 }
+.enemy-filters label svg { position: absolute; left: 12px; width: 17px; color: #bdbdbd }
+.enemy-filters input { padding-left: 37px; width: 230px }
+.enemy-filters input::placeholder { color: #bcbcbc }
+.mode-pills { gap: 2px; padding: 3px }
+.mode-pills button { padding: 7px 12px; color: #d3d3d3; border-radius: 3px; white-space: nowrap }
+.mode-pills button:hover { background: #333 }
+.mode-pills [aria-pressed=true] { background: #423548; color: var(--accent); font-weight: bold; box-shadow: inset 0 -2px var(--accent) }
+.mode-pills :is(.casual,.standard,.trial,.tutorial)[aria-pressed=true] { background: var(--tint) }
+.enemy-caption { margin: 20px 0 10px; color: var(--subtle); font-size: 14px }
+.enemy-caption strong { color: #ddd }
+.enemy-table { width: 100%; text-align: left; border: 1px solid var(--line); border-spacing: 0; border-radius: 5px; background: #292929 }
+.enemy-table :is(td,th) { padding: 7px 12px; font-weight: 500 }
+.enemy-table thead th { position: sticky; top: 0; z-index: 1; background: #393939; padding-block: 0 }
+.enemy-table thead button { padding: 12px 0; font-weight: bold; gap: 6px }
+.enemy-table thead span { color: #aaa; font-size: 14px }
+.enemy-table th:not([aria-sort=none]) button, .enemy-table button:hover { color: var(--link) }
+.enemy-table tr > :first-child { width: 37% }
+.enemy-table tr > :last-child { width: 30% }
+.enemy-table tbody :is(th,td) { border-top: 1px solid #414141 }
+.enemy-table tbody tr:hover { background: #323232 }
+.enemy-table tbody td:not(:last-child) { white-space: nowrap }
+.enemy-id .guide-art { width: 56px; height: 56px; flex: none; border-radius: 4px; overflow: hidden }
+.enemy-id strong { font-size: 16px; line-height: 1.15 }
+.enemy-id small, .boss-waves small { display: block; color: #c3c3c3; margin-top: 3px; font-size: 13px; line-height: 1.28 }
+.enemy-table .shield { display: block; color: #a7d6fe; font-size: 13px }
+.first-waves, .boss-schedule div { flex-wrap: wrap; gap: 5px; font-size: 14px }
+#guide a.wave-link { color: var(--accent); background: color-mix(in srgb, var(--tint) 48%, #222); padding: 4px 7px; border-radius: 3px; white-space: nowrap; font-size: 13px }
+#guide a.wave-link:hover { color: #fff; background: var(--tint) }
+.enemy-empty button { display: inline; text-decoration: underline; color: var(--link) }
+/* Boss profiles */
+.boss-profiles, .boss-waves { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px }
+.boss-profile, .boss-waves section { background: #2a2a2a; border: 1px solid #484848; border-radius: 6px; overflow: hidden }
+.boss-profile, .boss-body { display: flex; flex-direction: column }
+.boss-profile { --hue: #743631; --highlight: #ffc09f }
+.boss-profile.the-bastion { --hue: #335470; --highlight: #a6d9ff }
+#guide .boss-hero {
+  color: #fff; display: flex; align-items: center; gap: 12px; padding-right: 10px;
+  background: radial-gradient(ellipse at 18% 80%,var(--hue),transparent 66%),linear-gradient(120deg,#302e30,#1b1b1c);
+  border-bottom: 1px solid var(--hue);
+}
+#guide .boss-hero:hover { text-decoration: none }
+.boss-hero > img { width: 42%; height: 190px; object-fit: contain; filter: drop-shadow(0 6px 6px #0006) }
+#guide .boss-hero h2 { font-size: clamp(20px,2.1vw,28px); letter-spacing: -.5px; margin-bottom: 7px }
+.boss-hero strong { display: block; color: var(--highlight); font-size: 22px; margin-bottom: 4px }
+.boss-hero small, .boss-hero span { font-size: 14px; font-weight: 500 }
+.boss-body { padding: 18px; font-size: 15px; flex: 1 }
+.phase-strip { gap: 5px 13px; margin: 14px 0; flex-wrap: wrap; font-size: 14px }
+.phase-strip b { color: var(--highlight) }
+.boss-schedule { align-items: baseline; padding-block: 10px; border-top: 1px solid #474747 }
+.boss-schedule strong { min-width: 72px; color: var(--accent) }
+.boss-more { margin-top: auto; padding-top: 14px; font-weight: bold }
+.boss-allies { border-top: 1px solid var(--line); padding-top: 10px; line-height: 1.65 }
+.article-index { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(150px,100%),1fr)); gap: 10px 16px }
+.boss-waves { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; align-items: start; margin-top: 18px }
+#guide .boss-waves h3 { margin: 0; padding: 12px 14px; background: color-mix(in srgb, var(--tint) 35%,#252525) }
+#guide .boss-waves h3 a { color: var(--accent) }
+.boss-waves ul { padding: 0; margin: 0 }
+.boss-waves li { border-top: 1px solid var(--line); padding: 5px 12px; min-height: 54px }
+.boss-waves li img { width: 24px; height: 24px; object-fit: contain }
+.boss-waves li img.render { width: 42px; height: 42px }
+#guide .boss-waves li a + a { color: #eee; gap: 7px; font-weight: bold }
+.boss-waves .wave-link { min-width: 68px; justify-content: center }
+.journal-row { display: grid; grid-template-columns: 115px 1fr; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line) }
+.skin-line { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 10px }
+.skin-line a { background: #303030; border-radius: 4px; font-size: 14px; text-align: center; padding-bottom: 6px }
+.skin-line img { width: 100%; aspect-ratio: 1; object-fit: contain }
+@media (max-width: 1000px) {
+  .enemy-filters { width: 100% }
+  .enemy-filters label { flex: 1 }
+  .enemy-filters input { width: 100% }
+  .boss-waves { grid-template-columns: repeat(auto-fit,minmax(min(100%, 255px),1fr)) }
+  .boss-hero > img { height: 160px }
+}
+@media (max-width: 800px) {
+  .boss-profiles { grid-template-columns: 1fr }
+  .skin-line { grid-template-columns: repeat(3,minmax(0,1fr)) }
+  .enemy-table, .enemy-table tbody, .enemy-table thead { display: block }
+  .enemy-table { border: 0; background: none }
+  .enemy-table thead { position: sticky; z-index: 1; top: 0 }
+  .enemy-table thead tr { display: flex; justify-content: space-between; background: #393939; padding: 0 8px }
+  .enemy-table tr > :first-child, .enemy-table tr > :last-child { width: auto }
+  .enemy-table thead th { padding: 0; position: static }
+  .enemy-table thead button { gap: 3px; font-size: 13px }
+  .enemy-table tbody tr { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; margin-top: 8px; padding: 12px; border: 1px solid #464646; border-radius: 4px; background: #2b2b2b }
+  .enemy-table tbody :is(th,td) { border: 0; padding: 0 }
+  .enemy-table tbody th, .enemy-table td:last-child { grid-column: 1/-1 }
+  .enemy-table td[data-stat]::before { content: attr(data-stat); color: var(--subtle); display: block; font-size: 13px }
+  .enemy-table .shield { white-space: normal }
+}
+@media (max-width: 540px) {
+  .enemy-tools, .mode-pills { width: 100% }
+  .mode-pills { flex-wrap: wrap }
+  .mode-pills button { flex: auto; justify-content: center; padding: 7px 4px; font-size: 13px }
+  .enemy-filters { flex-wrap: wrap }
+  .enemy-filters label { flex-basis: 150px }
+  .enemy-filters select { max-width: 100%; flex: auto }
+  .enemy-caption { font-size: 13px; flex-wrap: nowrap }
+  .enemy-caption strong { white-space: nowrap }
+  .boss-body { padding: 14px }
+  .boss-hero > img { width: 37%; height: 140px }
+  .boss-hero strong { font-size: 18px }
+  #guide .boss-hero { gap: 6px }
+  .boss-schedule { font-size: 14px }
+  .journal-row { grid-template-columns: 1fr; gap: 5px }
+}
+@media (max-width: 390px) {
+  .enemy-table thead button { font-size: 12px; gap: 1px }
+  .enemy-table thead span { font-size: 11px }
+  .enemy-table thead tr { padding: 0 4px }
 }

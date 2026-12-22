@@ -49,7 +49,7 @@ function buildNavigation() {
 
   const topics = ['units', 'enemies', 'mastery', 'maps', 'skins', 'gamemodes', 'cores', 'waves', 'achievements', 'modifiers'];
   $('.topics').innerHTML = topics.map(link).join('');
-  $('#directory').innerHTML = [...categories].sort().map(link).join('');
+  $('#directory').innerHTML = [...categories, 'journal'].sort().map(link).join('');
 }
 
 function readHistory() {
@@ -205,14 +205,11 @@ function renderPage(move = true) {
   const tower = towerPages.get(item);
   const inTowers = item === 'towers' || !!tower;
   const guide = $('#guide');
-  const inGuide = !!entry || ['achievements','cores','modifiers','maps','mastery','units','enemies','bosses','gamemodes','waves'].includes(item);
+  const inGuide = directory || (!!item && !inTowers);
   const category = entry ? (entry.waves ? 'gamemodes' : entry.size === 'Boss' ? 'bosses' : 'enemies') :
     tower ? 'towers' : null;
   guide.hidden = !inGuide;
-  renderGuide(guide, item, wave);
-  $('#section').hidden = !item || inTowers || inGuide;
-  $('#section').innerHTML = $('#section').hidden ? '' :
-    '<h2>Articles</h2><p>There are no articles in this section yet.</p>';
+  renderGuide(guide, directory ? 'categories' : item, wave);
   const content = $('#tower-content');
   content.hidden = !inTowers;
   content.replaceChildren();
@@ -223,7 +220,7 @@ function renderPage(move = true) {
   $('.crumbs').hidden = home;
   $('.crumbs span').hidden = parent.hidden = directory || item === 'journal';
   $('.switch').hidden = !home;
-  const heading = item ? label(item) : directory ? 'All Categories' : 'Explore';
+  const heading = item ? label(item) : directory ? 'All Categories' : 'Tower Defense Elite Wiki';
   $('h1').innerHTML = item && !tower && !entry ? titleWithIcon(item) : heading;
   const summaries = {
     '': 'Explore Tower Defense Elite on Roblox. Browse tower upgrades, enemies, bosses, gamemodes and wave schedules.',
@@ -235,8 +232,10 @@ function renderPage(move = true) {
     maps: 'Compare Scorched Desert and Pinewood Isles in Tower Defense Elite with map previews, difficulty ratings and path lengths.',
     mastery: 'Compare starting Module and Token costs, level ranges and stat bonuses for each tower in Tower Defense Elite Mastery.',
     units: 'Compare Assault Outpost units at every level in Tower Defense Elite. Check deployment counts, health, speed, weapons and Vanguard controls.',
-    enemies: 'Find Tower Defense Elite enemies by name and check their health, speed, traits and wave appearances.',
-    bosses: 'Explore Tower Defense Elite bosses, their phases, abilities and wave appearances.',
+    journal: 'Find enemy discovery rewards and journal achievement requirements in Tower Defense Elite.',
+    skins: 'Browse Tower Defense Elite tower skins and compare full renders of every available upgrade level.',
+    enemies: 'Compare enemy HP, shields, movement speed, cash and first wave appearances by gamemode in Tower Defense Elite.',
+    bosses: 'Check Executioner and The Bastion phase thresholds, wave HP and every scheduled wave boss in Tower Defense Elite.',
     gamemodes: 'Compare Tower Defense Elite gamemodes, wave counts, party scaling and rewards.',
     waves: 'Browse every wave by gamemode to see enemy counts, spawn timing, bonuses and boss waves.'
   };
@@ -252,7 +251,7 @@ function renderPage(move = true) {
     const groups = entry.waves[wave - 1].groups.map(g => g.count + ' × ' + g.name);
     description = heading + ' wave ' + wave + ' in Tower Defense Elite. Spawn groups include ' + groups.slice(0, 5).join(', ') + '.';
   }
-  const empty = !$('#section').hidden || (gallery && tower && !$('.skin-thumb'));
+  const empty = gallery && tower && !$('.skin-thumb');
   $('meta[name="robots"]').content = empty ? 'noindex,follow' : 'index,follow';
   $('meta[name="description"]').content = description || heading + ' · Tower Defense Elite Wiki';
   const canonical = wave === 1 ? item : route;

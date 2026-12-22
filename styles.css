@@ -221,8 +221,7 @@ h1 img { width: 39px }
 .topics img, #directory img { width: 32px; height: 32px }
 .crumbs { margin-bottom: 18px; font-size: 15px }
 .crumbs span { margin-inline: 6px; color: #999 }
-#section h2 { font-size: 20px; border-bottom: 1px solid #494949; padding-block: 10px }
-#section p { padding-block: 16px 70px; color: var(--subtle) }
+.wiki-intro { color: #d3d3d3; line-height: 1.5; margin: -4px 0 20px; max-width: 76ch }
 #directory { gap: 10px }
 #directory a { height: 56px }
 footer { justify-content: space-between; color: #a9a9a9; font-size: 14px; padding: 19px 0 28px }

@@ -56,6 +56,12 @@ async function build(browser) {
       }
       const canonical = html.querySelector('link[rel=canonical]').href;
       const index = html.querySelector('meta[name=robots]').content.startsWith('index');
+      if (index && !['/', '/categories/'].includes(url)) {
+        const body = html.querySelector('#guide:not([hidden]), #tower-content:not([hidden])');
+        if (!body?.textContent.trim() || /There are no articles|Enable JavaScript/i.test(body.textContent)) {
+          throw Error('Missing static content on ' + url);
+        }
+      }
       if (url !== '/' && !html.querySelector('#index').hidden) throw Error('Unknown page ' + url);
       pages.push({ url, index: index && canonical === location.href, html: '<!doctype html>\n' + html.outerHTML + '\n' });
     }
@@ -76,6 +82,7 @@ async function build(browser) {
     fs.writeFileSync(path.join(dir, 'index.html'), page.html);
     if (page.index) sitemap.push('  <url><loc>' + origin + page.url + '</loc></url>');
   }
+  fs.writeFileSync(path.join(__dirname, 'robots.txt'), 'User-agent: *\nAllow: /\n\nSitemap: ' + origin + '/sitemap.xml\n');
   fs.writeFileSync(path.join(__dirname, 'sitemap.xml'), [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',

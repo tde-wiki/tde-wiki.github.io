@@ -45,57 +45,195 @@ const direct = new Map(enemyList.map(enemy =>
   [enemy, modeList.filter(mode => appearances(enemy, mode).length)]));
 const parents = enemy => enemyList.filter(e => e.related?.includes(enemy.name));
 
-function enemyClass(enemy) {
-  if (enemy.size === 'Boss') return 'Bosses';
-  if (direct.get(enemy).length) return 'Wave enemies';
-  if (parents(enemy).length) return 'Summons and transformations';
-  return 'Other enemies';
+// Short identifiers for the comparison table. Full mechanics live on each article.
+const enemyNotes = {
+  abwasted: 'Weak to bullets and explosions', alchemist: 'Heals and conceals allies',
+  brute: 'Speeds up when Leasher dies', bulky: 'Resists melee damage',
+  bulwark: 'Stuns towers for 2s', delver: 'Creates rocks on the path',
+  demon: 'Splits into three Imps', dormant: 'Transforms after 4–6s',
+  enraged: 'Fast form of Dormant', executioner: 'Rage at 40% HP',
+  faded: 'Requires hidden detection', 'flesh-cluster': 'Released by Splatter',
+  heavy: 'Slow, high early HP', hellspawn: 'Releases three Demons',
+  imp: 'Explodes on death', ironclad: 'Speeds up at 25% HP',
+  leasher: 'Restrains Brute', mouse: 'Weak to poison', occultist: 'Summons 3–5 enemies',
+  plated: '20% damage resistance', raider: 'Slows when its shield breaks',
+  rapid: 'Fast early attacker', regular: 'Opening wave enemy',
+  scavenger: 'Stuns towers in melee range', slinger: 'Gains damage near allies',
+  spiky: 'Resists bullets', splatter: 'Explodes and releases clusters',
+  swift: 'Fast early attacker', 'the-bastion': 'Shield, sword and final rush',
+  torcher: 'Reveals concealed enemies', warden: 'Area stun for 5s', wasted: 'Opens Standard'
+};
+
+function modeLink(mode, wave, title) {
+  return '<a class="wave-link ' + mode.id + '" href="/gamemodes/' + mode.id + '/' + wave +
+    '/" aria-label="' + mode.name + ' wave ' + wave + '">' + title + '</a>';
 }
 
-function enemyCard(enemy) {
-  return '<a class="foe-card" href="/enemies/' + enemy.id + '/">' +
-    '<span class="guide-art ' + encounterIcon(enemy) + '-art">' + enemyArt(enemy) + '</span>' +
-    '<span><strong>' + enemy.name + '</strong><small>' + fmt(enemy.hp) + ' HP · ' +
-    fmt(enemy.speed) + ' speed</small></span></a>';
+function encounterStats(e, mode) {
+  const change = mode?.overrides?.[e.name];
+  return { hp: change?.HP ?? e.hp, speed: change?.Speed ?? e.speed, cash: change?.Reward ?? e.cash };
+}
+
+function enemyIdentity(e, note) {
+  return '<a class="enemy-id" href="/enemies/' + e.id + '/"><span class="guide-art ' +
+    encounterIcon(e) + '-art">' + enemyArt(e) + '</span><span><strong>' + e.name + '</strong>' +
+    '<small>' + note + '</small></span></a>';
+}
+
+function enemyDirectory(root) {
+  const columns = [['name','Enemy'],['hp','HP'],['speed','Speed'],['cash','Cash'],['wave','First wave']];
+  const records = enemyList.map(e => {
+    const waves = direct.get(e).map(mode => ({ mode, ...appearances(e, mode)[0] }));
+    const kind = e.size === 'Boss' ? 'boss' : waves.length ? 'wave' : 'summon';
+    const note = enemyNotes[e.id] || (e.id.startsWith('rock') ? 'Stationary · 95% damage resistance' : e.size);
+    return { e, waves, kind, note };
+  });
+  const state = { mode: '', type: '', sort: 'wave', direction: 1, query: '', ...history.state?.directory };
+  root.insertAdjacentHTML('beforeend',
+    '<div class="enemy-tools"><div class="mode-pills" role="group" aria-label="Gamemode">' +
+    [{id:'', name:'All modes'}, ...modeList].map(m => '<button class="' + m.id + '" data-mode="' +
+      m.id + '">' + m.name + '</button>').join('') +
+    '</div><div class="enemy-filters"><label><svg aria-hidden="true"><use href="#search"/></svg>' +
+    '<input type="search" aria-label="Search enemies" placeholder="Search enemies"></label>' +
+    '<select aria-label="Enemy type"><option value="">All types</option><option value="wave">Wave enemies</option>' +
+    '<option value="boss">Bosses</option><option value="summon">Summons &amp; forms</option></select></div></div>' +
+    '<div class="enemy-caption"><span></span><strong aria-live="polite"></strong></div>' +
+    '<table class="enemy-table" aria-label="Enemy comparison"><thead><tr>' +
+    columns.map(([id,text]) => '<th scope="col"><button data-sort="' + id + '">' + text +
+      '<span aria-hidden="true"></span></button></th>').join('') + '</tr></thead><tbody></tbody></table>' +
+    '<p class="enemy-empty" hidden>No matches. <button>Clear filters</button></p>' +
+    '<p class="fine">HP, speed and cash are shown before wave, party and modifier adjustments. Select a wave to see its spawn groups.</p>');
+  const input = root.querySelector('input');
+  const select = root.querySelector('select');
+  const table = root.querySelector('table');
+  const empty = root.querySelector('.enemy-empty');
+  input.value = state.query;
+  select.value = state.type;
+  function refresh(save = true) {
+    if (save) history.replaceState({directory: state}, '');
+    const mode = modeList.find(m => m.id === state.mode);
+    const query = state.query.trim().toLowerCase();
+    const rows = [];
+    for (const {e, waves, kind, note} of records) {
+      if (state.type && state.type !== kind) continue;
+      const active = waves.filter(w => !mode || mode === w.mode);
+      const sources = parents(e).filter(p => !mode || direct.get(p).includes(mode));
+      if (mode && !active.length && (!sources.length || mode.id === 'tutorial')) continue;
+      const detail = mode?.id === 'tutorial' ? 'Tutorial variant' : note;
+      if (![e.name, detail, e.size, ...(mode?.id === 'tutorial' ? [] : e.traits || []), ...sources.map(p => p.name)].join(' ').toLowerCase().includes(query)) continue;
+      const wave = Math.min(...active.map(w => w.number));
+      const links = active.length ? active.map(w => modeLink(w.mode, w.number, w.mode.name + ' ' + w.number)).join('') :
+        'Via ' + sources.map(p => enemyAnchor(p.name)).join(', ');
+      rows.push({e, name:e.name, wave, detail, links, ...encounterStats(e,mode)});
+    }
+    rows.sort((a,b) => state.direction * (state.sort === 'name' ? a.name.localeCompare(b.name) :
+      a[state.sort] - b[state.sort]) || a.name.localeCompare(b.name));
+    for (const b of root.querySelectorAll('[data-mode]')) b.setAttribute('aria-pressed', b.dataset.mode === state.mode);
+    for (const b of table.querySelectorAll('button')) {
+      const current = b.dataset.sort === state.sort;
+      b.parentElement.setAttribute('aria-sort', current ? (state.direction === 1 ? 'ascending' : 'descending') : 'none');
+      b.lastChild.textContent = current ? (state.direction === 1 ? '↑' : '↓') : '↕';
+    }
+    root.querySelector('.enemy-caption span').textContent = mode ? mode.name + ' stats · First scheduled wave or summon source' :
+      'Base stats · First scheduled wave by gamemode';
+    root.querySelector('.enemy-caption strong').textContent = rows.length + ' / ' + records.length;
+    empty.hidden = !!rows.length;
+    table.hidden = !rows.length;
+    table.tBodies[0].innerHTML = rows.map(({e, detail, links, hp, speed, cash: reward}) =>
+      '<tr><th scope="row">' + enemyIdentity(e, detail) + '</th><td data-stat="HP">' + fmt(hp) +
+      (e.shield ? '<small class="shield">+' + fmt(e.shield) + ' shield</small>' : '') + '</td>' +
+      '<td data-stat="Speed">' + fmt(speed) + '</td><td data-stat="Cash">' + cash(reward) +
+      '</td><td><div class="first-waves">' + links + '</div></td></tr>').join('');
+  }
+  input.oninput = () => { state.query = input.value; refresh(); };
+  select.onchange = () => { state.type = select.value; refresh(); };
+  for (const b of root.querySelectorAll('[data-mode]')) b.onclick = () => {
+    state.mode = b.dataset.mode;
+    if (state.sort === 'wave') state.direction = 1;
+    refresh();
+  };
+  for (const b of table.querySelectorAll('button')) b.onclick = () => {
+    const next = b.dataset.sort;
+    state.direction = state.sort === next ? -state.direction : ['wave','name'].includes(next) ? 1 : -1;
+    state.sort = next;
+    refresh();
+  };
+  empty.querySelector('button').onclick = () => {
+    state.mode = state.query = state.type = input.value = select.value = '';
+    refresh();
+    input.focus();
+  };
+  refresh(false);
+}
+
+function bossProfile(e) {
+  const phaseNames = e.phases.slice(1).map(([name]) => name.split(' · '));
+  const waves = direct.get(e).map(mode => {
+    const links = appearances(e, mode).map(({number}) => {
+      const group = mode.waves[number - 1].groups.find(g => g.name === e.name);
+      const hp = encounterStats(e, mode).hp * (group.mults?.HP ?? 1);
+      return modeLink(mode, number, 'Wave ' + number + ' · ' + fmt(hp) + ' HP');
+    });
+    return '<div class="boss-schedule ' + mode.id + '"><strong>' + mode.name + '</strong><div>' +
+      links.join('') + '</div></div>';
+  }).join('');
+  return '<article class="boss-profile ' + e.id + '"><a href="/enemies/' + e.id +
+    '/" class="boss-hero">' + enemyArt(e) + '<div><h2>' + e.name + '</h2><strong>' +
+    fmt(e.hp) + ' <small>base HP</small></strong><span>' + fmt(e.speed) + ' speed · ' +
+    cash(e.cash) + ' base cash</span></div></a>' +
+    '<div class="boss-body"><p>' + e.about + '</p><div class="phase-strip">' +
+    phaseNames.map(([hp, title]) => '<span><b>' + hp + '</b> ' + title + '</span>').join('') +
+    '</div>' + waves + (e.related?.length ? '<div class="boss-allies"><strong>Reinforcements</strong><br>' +
+      e.related.map(enemyAnchor).join(' · ') + '</div>' : '') + '<a class="boss-more" href="/enemies/' + e.id +
+    '/">View ' + e.name + ' phases and abilities →</a></div></article>';
+}
+
+function bossDirectory(root) {
+  const main = enemyList.filter(e => e.size === 'Boss');
+  const schedules = modeList.map(mode => {
+    const encounters = mode.waves.flatMap((wave, i) => wave.groups.filter(g =>
+      g.traits?.includes('Boss') && enemyByName.get(g.name).size !== 'Boss').map(group => {
+      const enemy = enemyByName.get(group.name);
+      const extra = group.traits.filter(t => t !== 'Boss');
+      if (group.mults?.HP) extra.push('HP ×' + fmt(group.mults.HP));
+      return '<li>' + modeLink(mode, i + 1, 'Wave ' + (i + 1)) + '<a href="/enemies/' + enemy.id +
+        '/">' + enemyArt(enemy) + '<span>' + enemy.name + (group.count > 1 ? ' ×' + group.count : '') +
+        (extra.length ? '<small>' + extra.join(' · ') + '</small>' : '') + '</span></a></li>';
+    }));
+    return encounters.length ? '<section class="' + mode.id + '"><h3>' + modeAnchor(mode) +
+      '</h3><ul>' + encounters.join('') + '</ul></section>' : '';
+  });
+  root.insertAdjacentHTML('beforeend', '<div class="boss-profiles">' + main.map(bossProfile).join('') +
+    '</div><p class="fine">Wave HP includes gamemode and wave changes, before party scaling or modifiers. Tutorial skips the Executioner’s abilities and phases.</p>' +
+    titleBlock('Wave bosses', '<p>These enemies gain the Boss attribute on the listed waves. Select a wave for its full spawn schedule.</p>' +
+      '<div class="boss-waves">' + schedules.join('') + '</div>'));
 }
 
 function enemyIndex(root, bosses) {
-  const tabs = '<div class="page-tabs" role="navigation" aria-label="Enemy pages">' +
+  root.innerHTML = '<div class="page-tabs" role="navigation" aria-label="Enemy pages">' +
     ['Enemies', 'Bosses'].map((name,i) => '<a href="/' + name.toLowerCase() + '/"' +
       (Boolean(i) === bosses ? ' aria-current="page"' : '') + '>' + name + '</a>').join('') + '</div>';
-  if (bosses) {
-    const leaders = enemyList.filter(e => e.size !== 'Boss' &&
-      direct.get(e).some(m => appearances(e,m).some(a => a.boss)));
-    root.innerHTML = tabs + '<div class="boss-list">' +
-      enemyList.filter(e => e.size === 'Boss').map(e => '<a class="boss-entry" href="/enemies/' + e.id +
-      '/"><span class="guide-art boss-art">' + enemyArt(e) + '</span><strong>' + e.name + '</strong>' +
-      '<span>' + fmt(e.hp) + ' base HP</span><small>' +
-      (direct.get(e).map(m => m.name).join(' · ') || 'No scheduled waves') + '</small></a>').join('') +
-      '</div>' + titleBlock('Wave bosses', '<p>These enemies have the Boss attribute on specific waves.</p>' +
-        '<div class="foe-grid">' + leaders.map(enemyCard).join('') + '</div>');
-    return;
-  }
-  root.innerHTML = tabs + '<div class="foe-filters"><input type="search" placeholder="Find an enemy" aria-label="Find an enemy">' +
-    '<select aria-label="Filter by scheduled waves"><option value="">All enemies</option>' +
-    modeList.map(m => '<option value="' + m.id + '">' + m.name + ' waves</option>').join('') +
-    '</select><span aria-live="polite"></span></div><div class="foe-results"></div>';
-  const search = root.querySelector('input');
-  const select = root.querySelector('select');
-  function filter() {
-    const query = search.value.toLowerCase().trim().replaceAll('’', "'");
-    const entries = enemyList.filter(e => e.name.toLowerCase().includes(query) &&
-      (!select.value || direct.get(e).some(m => m.id === select.value)));
-    root.querySelector('.foe-filters span').textContent = entries.length + ' / ' + enemyList.length;
-    const sections = ['Wave enemies', 'Bosses', 'Summons and transformations', 'Other enemies'];
-    root.querySelector('.foe-results').innerHTML = sections.map(group => {
-      const match = entries.filter(e => enemyClass(e) === group);
-      return match.length ? titleBlock(group, '<div class="foe-grid">' +
-        match.map(enemyCard).join('') + '</div>') : '';
-    }).join('') || '<p>No matching enemies.</p>';
-  }
-  search.addEventListener('input', filter);
-  select.addEventListener('change', filter);
-  filter();
+  if (bosses) bossDirectory(root);
+  else enemyDirectory(root);
+}
+
+function journalGuide() {
+  const rewards = [...new Set(enemyList.map(e => e.journal))].sort((a,b) => b-a);
+  return '<p>Discover enemies to fill the in-game journal. The <a href="/achievements/">Field Notes and Know Your Enemy achievements</a> require 10 and 25 discoveries respectively.</p>' +
+    titleBlock('Enemy discovery rewards', '<p>Select an enemy to find its waves or the enemy that summons it.</p>' +
+      rewards.map(n => '<div class="journal-row"><strong>' + tokenText(n) + '</strong><div>' +
+        enemyList.filter(e => e.journal === n).map(e => enemyAnchor(e.name)).join(' · ') + '</div></div>').join(''));
+}
+
+function skinGuide() {
+  const galleries = towerList.flatMap(t => Object.entries(skinRenders[t.id] || {}).flatMap(([skin, renders]) => {
+    const levels = t.levels.filter(level => renders[level]);
+    if (!levels.length) return [];
+    return titleBlock('<a href="/towers/' + t.id + '/gallery/">' + t.name + ' · ' + skin + '</a>',
+      '<div class="skin-line">' + levels.map(level => '<a href="' + renders[level] + '"><img loading="lazy" src="' +
+        renders[level] + '" alt="' + t.name + ' ' + skin + ' level ' + level + '">Lv. ' + level + '</a>').join('') + '</div>');
+  }));
+  return '<p>Compare tower skins across upgrade levels. Select an image for the full render or a tower name for its gallery.</p>' + galleries.join('');
 }
 
 function resistanceList(label, values) {
@@ -365,7 +503,15 @@ function modifierGuide() {
 function renderGuide(root, key, wave) {
   root.replaceChildren();
   const entry = encounterPages.get(key);
-  if (key === 'achievements') root.innerHTML = achievementGuide();
+  if (key === 'categories') {
+    const links = items => '<div class="article-index">' + items.join('') + '</div>';
+    root.innerHTML = titleBlock('Towers', links(towerList.map(t => '<a href="/towers/' + t.id + '/">' + t.name + '</a>'))) +
+      titleBlock('Enemies and bosses', links(enemyList.map(e => enemyAnchor(e.name)))) +
+      titleBlock('Gamemodes', links(modeList.map(m => modeAnchor(m))));
+  }
+  else if (key === 'skins') root.innerHTML = skinGuide();
+  else if (key === 'journal') root.innerHTML = journalGuide();
+  else if (key === 'achievements') root.innerHTML = achievementGuide();
   else if (key === 'cores') root.innerHTML = coreGuide();
   else if (key === 'modifiers') root.innerHTML = modifierGuide();
   else if (key === 'maps') root.innerHTML = mapGuide();
