@@ -192,8 +192,8 @@ h1 img { width: 39px }
   filter: blur(28px) brightness(.54);
 }
 .squad::before { background-image: url(assets/gallery/striker/default/1.png); background-position: left 39% }
-.boss::before { background-image: url(assets/ui/boss.png); background-position: center 31% }
-.boss img { height: 76%; bottom: 12% }
+.boss::before { background-image: url(assets/enemies/the-bastion.png); background-position: center 31% }
+.boss img { height: 100%; bottom: 0 }
 .squad .left { left: 23%; height: 100%; bottom: -5% }
 .squad .right { left: 77%; height: 100%; bottom: -5% }
 .squad .center { height: 116%; bottom: -12%; left: 50% }

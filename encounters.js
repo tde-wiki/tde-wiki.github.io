@@ -14,7 +14,8 @@ const encounterPages = new Map([
   ...modeList.map(m => ['gamemodes/' + m.id, m]),
 ]);
 const encounterIcon = entry => entry.waves ? 'gamemodes' : entry.size === 'Boss' ? 'boss' : 'enemy';
-const artPath = entry => '/assets/ui/' + encounterIcon(entry) + '.png';
+const artPath = entry => entry.image || '/assets/ui/' + encounterIcon(entry) + '.png';
+const enemyArt = enemy => '<img src="' + artPath(enemy) + '" alt=""' + (enemy.image ? ' class="render"' : '') + '>';
 const fmt = value => value.toLocaleString('en-US', {maximumFractionDigits: 3});
 const cash = value => '$' + fmt(value);
 const icon = name => '<img src="/assets/ui/' + name + '.png" alt="">';
@@ -53,7 +54,7 @@ function enemyClass(enemy) {
 
 function enemyCard(enemy) {
   return '<a class="foe-card" href="/enemies/' + enemy.id + '/">' +
-    '<span class="guide-art ' + encounterIcon(enemy) + '-art">' + icon(encounterIcon(enemy)) + '</span>' +
+    '<span class="guide-art ' + encounterIcon(enemy) + '-art">' + enemyArt(enemy) + '</span>' +
     '<span><strong>' + enemy.name + '</strong><small>' + fmt(enemy.hp) + ' HP · ' +
     fmt(enemy.speed) + ' speed</small></span></a>';
 }
@@ -67,7 +68,7 @@ function enemyIndex(root, bosses) {
       direct.get(e).some(m => appearances(e,m).some(a => a.boss)));
     root.innerHTML = tabs + '<div class="boss-list">' +
       enemyList.filter(e => e.size === 'Boss').map(e => '<a class="boss-entry" href="/enemies/' + e.id +
-      '/"><span class="guide-art boss-art">' + icon('boss') + '</span><strong>' + e.name + '</strong>' +
+      '/"><span class="guide-art boss-art">' + enemyArt(e) + '</span><strong>' + e.name + '</strong>' +
       '<span>' + fmt(e.hp) + ' base HP</span><small>' +
       (direct.get(e).map(m => m.name).join(' · ') || 'No scheduled waves') + '</small></a>').join('') +
       '</div>' + titleBlock('Wave bosses', '<p>These enemies have the Boss attribute on specific waves.</p>' +
@@ -135,7 +136,7 @@ function enemyPage(root, e) {
     return '<p>' + modeAnchor(mode) + ' · ' + fields.join(' · ') + '</p>';
   }).join(''));
   const sidebar = '<aside class="guide-info"><div class="guide-art ' + encounterIcon(e) + '-art">' +
-    icon(encounterIcon(e)) + '</div>' + factList(stats) + '</aside>';
+    enemyArt(e) + '</div>' + factList(stats) + '</aside>';
   root.innerHTML = '<div class="guide-layout">' + sidebar + '<div class="guide-copy">' + body +
     '</div></div><div class="resist">' + resistanceList('Damage resistance',e.damage) +
     resistanceList('Effect resistance',e.effects) + '</div>' +
