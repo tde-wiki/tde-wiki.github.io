@@ -321,7 +321,10 @@ function coreGuide() {
   ];
   return '<p>Cores contain tower Modules used for <a href="/mastery/">Mastery</a>. A single tower can receive Modules from more than one Core. For example, Factory Modules appear in both Intermediate and Overclocked Cores.</p>' +
     titleBlock('Where to get Cores', guideTable('Core rewards', ['Core', 'Rarity', 'Victory', 'Daily reward'],
-      cores.map(([name, rarity, day, mode]) => [name, rarity, mode ? modeAnchor(modeList.find(m => m.id === mode)) : '—', 'Day ' + day])) +
+      cores.map(([name, rarity, day, mode]) => [name, rarity, mode ? modeAnchor(modeList.find(m => m.id === mode)) : '—', 'Day ' + day]))) +
+    titleBlock('Daily rewards', '<p>A full seven-day cycle gives 925 Tokens and one of each Core before bonuses.</p>' +
+      guideTable('Daily rewards', ['Day', 'Tokens', 'Core'], [50, 75, 100, 125, 150, 175, 250].map((tokens, i) =>
+        [i + 1, tokens, cores.find(core => core[2] === i + 1)?.[0] || '—'])) +
       '<p class="fine">Daily rewards become available 24 hours after each claim. After 48 hours without a claim, the cycle resets to day 1.</p>') +
     cores.map(([name, , , , achievements, drops]) => titleBlock(name + ' Core',
       '<p>Achievement rewards include this Core for completing ' + achievements + '.</p>' +
