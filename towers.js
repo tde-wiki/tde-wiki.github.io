@@ -30,7 +30,7 @@ function formatStat(key, value) {
   if (typeof value !== 'number') return value;
   const number = statNumber.format(value);
   if (/^(Price|Total spent|Cost per|Cash per wave)/.test(key)) return '$' + number;
-  if (/interval|duration|cooldown|aim time|spawn gap/i.test(key)) return number + 's';
+  if (/interval|duration|cooldown|aim time|spawn gap|reload delay/i.test(key)) return number + 's';
   return number;
 }
 
@@ -45,7 +45,7 @@ function portrait(tower) {
   return '<img class="portrait' + (small ? ' symbol' : '') + '" src="' + tower.image + '" alt="">';
 }
 
-const towerCategories = ['Starter', 'Intermediate', 'Elite', 'Unreleased', 'Admin Only'];
+const towerCategories = ['Starter', 'Intermediate', 'Advanced', 'Elite', 'Unreleased', 'Admin Only'];
 
 function unlockPrice(tower) {
   if (tower.tokens == null) return tower.category;

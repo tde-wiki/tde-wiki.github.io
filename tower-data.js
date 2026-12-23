@@ -186,41 +186,51 @@ const towerList = [
   },
   {
     "id": "sharpshooter",
-    "category": "Intermediate",
-    "tokens": 2750,
+    "category": "Advanced",
+    "tokens": 5000,
     "name": "Sharpshooter",
     "image": "/assets/gallery/sharpshooter/default/1.png",
     "role": "Long range",
-    "description": "Sharpshooter fires slowly from long range. Level 2 unlocks hidden detection. Its final upgrade increases damage from 40 to 100 per shot and extends its range to 24 studs.",
+    "description": "Sharpshooter aims before each shot and reloads after emptying its magazine. Level 2 unlocks hidden detection. From level 4, bullets pierce 25% of resistance. At level 5, each magazine holds five 700-damage rounds.",
     "levels": ["1", "2", "3", "4", "5"],
     "groups": {
       "Attack": {
-        "Damage": [10, 10, 20, 40, 100],
-        "Cooldown": [2, 1.8, 1.6, 1.4, 1.2],
-        "Range": [16, 18, 20, 22, 24],
-        "DPS": [5, 5.56, 12.5, 28.57, 83.33],
+        "Damage": [25, 45, 90, 220, 700],
+        "Cooldown": [1.2, 1.2, 1, 0.9, 0.9],
+        "Range": [15, 17, 17, 19, 22],
+        "DPS": [7.25, 14.52, 35.06, 104.76, 364.58],
         "Detection unlock": [null, "HD+", null, null, null],
-        "Damage type": ["Bullet", "Bullet", "Bullet", "Bullet", "Bullet"]
+        "Damage type": ["Bullet", "Bullet", "Bullet", "Bullet", "Bullet"],
+        "Resistance pierce": [null, null, null, "25%", "25%"]
       },
       "Upgrades": {
-        "Price": [500, 200, 700, 2750, 9250],
-        "Total spent": [500, 700, 1400, 4150, 13400],
-        "Cost per DPS": [100, 126, 112, 145.25, 160.8],
-        "HP": [90, 120, 150, 250, 450]
+        "Price": [1050, 700, 2400, 9900, 30000],
+        "Total spent": [1050, 1750, 4150, 14050, 44050],
+        "Cost per DPS": [144.9, 120.56, 118.35, 134.11, 120.82],
+        "HP": [125, 225, 275, 450, 750]
+      },
+      "Firing cycle": {
+        "Magazine": [2, 2, 3, 4, 5],
+        "Aim time": [1.1, 1, 0.9, 0.8, 0.7],
+        "Reload duration": [3.5, 3, 3, 2.5, 2.5],
+        "Magazine cycle duration": [6.9, 6.2, 7.7, 8.4, 9.6],
+        "Stop duration": [2, 2, 1.8, 1.6, 1.4],
+        "Tactical reload delay": [3, 3, 3, 3, 3]
       }
     },
     "gameDescription": "I see them",
     "mastery": {
       "start": {
         "Modules": 3,
-        "Tokens": 100
+        "Tokens": 500
       },
       "stages": [
-        ["2–7", "Damage", "+20%"],
-        ["8–12", "Range", "+10%"],
-        ["13–16", "Cooldown", "-25%"]
+        ["2–9", "Damage", "+10%"],
+        ["10", "Magazine", "+1 round"],
+        ["11–20", "Damage", "+10%"]
       ]
-    }
+    },
+    "limit": 8
   },
   {
     "id": "assault-outpost",

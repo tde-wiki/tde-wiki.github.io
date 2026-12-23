@@ -31,6 +31,7 @@ main:has(.tower-overview) h1 img { display: none }
 [data-category] { --tier: #ddd; --shade: #636363 }
 .tower-category { margin-top: 27px }
 [data-category="Intermediate"] { --tier: #9adeab; --shade: #396648 }
+[data-category="Advanced"] { --tier: #94caff; --shade: #30567d }
 [data-category="Elite"] { --tier: #e0a3ff; --shade: #6a4088 }
 [data-category="Unreleased"] { --tier: #ffcd7d; --shade: #805c33 }
 [data-category="Admin Only"] { --tier: #ff928a; --shade: #8d3936 }

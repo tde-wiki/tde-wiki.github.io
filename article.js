@@ -100,6 +100,9 @@ function towerArticle(root, tower, pathB) {
     if (title === 'Vanguard') note = '<h2>Direct control</h2><p>At level 6, press F to buy a Vanguard or take control of this outpost’s existing Vanguard.</p>';
     return note + statTable(title, levels, rows, indices);
   }).join('');
+  if (tower.id === 'sharpshooter') {
+    tables += '<p class="table-note">DPS assumes continuous fire. Each shot requires aim time. After the last shot, reload replaces the usual cooldown. With a partial magazine, Sharpshooter starts a tactical reload after 3 seconds without a target.</p>';
+  }
   if (tower.id === 'anarchist') {
     tables += '<p class="table-note">Burn DPS assumes one active stack. Stacked burn DPS uses the maximum number of stacks. Bomb damage is listed separately.</p>';
   }
@@ -114,6 +117,7 @@ function towerArticle(root, tower, pathB) {
     tables += '<h2>Mastery</h2><p>The first upgrade costs ' + mastery.start.Modules + ' Modules and ' +
       mastery.start.Tokens + ' Tokens. Each row shows the total bonus earned during that stage.</p>' +
       guideTable('Mastery', ['Levels', 'Stat', 'Stage bonus'], mastery.stages);
+    if (tower.id === 'sharpshooter') tables += '<p class="table-note">At maximum Mastery, the last round deals 20% more damage and fully pierces resistance.</p>';
   }
   root.innerHTML = intro + '<h2 class="full-heading">Level stats</h2>' +
     '<p class="scroll-hint">Scroll sideways to compare levels. The tables move together.</p>' + tables +
@@ -209,7 +213,8 @@ function renderTowers(root, tower, pathB, gallery = false) {
     else galleryIndex(root);
   } else if (tower) {
     towerArticle(root, tower, pathB);
-    root.insertAdjacentHTML('beforeend', '<p class="balance-note">Core Game · December 21, 2026. Level stats exclude Mastery and external buffs. A dash means no value is listed.</p>');
+    const source = tower.id === 'sharpshooter' ? 'DEV Game' : 'Core Game · December 21, 2026';
+    root.insertAdjacentHTML('beforeend', '<p class="balance-note">' + source + '. Level stats exclude Mastery and external buffs. A dash means no value is listed.</p>');
   } else {
     towerIndex(root);
   }
