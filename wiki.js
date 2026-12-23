@@ -254,7 +254,7 @@ function renderPage(move = true) {
   const empty = gallery && tower && !$('.skin-thumb');
   $('meta[name="robots"]').content = empty ? 'noindex,follow' : 'index,follow';
   $('meta[name="description"]').content = description || heading + ' · Tower Defense Elite Wiki';
-  const canonical = wave === 1 ? item : route;
+  const canonical = wave === 1 ? item : gallery && pathB ? item + '/gallery' : route;
   $('link[rel="canonical"]').href = 'https://tde-wiki.github.io/' + (canonical ? canonical + '/' : '');
   showRecent(item);
   $$('header [aria-current]').forEach(el => el.removeAttribute('aria-current'));

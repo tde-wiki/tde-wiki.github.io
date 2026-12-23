@@ -1,16 +1,18 @@
 'use strict';
 
 // Map each skin's level keys to local image paths, e.g. { '4A': '/assets/gallery/orbital-striker/default/4a.png' }.
-const defaultLevels = id => Object.fromEntries(towerList.find(t => t.id === id).levels.map(level =>
-  [level, '/assets/gallery/' + id + '/default/' + level + '.png']));
+const defaultLevels = (id, max = Infinity) => Object.fromEntries(towerList.find(t => t.id === id).levels
+  .filter(level => parseInt(level, 10) <= max)
+  .map(level => [level, '/assets/gallery/' + id + '/default/' + parseInt(level, 10) + '.png']));
 const skinRenders = {
   striker: { Default: defaultLevels('striker') },
   survivalist: { Default: defaultLevels('survivalist'), Elite: {} },
   anarchist: { Default: defaultLevels('anarchist') },
   cryotech: { Default: defaultLevels('cryotech') },
+  sharpshooter: { Default: defaultLevels('sharpshooter') },
   factory: { Default: defaultLevels('factory') },
   'assault-outpost': { Default: defaultLevels('assault-outpost') },
-  'orbital-striker': { Default: {} },
+  'orbital-striker': { Default: defaultLevels('orbital-striker', 5) },
   'ashen-reaper': { Default: defaultLevels('ashen-reaper') },
 };
 
