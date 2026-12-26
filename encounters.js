@@ -292,40 +292,51 @@ function enemyPage(root, e) {
 function modeIndex(root) {
   root.innerHTML = '<p>Each gamemode has its own wave schedule and rewards. Difficulty is a property of the map.</p>' +
     '<div class="mode-index">' + modeList.map(mode => {
-      const boss = mode.waves.at(-1).groups.find(g => enemyByName.get(g.name).size === 'Boss');
+      const boss = finalBoss(mode);
       return '<a class="mode-entry ' + mode.id + '" href="/gamemodes/' + mode.id + '/">' +
-        '<span class="guide-art">' + icon('gamemodes') + '</span><span class="mode-summary">' +
+        '<span class="guide-art">' + enemyArt(boss) + '</span><span class="mode-summary">' +
         '<strong>' + mode.name + '</strong><span>' + mode.waves.length + ' waves · ' +
         fmt(mode.base) + ' base HP</span><small>Final boss · ' + boss.name + '</small></span>' +
         '<span class="mode-loot">' + tokenText(mode.tokens) + '<span>' + fmt(mode.xp) + ' XP</span></span></a>';
     }).join('') + '</div><p class="fine">Rewards shown are base victory rewards before bonuses and modifiers.</p>';
 }
 
+function finalBoss(mode) {
+  return enemyByName.get(mode.waves.at(-1).groups.find(g => enemyByName.get(g.name).size === 'Boss').name);
+}
+
+function waveLinks(mode, selected) {
+  return '<div class="wave-picker" role="navigation" aria-label="Select a wave">' + mode.waves.map((w,i) => {
+    const boss = w.groups.some(g => g.traits?.includes('Boss') || enemyByName.get(g.name).size === 'Boss');
+    return '<a href="/gamemodes/' + mode.id + '/' + (i+1) + '/"' +
+      (selected === i+1 ? ' aria-current="page"' : '') + (boss ? ' class="boss-wave"' : '') +
+      ' aria-label="Wave ' + (i+1) + (boss ? ', boss wave' : '') + '">' + (i+1) + '</a>';
+  }).join('') + '</div>';
+}
+
 function modePage(root, mode, waveNumber) {
-  const reward = [['Waves',mode.waves.length],['Base HP',fmt(mode.base)],
+  const boss = finalBoss(mode);
+  const countWaves = mode.waves.length;
+  const reward = [['Waves',countWaves],['Base HP',fmt(mode.base)],
     ['Victory',tokenText(mode.tokens)],['Experience',fmt(mode.xp) + ' XP']];
   if (mode.core) reward.push(['Core', mode.core]);
   if (mode.speedrun) reward.push(['Speedrun',mode.speedrun / 60 + ' min']);
-  if (mode.id === 'trial') reward.push(['Player limit',mode.party.length]);
+  if (mode.id !== 'tutorial') reward.push(['Party sizes','1–' + mode.party.length]);
   if (mode.props) reward.push(['Prop cost','×' + mode.props]);
   const roster = enemyList.filter(e => direct.get(e).includes(mode));
   const firstWave = e => appearances(e,mode)[0].number;
   roster.sort((a,b) => firstWave(a) - firstWave(b));
-  const intro = '<div class="guide-layout ' + mode.id + '"><aside class="guide-info">' +
-    '<div class="guide-art">' + icon('gamemodes') + '</div>' + factList(reward) + '</aside>' +
-    '<div class="guide-copy"><h2>Overview</h2><p>' + mode.about + '</p>' +
-    '<p class="fine">Victory rewards are listed before bonuses and modifiers.' +
-    (mode.speedrun ? ' Winning within 10 minutes adds a 10% speedrun bonus.' : '') + '</p>' +
-    titleBlock('Scheduled enemies','<p class="roster-links">' + roster.map(e => enemyAnchor(e.name)).join(' · ') + '</p>') +
-    (mode.id === 'tutorial' ? titleBlock('Starting loadout','<p><a href="/towers/striker/">Striker</a> · $600 starting cash</p>') :
+  const intro = '<div class="mode-tabs" role="navigation" aria-label="Gamemodes">' +
+    modeList.map(m => '<a class="' + m.id + '" href="/gamemodes/' + m.id + '/"' +
+      (m === mode ? ' aria-current="page"' : '') + '>' + m.name + '</a>').join('') + '</div>' +
+    '<div class="mode-banner"><a class="mode-boss" href="/enemies/' + boss.id + '/">' +
+    enemyArt(boss) + '<span>Final boss<strong>' + boss.name + '</strong></span></a>' + factList(reward) + '</div>' +
+    '<p>' + mode.about + '</p>';
+  const extra = (mode.id === 'tutorial' ? titleBlock('Starting loadout','<p><a href="/towers/striker/">Striker</a> · $600 starting cash</p>') :
     titleBlock('Party scaling',guideTable('Party scaling',['Players','Starting cash','Tower limit','Enemy HP','Bonus pool'],
-      mode.party.map(([start,limit,health,pool],i)=>[i+1,cash(start),limit,'×'+health,'×'+pool])))) + '</div></div>';
-  const allWaves = mode.waves.map((w,i) => {
-    const boss = w.groups.some(g => g.traits?.includes('Boss') || enemyByName.get(g.name).size === 'Boss');
-    return '<a href="/gamemodes/' + mode.id + '/' + (i+1) + '/"' +
-      (waveNumber === i+1 ? ' aria-current="page"' : '') + (boss ? ' class="boss-wave"' : '') +
-      ' aria-label="Wave ' + (i+1) + (boss ? ', boss wave' : '') + '">' + (i+1) + '</a>';
-  }).join('');
+      mode.party.map(([start,limit,health,pool],i)=>[i+1,cash(start),limit,'×'+health,'×'+pool])))) +
+    titleBlock('First appearances','<div class="mode-roster">' + roster.map(e =>
+      '<div>' + enemyAnchor(e.name) + modeAnchor(mode,firstWave(e),'Wave ' + firstWave(e)) + '</div>').join('') + '</div>');
   const w = mode.waves[waveNumber-1];
   const count = w.groups.reduce((n,g) => n + g.count,0);
   const groups = [...w.groups].sort((a,b) => (a.delay || 0) - (b.delay || 0)).map(g => {
@@ -333,14 +344,20 @@ function modePage(root, mode, waveNumber) {
     if (g.mults) for (const [k,v] of Object.entries(g.mults)) changes.push(k + ' ×' + v);
     return [enemyAnchor(g.name),g.count,(g.delay ?? 0)+'s',g.count > 1 ? g.interval+'s' : '—',changes.join(' · ') || ''];
   });
-  const schedule = '<section class="guide-section wave-guide"><h2>Waves</h2>' +
-    '<div class="wave-picker" role="navigation" aria-label="Select a wave">' + allWaves + '</div>' +
-    '<p class="fine">Gold numbers mark boss waves. Counts exclude summons and modifiers.</p>' +
-    '<h3 tabindex="-1">Wave ' + waveNumber + '</h3><div class="wave-info"><span>' + count +
-    ' enemies</span><span>' + (w.clear ? 'Clear all enemies' : w.time + 's timer') + '</span><span>Base bonus ' + cash(w.bonus) +
-    '</span>' + (waveNumber < mode.waves.length && w.skip < w.time ? '<span>Skip vote after ' + w.skip + 's</span>' : '') + '</div>' +
+  const first = roster.filter(e => firstWave(e) === waveNumber);
+  const previous = waveNumber > 1 ? modeAnchor(mode,waveNumber-1,'‹ Previous') : '<span>‹ Previous</span>';
+  const next = waveNumber < countWaves ? modeAnchor(mode,waveNumber+1,'Next ›') : '<span>Next ›</span>';
+  const schedule = '<section class="guide-section wave-guide"><h2>' + mode.name + ' waves</h2>' +
+    '<div class="wave-controls">' + previous + '<h3 tabindex="-1">Wave ' + waveNumber + ' / ' + countWaves + '</h3>' + next + '</div>' +
+    '<div class="wave-track" aria-hidden="true"><div style="width:' + waveNumber/countWaves*100 + '%"></div></div>' +
+    '<details class="jump-wave"' + (waveNumber === 1 ? ' open' : '') + '><summary>Jump to wave</summary>' +
+    waveLinks(mode,waveNumber) + '<p class="fine">Gold numbers mark boss waves.</p></details>' +
+    '<div class="wave-info"><span>' + count + (count === 1 ? ' enemy' : ' enemies') + '</span><span>' +
+    (w.clear ? 'Clear all enemies' : w.time + 's timer') + '</span><span>Base bonus ' + cash(w.bonus) +
+    '</span>' + (waveNumber < countWaves && w.skip < w.time ? '<span>Skip vote after ' + w.skip + 's</span>' : '') + '</div>' +
+    (first.length ? '<p class="wave-debut">New this wave · ' + first.map(e => enemyAnchor(e.name)).join(' · ') + '</p>' : '') +
     guideTable('Spawn groups',['Enemy','Count','Delay','Interval','Wave changes'], groups) +
-    '<p class="fine">Delays start at the beginning of the wave. The bonus pool is split between players.</p></section>';
+    '<p class="fine">Counts exclude summons and modifiers. Delays start at the beginning of the wave. The bonus pool is split between players.</p></section>';
   const challenges = mode.challenges ? titleBlock('Trial variants',
     '<p class="fine">Variants change the match rules. Availability depends on the map.</p>' +
     '<div class="trials">' + mode.challenges.map(t => '<div><strong>' + t.name + '</strong><p>' +
@@ -348,7 +365,9 @@ function modePage(root, mode, waveNumber) {
   const milestones = titleBlock('Defeat rewards',
     '<p>Rewards between these waves scale gradually from one checkpoint to the next.</p>' +
     guideTable('Base defeat rewards',['Wave','Tokens','XP'],mode.checkpoints.map(r=>r.map(fmt))));
-  root.innerHTML = intro + schedule + challenges + milestones;
+  root.innerHTML = '<div class="mode-page ' + mode.id + '">' + intro + schedule + extra + challenges + milestones +
+    '<p class="fine">Victory rewards are listed before bonuses and modifiers.' +
+    (mode.speedrun ? ' Winning within 10 minutes adds a 10% speedrun bonus.' : '') + '</p></div>';
   root.querySelector('.wave-picker [aria-current]').addEventListener('click', event => {
     event.stopPropagation();
     event.preventDefault();
@@ -527,8 +546,8 @@ function renderGuide(root, key, wave) {
   else if (key === 'enemies' || key === 'bosses') enemyIndex(root,key === 'bosses');
   else if (key === 'gamemodes') modeIndex(root);
   else if (key === 'waves') {
-    root.innerHTML = modeList.map(m => titleBlock(modeAnchor(m), '<div class="wave-picker">' +
-      m.waves.map((w,i) => modeAnchor(m, i + 1, String(i + 1))).join('') + '</div>')).join('');
+    root.innerHTML = '<p>Choose a wave to see its spawn order, timing and rewards. Gold numbers mark boss waves.</p>' +
+      modeList.map(m => titleBlock(modeAnchor(m) + ' · ' + m.waves.length + ' waves',waveLinks(m))).join('');
   }
   else if (entry?.waves) modePage(root, entry, wave || 1);
   else if (entry) enemyPage(root, entry);

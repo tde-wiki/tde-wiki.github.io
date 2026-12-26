@@ -352,3 +352,39 @@ dialog img { width: min(80vw, 70dvh, 860px); margin-inline: auto; aspect-ratio: 
 @media (max-height: 500px) {
   .level-picker, .level-comparison .comparison-heading:has(.compare-controls) { position: static }
 }
+
+/* Completed Mastery stages and Factory projections */
+.mastery-control { margin: 10px 0 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 7px 14px }
+.mastery-control label, .duo-mastery { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700 }
+.mastery-control img { width: 23px }
+.mastery-control small { color: #dfb4ed; font-size: 14px; flex: 1 1 225px }
+.mastery-control small:empty { display: none }
+.mastery-control select, .factory-fields :is(input,select) {
+  background: #1d1d21; color: white; border: 1px solid #62566a; border-radius: 6px;
+  height: 44px; padding: 6px 10px; font: 500 16px Ubuntu, sans-serif;
+}
+.duo-mastery { grid-column: 1/-1; justify-content: space-between; color: #d3cbd6; font-size: 14px }
+.duo-mastery select { width: 140px }
+.duo-mastery select:disabled { opacity: .6 }
+.factory-calc { margin-top: 20px; padding: 17px; border: 1px solid #4b5851; border-radius: 9px; background: linear-gradient(140deg,#2c3932,#28282b 78%) }
+.factory-fields, .forecast dl { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); margin: 15px 0; gap: 12px }
+.factory-fields label, .forecast dt { color: #d0dad4; font-size: 14px }
+.factory-fields :is(input,select) { width: 100%; margin-top: 5px; border-color: #53625a }
+.forecast dl { padding-top: 14px; border-top: 1px solid #455049 }
+.forecast dd { margin: 4px 0 0; font-size: 19px; font-weight: 700 }
+.net { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; padding: 9px 13px; background: #151a19a1; border-radius: 6px }
+.net strong { font-size: 21px }
+@media (max-width: 1030px) {
+  .factory-fields, .forecast dl { grid-template-columns: repeat(2,minmax(0,1fr)) }
+}
+@media (max-width: 760px) {
+  .factory-calc { padding: 12px }
+  .factory-fields :is(input,select) { padding-inline: 5px }
+  .mastery-control { margin: 0 0 10px }
+  .mastery-control label { width: 100% }
+  .mastery-control select { flex: 1; min-width: 0 }
+  .duo-mastery { flex-direction: column; align-items: start; gap: 4px }
+  .duo-mastery select { width: 100% }
+  .net { font-size: 14px; padding-inline: 8px }
+  .net strong { font-size: 18px }
+}

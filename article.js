@@ -55,7 +55,10 @@ function levelSummary(tower, indices, position) {
   const stats = towerStats(tower);
   const index = indices[position];
   const previous = indices[position - 1];
-  const fields = levelStats[tower.id] || ['DPS', 'Damage', 'Cooldown', 'Range', 'HP', 'Damage type'];
+  const fields = [...(levelStats[tower.id] || ['DPS', 'Damage', 'Cooldown', 'Range', 'HP', 'Damage type'])];
+  if (tower.masteryLevel) {
+    for (const name of ({cryotech:['Chill duration'],anarchist:['Fire pool duration'],sharpshooter:['Magazine','Magazine cycle duration']}[tower.id] || [])) fields.push(name);
+  }
   const facts = fields.map(name => {
     const current = stats[name][index];
     const old = stats[name][previous];
@@ -66,7 +69,7 @@ function levelSummary(tower, indices, position) {
     let change = '';
     if (position && current != null && current !== old) {
       if (typeof current === 'number' && typeof old === 'number') {
-        const diff = current - old;
+        const diff = Number((current - old).toFixed(6));
         const lowerIsBetter = /cooldown|reload|payback|cycle duration/i.test(name);
         const better = lowerIsBetter ? diff < 0 : diff > 0;
         change = '<small class="' + (better ? 'gain' : 'loss') + '">' +
@@ -93,7 +96,7 @@ function levelSummary(tower, indices, position) {
   return '<div class="level-cost"><span>' + (position ? 'Upgrade' : 'Placement') + ' <b>' + price +
     '</b></span><span>Total spent <b>' + spent + '</b></span></div>' +
     '<dl class="level-facts">' + facts.join('') + '</dl><div class="level-extra"><span>' + info.join(' · ') +
-    '</span><span>' + (position ? 'Changes vs. Lv. ' + tower.levels[previous] : 'Base stats') + '</span></div>';
+    '</span><span>' + (position ? 'Changes vs. Lv. ' + tower.levels[previous] : tower.masteryLevel ? 'Mastery ' + tower.masteryLevel : 'Base stats') + '</span></div>';
 }
 
 function upgradePanel(tower, indices, pathB) {
@@ -189,7 +192,7 @@ function towerArticle(root, tower, pathB) {
   const intro = '<div class="article-lead" data-category="' + tower.category + '">' +
     towerProfile(tower, indices, pathB) + towerViews(mastery) +
     '<div class="article-body" id="tower-stats"><p>' + tower.description + '</p>' +
-    upgradePanel(tower, indices, pathB) + '</div></div>';
+    masteryControl(tower) + upgradePanel(tower, indices, pathB) + '</div></div>';
   let tables = Object.entries(groups).map(([title, rows]) => {
     let note = '';
     if (title === 'Units per cycle') note = '<p class="table-note">The first unit of each type starts two seconds after the previous type. Repeated units are spaced evenly within the cycle. HP totals exclude shields and Vanguard.</p>';
@@ -217,11 +220,11 @@ function towerArticle(root, tower, pathB) {
     tables += '<p class="table-note">Shot DPS covers regular attacks. Average DPS estimates assume continuous fire against one target. Cost per DPS includes the average contribution from Overcharge or the beam.</p>';
   }
   tables = '<section class="level-comparison" id="tower-compare"><div class="comparison-heading"><h2 class="full-heading">Compare levels</h2>' +
-    comparisonControls(levels, indices) + '</div><p class="upgrade-difference" aria-live="polite" hidden></p>' + tables + '</section>';
+    comparisonControls(levels, indices) + '</div>' + masteryControl(tower) + '<p class="upgrade-difference" aria-live="polite" hidden></p>' + tables + '</section>';
   if (mastery) {
     tables += '<section id="tower-mastery"><h2 class="mastery-heading">Mastery</h2><p>The first upgrade costs ' + mastery.start.Modules + ' Modules and ' +
       mastery.start.Tokens + ' Tokens. Each row shows the total bonus earned during that stage.</p>' +
-      guideTable('Mastery', ['Levels', 'Stat', 'Stage bonus'], mastery.stages);
+      masteryControl(tower) + guideTable('Mastery', ['Levels', 'Stat', 'Stage bonus'], mastery.stages);
     if (tower.id === 'sharpshooter') tables += '<p class="table-note">At maximum Mastery, the last round deals 20% more damage and fully pierces resistance.</p>';
     tables += '</section>';
   }
@@ -234,16 +237,52 @@ function towerArticle(root, tower, pathB) {
   const levelButtons = root.querySelectorAll('.level-picker button');
   const renders = skinRenders[tower.id]?.Default;
   const model = root.querySelector('.portrait-link img');
+  let active = tower;
+  let position = 0;
+  const forecast = setupFactory(root,tower);
+  function refreshReadout() {
+    const level = levels[indices[position]];
+    root.querySelector('.compare-link').href = '/towers/compare/?a=' + tower.id + '&aLevel=' + level +
+      (active.masteryLevel ? '&aMastery=' + active.masteryLevel : '');
+    root.querySelector('.level-readout').innerHTML = levelSummary(active, indices, position);
+    forecast(active,indices[position]);
+  }
+  function applyMastery(level) {
+    active = withMastery(tower,level);
+    const bonuses = Object.entries(masteryBonuses(tower,level)).map(([key,amount]) =>
+      key + ' ' + (amount > 0 ? '+' : '') + amount + (key === 'Magazine' ? '' : '%'));
+    if (tower.id === 'sharpshooter' && level === 20) bonuses.push('Last round +20% with full pierce');
+    if (tower.id === 'cryotech' && level === 17) bonuses.push('Aim time unchanged');
+    for (const control of root.querySelectorAll('.mastery-control')) {
+      control.querySelector('select').value = level;
+      control.querySelector('small').textContent = bonuses.length ? 'Estimated · ' + bonuses.join(' · ') : '';
+    }
+    // Keep the selected level pair and open unit panels while updating values.
+    for (const table of root.querySelectorAll('.level-stats')) {
+      const rows = active.groups[table.getAttribute('aria-label')];
+      const names = Object.keys(rows).filter(key => indices.some(i => rows[key][i] != null));
+      [...table.tBodies[0].rows].forEach((row,k) => {
+        const name = names[k];
+        if (name === 'Detection unlock') return;
+        indices.forEach((i,j) => { row.cells[j+1].innerHTML = formatStat(name,rows[name][i]); });
+      });
+    }
+    refreshReadout();
+  }
+  for (const select of root.querySelectorAll('.mastery-control select')) select.onchange = () => applyMastery(+select.value);
+  const initial = Number(new URLSearchParams(location.search).get('mastery'));
+  if (mastery && initial > 1 && masteryLevels(tower).includes(initial)) applyMastery(initial);
+  else forecast(active,0);
   levelButtons.forEach((button, j) => button.addEventListener('click', () => {
     selectLevel(j);
     const level = levels[indices[j]];
-    root.querySelector('.compare-link').href = '/towers/compare/?a=' + tower.id + '&aLevel=' + level;
+    position = j;
     const render = renders?.[level];
     root.querySelector('.portrait-link b').textContent = 'Lv. ' + level + (render ? '' : ' · No render');
     model.classList.toggle('symbol', !render);
     model.src = render || '/assets/ui/tower.png';
     levelButtons.forEach(b => b.setAttribute('aria-pressed', b === button));
-    root.querySelector('.level-readout').innerHTML = levelSummary(tower, indices, j);
+    refreshReadout();
   }));
   root.querySelectorAll('.article-body .stat-switch button').forEach((button, i) => {
     button.addEventListener('click', () => {
@@ -372,7 +411,7 @@ function renderTowers(root, tower, pathB, gallery = false) {
   } else if (tower) {
     towerArticle(root, tower, pathB);
     const source = tower.id === 'sharpshooter' ? 'DEV Game' : 'Core Game · December 21, 2026';
-    root.insertAdjacentHTML('beforeend', '<p class="balance-note">' + source + '. Level stats exclude Mastery and external buffs. A dash means no value is listed.</p>');
+    root.insertAdjacentHTML('beforeend', '<p class="balance-note">' + source + '. Base stats exclude Mastery and external buffs. A dash means no value is listed.</p>');
   } else {
     towerIndex(root);
   }

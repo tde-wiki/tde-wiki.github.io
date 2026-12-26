@@ -20,6 +20,29 @@ const $$ = selector => document.querySelectorAll(selector);
 const input = $('#query');
 const results = $('#results');
 
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+let motionChoice = null;
+try { motionChoice = localStorage.getItem('tde.motion'); } catch {}
+function updateMotion() {
+  const enabled = motionChoice === null ? !reducedMotion.matches : motionChoice === 'on';
+  document.documentElement.classList.toggle('motion',enabled);
+  $('#motion').setAttribute('aria-checked',enabled);
+  if (!enabled) document.getAnimations().forEach(animation => animation.cancel());
+}
+$('#motion').onclick = () => {
+  motionChoice = document.documentElement.classList.contains('motion') ? 'off' : 'on';
+  try { localStorage.setItem('tde.motion',motionChoice); } catch {}
+  updateMotion();
+};
+reducedMotion.addEventListener('change', updateMotion);
+window.addEventListener('storage', event => {
+  if (event.key === 'tde.motion' || event.key === null) {
+    motionChoice = event.newValue;
+    updateMotion();
+  }
+});
+updateMotion();
+
 function label(id) {
   if (id === 'towers/compare') return 'Compare towers';
   if (encounterPages.has(id)) return encounterPages.get(id).name;
@@ -215,7 +238,7 @@ const searchAliases = {
   achievements: ['ачивки', 'достижения'], cores: ['ядра'], journal: ['журнал'],
   modifiers: ['модификаторы'], striker: ['страйкер'], survivalist: ['выживальщик'],
   anarchist: ['анархист', 'molotov'], cryotech: ['криотех', 'freezer', 'ice tower'],
-  sharpshooter: ['sniper', 'снайпер', 'шарпшутер'], factory: ['farm', 'ферма', 'фабрика'],
+  sharpshooter: ['sniper', 'снайпер', 'шарпшутер'], factory: ['factory calculator', 'economy calculator', 'калькулятор', 'farm', 'ферма', 'фабрика'],
   'assault-outpost': ['outpost', 'barracks', 'аванпост', 'казарма'],
   'orbital-striker': ['orbital', 'орбитальный страйкер'], 'ashen-reaper': ['жнец'],
   'the-bastion': ['бастион'], executioner: ['палач'],
@@ -372,6 +395,28 @@ function dismissOutside(event) {
 document.addEventListener('pointerdown', dismissOutside);
 document.addEventListener('focusin', dismissOutside);
 
+// Discord reads the initial Open Graph metadata without executing scripts.
+function setPreview(item, description, missing) {
+  $$('meta[property^="og:"]').forEach(el => el.remove());
+  if (missing) return;
+  const entry = encounterPages.get(item);
+  const tower = towerPages.get(item);
+  const card = tower?.id || (entry?.waves || entry?.image ? entry.id : 'wiki');
+  const tags = {
+    'site_name':'Tower Defense Elite Wiki', type:'website',
+    title:$('h1').textContent, description,
+    image:'https://tde-wiki.github.io/assets/previews/' + card + '.jpg',
+    'image:width':'1200', 'image:height':'630',
+    'image:alt':card === 'wiki' ? 'Tower Defense Elite Wiki' : label(item) + ' · Tower Defense Elite Wiki',
+  };
+  for (const [key,value] of Object.entries(tags)) {
+    const meta = document.createElement('meta');
+    meta.setAttribute('property','og:' + key);
+    meta.content = value;
+    document.head.append(meta);
+  }
+}
+
 function setPageMetadata({path, description, hidden, image, missing}) {
   const base = 'https://tde-wiki.github.io/';
   const siteName = 'Tower Defense Elite Wiki';
@@ -504,6 +549,7 @@ function renderPage(move = true) {
     description:description || heading + ' · Tower Defense Elite Wiki',
     hidden:missing || empty, missing, image:tower?.image || entry?.image,
   });
+  setPreview(item, $('meta[name="description"]').content, missing);
   const topic = hash.split('/')[0];
   const textSection = ['enemies', 'bosses', 'journal'].includes(topic) ? 'enemies' :
     ['towers', 'skins'].includes(topic) ? 'towers' :
@@ -514,6 +560,10 @@ function renderPage(move = true) {
   const current = category || item || (home ? 'home' : 'categories');
   if (!missing) $$('header a[href="' + (home ? '/' : '/' + current + '/') + '"]').forEach(el => el.setAttribute('aria-current', 'page'));
   showFavorites();
+  if (move && document.documentElement.classList.contains('motion')) {
+    const entering = wave ? $('.wave-guide') : $('main');
+    entering.animate([{opacity:0.55},{opacity:1}], {duration:170,easing:'ease-out'});
+  }
   if (wave) {
     $('.wave-guide h3').focus({ preventScroll: true });
     $('.wave-guide').scrollIntoView();

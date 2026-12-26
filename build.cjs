@@ -34,6 +34,8 @@ async function build(browser) {
       history.replaceState(null, '', url);
       renderPage(false);
       const html = document.documentElement.cloneNode(true);
+      html.removeAttribute('class');
+      html.querySelector('#motion').setAttribute('aria-checked','false');
       const tail = html.querySelector('body').lastChild;
       if (tail.nodeType === Node.TEXT_NODE && !tail.textContent.trim()) tail.remove();
       for (const el of html.querySelectorAll('#recent, #favorites, #directory[hidden], #nav .popup')) el.replaceChildren();
@@ -44,7 +46,7 @@ async function build(browser) {
         compare.querySelector('.comparison-body').innerHTML = '<h2>At placement</h2>' + comparisonTables(false) +
           '<h2>At max level</h2>' + comparisonTables(true);
       }
-      for (const el of html.querySelectorAll('.catalog-tools, dialog, .gallery-arrow, .duo-selects, .tower-views, .level-picker, .level-readout, .compare-controls, .upgrade-difference, .enemy-tools, .enemy-empty')) el.remove();
+      for (const el of html.querySelectorAll('.mastery-control, .factory-calc, .catalog-tools, dialog, .gallery-arrow, .duo-selects, .tower-views, .level-picker, .level-readout, .compare-controls, .upgrade-difference, .enemy-tools, .enemy-empty')) el.remove();
       html.querySelector('.level-comparison')?.classList.remove('paired');
       for (const cell of html.querySelectorAll('.level-stats :is(.selected, [hidden])')) {
         cell.removeAttribute('class');
@@ -117,6 +119,7 @@ async function build(browser) {
     return pages;
   }, versions);
   if (errors.length) throw Error(errors.join('\n'));
+  await require('./previews.cjs')(browser, page, origin);
   const topics = {
     towers: 'Towers, upgrades, Mastery and skins',
     enemies: 'Enemies, bosses and journal rewards',

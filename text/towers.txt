@@ -202,7 +202,7 @@ Levels | Stat | Stage bonus
 
 In-game description · “A fiery addition to your loadout.”
 
-Core Game · December 21, 2026. Level stats exclude Mastery and external buffs. A dash means no value is listed.
+Core Game · December 21, 2026. Base stats exclude Mastery and external buffs. A dash means no value is listed.
 
 ## The Ashen Reaper
 https://tde-wiki.github.io/towers/ashen-reaper/
@@ -239,7 +239,7 @@ Tick interval | 0.5s | 0.5s | 0.5s | 0.5s | 0.5s
 
 In-game description · “Not all monsters fight against us”
 
-Core Game · December 21, 2026. Level stats exclude Mastery and external buffs. A dash means no value is listed.
+Core Game · December 21, 2026. Base stats exclude Mastery and external buffs. A dash means no value is listed.
 
 ## Assault Outpost
 https://tde-wiki.github.io/towers/assault-outpost/
@@ -362,7 +362,7 @@ Levels | Stat | Stage bonus
 
 In-game description · “A whole army ready to fight for you.”
 
-Core Game · December 21, 2026. Level stats exclude Mastery and external buffs. A dash means no value is listed.
+Core Game · December 21, 2026. Base stats exclude Mastery and external buffs. A dash means no value is listed.
 
 ## Compare towers
 https://tde-wiki.github.io/towers/compare/
@@ -396,7 +396,7 @@ Magazine cycle duration | — | 9.6s
 Stop duration | — | 1.4s
 Tactical reload delay | — | 3s
 
-Level cost is the price of this upgrade or the initial placement. Total spent includes all earlier levels. A dash means no value is listed. Stats exclude Mastery and external buffs.
+Level cost is the price of this upgrade or the initial placement. Total spent includes all earlier levels. A dash means no value is listed. Mastery estimates use completed stages and exclude external buffs.
 
 ## Cryotech
 https://tde-wiki.github.io/towers/cryotech/
@@ -443,7 +443,7 @@ Levels | Stat | Stage bonus
 
 In-game description · “Ice technology is nice!”
 
-Core Game · December 21, 2026. Level stats exclude Mastery and external buffs. A dash means no value is listed.
+Core Game · December 21, 2026. Base stats exclude Mastery and external buffs. A dash means no value is listed.
 
 ## Factory
 https://tde-wiki.github.io/towers/factory/
@@ -488,7 +488,7 @@ Levels | Stat | Stage bonus
 
 In-game description · “The base lives as long as its factories run. More factories, more money.”
 
-Core Game · December 21, 2026. Level stats exclude Mastery and external buffs. A dash means no value is listed.
+Core Game · December 21, 2026. Base stats exclude Mastery and external buffs. A dash means no value is listed.
 
 ## Orbital Striker
 https://tde-wiki.github.io/towers/orbital-striker/
@@ -531,7 +531,7 @@ Shot DPS covers regular attacks. Average DPS estimates assume continuous fire ag
 
 In-game description · “A little help from space.”
 
-Core Game · December 21, 2026. Level stats exclude Mastery and external buffs. A dash means no value is listed.
+Core Game · December 21, 2026. Base stats exclude Mastery and external buffs. A dash means no value is listed.
 
 ## Orbital Striker · Path B
 https://tde-wiki.github.io/towers/orbital-striker/b/
@@ -584,7 +584,7 @@ Shot DPS covers regular attacks. Average DPS estimates assume continuous fire ag
 
 In-game description · “A little help from space.”
 
-Core Game · December 21, 2026. Level stats exclude Mastery and external buffs. A dash means no value is listed.
+Core Game · December 21, 2026. Base stats exclude Mastery and external buffs. A dash means no value is listed.
 
 ## Sharpshooter
 https://tde-wiki.github.io/towers/sharpshooter/
@@ -638,7 +638,7 @@ At maximum Mastery, the last round deals 20% more damage and fully pierces resis
 
 In-game description · “I see them”
 
-DEV Game. Level stats exclude Mastery and external buffs. A dash means no value is listed.
+DEV Game. Base stats exclude Mastery and external buffs. A dash means no value is listed.
 
 ## Striker
 https://tde-wiki.github.io/towers/striker/
@@ -678,7 +678,7 @@ Levels | Stat | Stage bonus
 
 In-game description · “The first tower in your loadout.”
 
-Core Game · December 21, 2026. Level stats exclude Mastery and external buffs. A dash means no value is listed.
+Core Game · December 21, 2026. Base stats exclude Mastery and external buffs. A dash means no value is listed.
 
 ## Survivalist
 https://tde-wiki.github.io/towers/survivalist/
@@ -725,4 +725,4 @@ Levels | Stat | Stage bonus
 
 In-game description · “He's still alive somehow.”
 
-Core Game · December 21, 2026. Level stats exclude Mastery and external buffs. A dash means no value is listed.
+Core Game · December 21, 2026. Base stats exclude Mastery and external buffs. A dash means no value is listed.

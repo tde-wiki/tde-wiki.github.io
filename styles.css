@@ -433,3 +433,28 @@ footer { flex-wrap: wrap; row-gap: 12px }
   .favorites > button, .history > button, #mobile { width: 36px }
   .release { font-size: 13px }
 }
+
+/* Motion is enabled after checking the device and saved preference. */
+#motion { order: 1; min-height: 44px; font-size: 14px; color: #d3d1d6 }
+.release { order: -1 }
+#motion span { display: flex; padding: 3px; width: 38px; border-radius: 20px; background: #505053 }
+#motion span::after { content: ""; width: 16px; height: 16px; border-radius: 50%; background: white }
+#motion[aria-checked=true] span { background: #b077c5 }
+#motion[aria-checked=true] span::after { transform: translateX(16px) }
+@media (max-width: 580px) {
+  #motion { flex-basis: 100%; justify-content: center; order: 2 }
+}
+@keyframes showPanel {
+  from { opacity: .35; transform: translateY(4px) }
+  to { opacity: 1; transform: none }
+}
+.motion :is(.popup,.level-facts,.duo-results table,.factory-calc .forecast dl,.gallery-preview img,dialog[open],.jump-wave[open] .wave-picker,#tower-filters) {
+  animation: showPanel 155ms ease-out;
+}
+.motion :is(.tower-card,.features a,.mode-entry,.topics a,.gallery-grid a,.skin-thumb,button,.mode-tabs a,.wave-controls a) {
+  transition: background-color 140ms, color 140ms, border-color 140ms, transform 160ms ease-out;
+}
+.motion :is(.tower-views button,.level-picker button,.gallery-arrow):active { transform: scale(.96) }
+@media (hover:hover) {
+  .motion :is(.tower-card,.features a,.mode-entry,.gallery-grid a,.skin-thumb):hover { transform: translateY(-3px) }
+}

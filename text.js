@@ -5,7 +5,10 @@ window.articleText = function articleText(html, url) {
 
   // A mode overview includes wave 1. Later wave pages repeat the overview.
   const wave = root.querySelector('.wave-guide');
+  root.querySelector('.mode-tabs')?.remove();
   if (wave) {
+    wave.querySelector('.jump-wave').remove();
+    wave.querySelectorAll('.wave-controls > :not(h3)').forEach(el => el.remove());
     if (/\/\d+\/$/.test(url)) {
       root.replaceChildren(wave);
       wave.querySelectorAll('h2, h3, .fine').forEach(el => el.remove());
