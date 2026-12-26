@@ -27,7 +27,7 @@ async function build(browser) {
       const src = new URL(script.src).pathname;
       script.setAttribute('src', src + '?v=' + versions[src]);
     }
-    const paths = new Set(['/', '/categories/', ...sections.map(id => '/' + id + '/')]);
+    const paths = new Set(['/', '/404.html', '/categories/', ...sections.map(id => '/' + id + '/')]);
     const pages = [];
     // Follow rendered links too, including wave schedules, galleries and upgrade paths.
     for (const url of paths) {
@@ -44,7 +44,7 @@ async function build(browser) {
         compare.querySelector('.comparison-body').innerHTML = '<h2>At placement</h2>' + comparisonTables(false) +
           '<h2>At max level</h2>' + comparisonTables(true);
       }
-      for (const el of html.querySelectorAll('.duo-selects, .tower-views, .level-picker, .level-readout, .compare-controls, .upgrade-difference, .enemy-tools, .enemy-empty')) el.remove();
+      for (const el of html.querySelectorAll('dialog, .gallery-arrow, .duo-selects, .tower-views, .level-picker, .level-readout, .compare-controls, .upgrade-difference, .enemy-tools, .enemy-empty')) el.remove();
       html.querySelector('.level-comparison')?.classList.remove('paired');
       for (const cell of html.querySelectorAll('.level-stats :is(.selected, [hidden])')) {
         cell.removeAttribute('class');
@@ -70,8 +70,11 @@ async function build(browser) {
       for (const a of html.querySelectorAll('a[href^="/"]')) {
         if (a.pathname.endsWith('/')) paths.add(a.pathname);
       }
-      const canonical = html.querySelector('link[rel=canonical]').href;
+      const canonical = html.querySelector('link[rel=canonical]')?.href;
+      const missing = !html.querySelector('#missing').hidden;
+      if (missing !== (url === '/404.html')) throw Error('Invalid route ' + url);
       const index = html.querySelector('meta[name=robots]').content.startsWith('index');
+      if (missing && (index || canonical)) throw Error('404 page must be excluded from indexing');
       if (index && !['/', '/categories/'].includes(url)) {
         const body = html.querySelector('#guide:not([hidden]), #tower-content:not([hidden])');
         if (!body?.textContent.trim() || /There are no articles|Enable JavaScript/i.test(body.textContent)) {
@@ -86,8 +89,13 @@ async function build(browser) {
       for (const el of html.querySelectorAll('main th + *, main td + td, main dd, main a + a, main small, .wave-info span + span')) {
         if (!/\s$/.test(el.previousSibling?.textContent)) el.before(' ');
       }
-      const page = { url, index: index && canonical === location.href, html: '<!doctype html>\n' + html.outerHTML + '\n' };
+      const page = { url, index: index && canonical === location.href, html: '<!doctype html>\n' + html.outerHTML.replace(/^[ \t]+$/gm, '') + '\n' };
       if (page.index) {
+        const schema = JSON.parse(html.querySelector('#page-schema').textContent);
+        if (schema.url !== canonical || !schema.description) throw Error('Invalid metadata on ' + url);
+        const images = Array.from(html.querySelectorAll('.skin-thumb img, .portrait-link .portrait, .enemy-article .render'),
+          img => new URL(img.src).pathname);
+        page.images = [...new Set(images.filter(src => !src.startsWith('/assets/ui/')))];
         page.title = html.querySelector('h1').textContent;
         page.file = html.querySelector('#plain-text').pathname;
         page.text = articleText(html, url);
@@ -137,15 +145,20 @@ async function build(browser) {
   fs.writeFileSync(path.join(__dirname, 'llms-full.txt'), full.join('\n\n') + '\n');
   const sitemap = [];
   for (const page of pages) {
-    const dir = path.join(__dirname, page.url);
-    fs.mkdirSync(dir, { recursive: true });
-    fs.writeFileSync(path.join(dir, 'index.html'), page.html);
-    if (page.index) sitemap.push('  <url><loc>' + origin + page.url + '</loc></url>');
+    const file = path.join(__dirname, page.url, page.url.endsWith('/') ? 'index.html' : '');
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, page.html);
+    if (!page.index) continue;
+    const images = page.images.map(src => {
+      if (!fs.existsSync(path.join(__dirname, src))) throw Error('Missing sitemap image ' + src);
+      return '<image:image><image:loc>' + origin + src + '</image:loc></image:image>';
+    });
+    sitemap.push('  <url><loc>' + origin + page.url + '</loc>' + images.join('') + '</url>');
   }
   fs.writeFileSync(path.join(__dirname, 'robots.txt'), 'User-agent: *\nAllow: /\n\nSitemap: ' + origin + '/sitemap.xml\n');
   fs.writeFileSync(path.join(__dirname, 'sitemap.xml'), [
     '<?xml version="1.0" encoding="UTF-8"?>',
-    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
     ...sitemap, '</urlset>', ''
   ].join('\n'));
   console.log(pages.length, 'HTML pages,', sitemap.length, 'canonical URLs');

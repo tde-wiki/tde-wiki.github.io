@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url><loc>https://tde-wiki.github.io/</loc></url>
   <url><loc>https://tde-wiki.github.io/categories/</loc></url>
   <url><loc>https://tde-wiki.github.io/towers/</loc></url>
@@ -16,56 +16,56 @@
   <url><loc>https://tde-wiki.github.io/achievements/</loc></url>
   <url><loc>https://tde-wiki.github.io/journal/</loc></url>
   <url><loc>https://tde-wiki.github.io/towers/compare/</loc></url>
-  <url><loc>https://tde-wiki.github.io/towers/striker/</loc></url>
-  <url><loc>https://tde-wiki.github.io/towers/survivalist/</loc></url>
-  <url><loc>https://tde-wiki.github.io/towers/anarchist/</loc></url>
-  <url><loc>https://tde-wiki.github.io/towers/cryotech/</loc></url>
-  <url><loc>https://tde-wiki.github.io/towers/sharpshooter/</loc></url>
-  <url><loc>https://tde-wiki.github.io/towers/assault-outpost/</loc></url>
-  <url><loc>https://tde-wiki.github.io/towers/factory/</loc></url>
-  <url><loc>https://tde-wiki.github.io/towers/orbital-striker/</loc></url>
-  <url><loc>https://tde-wiki.github.io/towers/ashen-reaper/</loc></url>
-  <url><loc>https://tde-wiki.github.io/enemies/abwasted/</loc></url>
-  <url><loc>https://tde-wiki.github.io/enemies/alchemist/</loc></url>
+  <url><loc>https://tde-wiki.github.io/towers/striker/</loc><image:image><image:loc>https://tde-wiki.github.io/assets/gallery/striker/default/1.png</image:loc></image:image></url>
+  <url><loc>https://tde-wiki.github.io/towers/survivalist/</loc><image:image><image:loc>https://tde-wiki.github.io/assets/gallery/survivalist/default/1.png</image:loc></image:image></url>
+  <url><loc>https://tde-wiki.github.io/towers/anarchist/</loc><image:image><image:loc>https://tde-wiki.github.io/assets/gallery/anarchist/default/1.png</image:loc></image:image></url>
+  <url><loc>https://tde-wiki.github.io/towers/cryotech/</loc><image:image><image:loc>https://tde-wiki.github.io/assets/gallery/cryotech/default/1.png</image:loc></image:image></url>
+  <url><loc>https://tde-wiki.github.io/towers/sharpshooter/</loc><image:image><image:loc>https://tde-wiki.github.io/assets/gallery/sharpshooter/default/1.png</image:loc></image:image></url>
+  <url><loc>https://tde-wiki.github.io/towers/assault-outpost/</loc><image:image><image:loc>https://tde-wiki.github.io/assets/gallery/assault-outpost/default/1.png</image:loc></image:image></url>
+  <url><loc>https://tde-wiki.github.io/towers/factory/</loc><image:image><image:loc>https://tde-wiki.github.io/assets/gallery/factory/default/1.png</image:loc></image:image></url>
+  <url><loc>https://tde-wiki.github.io/towers/orbital-striker/</loc><image:image><image:loc>https://tde-wiki.github.io/assets/gallery/orbital-striker/default/1.png</image:loc></image:image></url>
+  <url><loc>https://tde-wiki.github.io/towers/ashen-reaper/</loc><image:image><image:loc>https://tde-wiki.github.io/assets/gallery/ashen-reaper/default/1.png</image:loc></image:image></url>
+  <url><loc>https://tde-wiki.github.io/enemies/abwasted/</loc><image:image><image:loc>https://tde-wiki.github.io/assets/enemies/abwasted.png</image:loc></image:image></url>
+  <url><loc>https://tde-wiki.github.io/enemies/alchemist/</loc><image:image><image:loc>https://tde-wiki.github.io/assets/enemies/alchemist.png</image:loc></image:image></url>
   <url><loc>https://tde-wiki.github.io/enemies/brute/</loc></url>
-  <url><loc>https://tde-wiki.github.io/enemies/bulky/</loc></url>
+  <url><loc>https://tde-wiki.github.io/enemies/bulky/</loc><image:image><image:loc>https://tde-wiki.github.io/assets/enemies/bulky.png</image:loc></image:image></url>
   <url><loc>https://tde-wiki.github.io/enemies/bulwark/</loc></url>
   <url><loc>https://tde-wiki.github.io/enemies/delver/</loc></url>
-  <url><loc>https://tde-wiki.github.io/enemies/demon/</loc></url>
+  <url><loc>https://tde-wiki.github.io/enemies/demon/</loc><image:image><image:loc>https://tde-wiki.github.io/assets/enemies/demon.png</image:loc></image:image></url>
   <url><loc>https://tde-wiki.github.io/enemies/dormant/</loc></url>
-  <url><loc>https://tde-wiki.github.io/enemies/enraged/</loc></url>
-  <url><loc>https://tde-wiki.github.io/enemies/executioner/</loc></url>
+  <url><loc>https://tde-wiki.github.io/enemies/enraged/</loc><image:image><image:loc>https://tde-wiki.github.io/assets/enemies/enraged.png</image:loc></image:image></url>
+  <url><loc>https://tde-wiki.github.io/enemies/executioner/</loc><image:image><image:loc>https://tde-wiki.github.io/assets/enemies/executioner.png</image:loc></image:image></url>
   <url><loc>https://tde-wiki.github.io/enemies/faded/</loc></url>
   <url><loc>https://tde-wiki.github.io/enemies/flesh-cluster/</loc></url>
-  <url><loc>https://tde-wiki.github.io/enemies/heavy/</loc></url>
+  <url><loc>https://tde-wiki.github.io/enemies/heavy/</loc><image:image><image:loc>https://tde-wiki.github.io/assets/enemies/heavy.png</image:loc></image:image></url>
   <url><loc>https://tde-wiki.github.io/enemies/hellspawn/</loc></url>
-  <url><loc>https://tde-wiki.github.io/enemies/imp/</loc></url>
+  <url><loc>https://tde-wiki.github.io/enemies/imp/</loc><image:image><image:loc>https://tde-wiki.github.io/assets/enemies/imp.png</image:loc></image:image></url>
   <url><loc>https://tde-wiki.github.io/enemies/ironclad/</loc></url>
   <url><loc>https://tde-wiki.github.io/enemies/leasher/</loc></url>
   <url><loc>https://tde-wiki.github.io/enemies/mouse/</loc></url>
-  <url><loc>https://tde-wiki.github.io/enemies/occultist/</loc></url>
-  <url><loc>https://tde-wiki.github.io/enemies/plated/</loc></url>
-  <url><loc>https://tde-wiki.github.io/enemies/raider/</loc></url>
-  <url><loc>https://tde-wiki.github.io/enemies/rapid/</loc></url>
-  <url><loc>https://tde-wiki.github.io/enemies/regular/</loc></url>
+  <url><loc>https://tde-wiki.github.io/enemies/occultist/</loc><image:image><image:loc>https://tde-wiki.github.io/assets/enemies/occultist.png</image:loc></image:image></url>
+  <url><loc>https://tde-wiki.github.io/enemies/plated/</loc><image:image><image:loc>https://tde-wiki.github.io/assets/enemies/plated.png</image:loc></image:image></url>
+  <url><loc>https://tde-wiki.github.io/enemies/raider/</loc><image:image><image:loc>https://tde-wiki.github.io/assets/enemies/raider.png</image:loc></image:image></url>
+  <url><loc>https://tde-wiki.github.io/enemies/rapid/</loc><image:image><image:loc>https://tde-wiki.github.io/assets/enemies/rapid.png</image:loc></image:image></url>
+  <url><loc>https://tde-wiki.github.io/enemies/regular/</loc><image:image><image:loc>https://tde-wiki.github.io/assets/enemies/regular.png</image:loc></image:image></url>
   <url><loc>https://tde-wiki.github.io/enemies/rock1/</loc></url>
   <url><loc>https://tde-wiki.github.io/enemies/rock2/</loc></url>
   <url><loc>https://tde-wiki.github.io/enemies/rock3/</loc></url>
-  <url><loc>https://tde-wiki.github.io/enemies/scavenger/</loc></url>
+  <url><loc>https://tde-wiki.github.io/enemies/scavenger/</loc><image:image><image:loc>https://tde-wiki.github.io/assets/enemies/scavenger.png</image:loc></image:image></url>
   <url><loc>https://tde-wiki.github.io/enemies/slinger/</loc></url>
-  <url><loc>https://tde-wiki.github.io/enemies/spiky/</loc></url>
-  <url><loc>https://tde-wiki.github.io/enemies/splatter/</loc></url>
-  <url><loc>https://tde-wiki.github.io/enemies/swift/</loc></url>
-  <url><loc>https://tde-wiki.github.io/enemies/the-bastion/</loc></url>
+  <url><loc>https://tde-wiki.github.io/enemies/spiky/</loc><image:image><image:loc>https://tde-wiki.github.io/assets/enemies/spiky.png</image:loc></image:image></url>
+  <url><loc>https://tde-wiki.github.io/enemies/splatter/</loc><image:image><image:loc>https://tde-wiki.github.io/assets/enemies/splatter.png</image:loc></image:image></url>
+  <url><loc>https://tde-wiki.github.io/enemies/swift/</loc><image:image><image:loc>https://tde-wiki.github.io/assets/enemies/swift.png</image:loc></image:image></url>
+  <url><loc>https://tde-wiki.github.io/enemies/the-bastion/</loc><image:image><image:loc>https://tde-wiki.github.io/assets/enemies/the-bastion.png</image:loc></image:image></url>
   <url><loc>https://tde-wiki.github.io/enemies/torcher/</loc></url>
-  <url><loc>https://tde-wiki.github.io/enemies/warden/</loc></url>
-  <url><loc>https://tde-wiki.github.io/enemies/wasted/</loc></url>
+  <url><loc>https://tde-wiki.github.io/enemies/warden/</loc><image:image><image:loc>https://tde-wiki.github.io/assets/enemies/warden.png</image:loc></image:image></url>
+  <url><loc>https://tde-wiki.github.io/enemies/wasted/</loc><image:image><image:loc>https://tde-wiki.github.io/assets/enemies/wasted.png</image:loc></image:image></url>
   <url><loc>https://tde-wiki.github.io/gamemodes/tutorial/</loc></url>
   <url><loc>https://tde-wiki.github.io/gamemodes/casual/</loc></url>
   <url><loc>https://tde-wiki.github.io/gamemodes/standard/</loc></url>
   <url><loc>https://tde-wiki.github.io/gamemodes/trial/</loc></url>
   <url><loc>https://tde-wiki.github.io/towers/gallery/</loc></url>
-  <url><loc>https://tde-wiki.github.io/towers/orbital-striker/b/</loc></url>
+  <url><loc>https://tde-wiki.github.io/towers/orbital-striker/b/</loc><image:image><image:loc>https://tde-wiki.github.io/assets/gallery/orbital-striker/default/1.png</image:loc></image:image></url>
   <url><loc>https://tde-wiki.github.io/gamemodes/trial/2/</loc></url>
   <url><loc>https://tde-wiki.github.io/gamemodes/tutorial/2/</loc></url>
   <url><loc>https://tde-wiki.github.io/gamemodes/casual/3/</loc></url>
@@ -157,13 +157,13 @@
   <url><loc>https://tde-wiki.github.io/gamemodes/trial/32/</loc></url>
   <url><loc>https://tde-wiki.github.io/gamemodes/trial/33/</loc></url>
   <url><loc>https://tde-wiki.github.io/gamemodes/trial/34/</loc></url>
-  <url><loc>https://tde-wiki.github.io/towers/striker/gallery/</loc></url>
-  <url><loc>https://tde-wiki.github.io/towers/survivalist/gallery/</loc></url>
-  <url><loc>https://tde-wiki.github.io/towers/anarchist/gallery/</loc></url>
-  <url><loc>https://tde-wiki.github.io/towers/cryotech/gallery/</loc></url>
-  <url><loc>https://tde-wiki.github.io/towers/sharpshooter/gallery/</loc></url>
-  <url><loc>https://tde-wiki.github.io/towers/assault-outpost/gallery/</loc></url>
-  <url><loc>https://tde-wiki.github.io/towers/factory/gallery/</loc></url>
-  <url><loc>https://tde-wiki.github.io/towers/orbital-striker/gallery/</loc></url>
-  <url><loc>https://tde-wiki.github.io/towers/ashen-reaper/gallery/</loc></url>
+  <url><loc>https://tde-wiki.github.io/towers/striker/gallery/</loc><image:image><image:loc>https://tde-wiki.github.io/assets/gallery/striker/default/1.png</image:loc></image:image><image:image><image:loc>https://tde-wiki.github.io/assets/gallery/striker/default/2.png</image:loc></image:image><image:image><image:loc>https://tde-wiki.github.io/assets/gallery/striker/default/3.png</image:loc></image:image><image:image><image:loc>https://tde-wiki.github.io/assets/gallery/striker/default/4.png</image:loc></image:image><image:image><image:loc>https://tde-wiki.github.io/assets/gallery/striker/default/5.png</image:loc></image:image></url>
+  <url><loc>https://tde-wiki.github.io/towers/survivalist/gallery/</loc><image:image><image:loc>https://tde-wiki.github.io/assets/gallery/survivalist/default/1.png</image:loc></image:image><image:image><image:loc>https://tde-wiki.github.io/assets/gallery/survivalist/default/2.png</image:loc></image:image><image:image><image:loc>https://tde-wiki.github.io/assets/gallery/survivalist/default/3.png</image:loc></image:image><image:image><image:loc>https://tde-wiki.github.io/assets/gallery/survivalist/default/4.png</image:loc></image:image><image:image><image:loc>https://tde-wiki.github.io/assets/gallery/survivalist/default/5.png</image:loc></image:image></url>
+  <url><loc>https://tde-wiki.github.io/towers/anarchist/gallery/</loc><image:image><image:loc>https://tde-wiki.github.io/assets/gallery/anarchist/default/1.png</image:loc></image:image><image:image><image:loc>https://tde-wiki.github.io/assets/gallery/anarchist/default/2.png</image:loc></image:image><image:image><image:loc>https://tde-wiki.github.io/assets/gallery/anarchist/default/3.png</image:loc></image:image><image:image><image:loc>https://tde-wiki.github.io/assets/gallery/anarchist/default/4.png</image:loc></image:image><image:image><image:loc>https://tde-wiki.github.io/assets/gallery/anarchist/default/5.png</image:loc></image:image></url>
+  <url><loc>https://tde-wiki.github.io/towers/cryotech/gallery/</loc><image:image><image:loc>https://tde-wiki.github.io/assets/gallery/cryotech/default/1.png</image:loc></image:image><image:image><image:loc>https://tde-wiki.github.io/assets/gallery/cryotech/default/2.png</image:loc></image:image><image:image><image:loc>https://tde-wiki.github.io/assets/gallery/cryotech/default/3.png</image:loc></image:image><image:image><image:loc>https://tde-wiki.github.io/assets/gallery/cryotech/default/4.png</image:loc></image:image><image:image><image:loc>https://tde-wiki.github.io/assets/gallery/cryotech/default/5.png</image:loc></image:image></url>
+  <url><loc>https://tde-wiki.github.io/towers/sharpshooter/gallery/</loc><image:image><image:loc>https://tde-wiki.github.io/assets/gallery/sharpshooter/default/1.png</image:loc></image:image><image:image><image:loc>https://tde-wiki.github.io/assets/gallery/sharpshooter/default/2.png</image:loc></image:image><image:image><image:loc>https://tde-wiki.github.io/assets/gallery/sharpshooter/default/3.png</image:loc></image:image><image:image><image:loc>https://tde-wiki.github.io/assets/gallery/sharpshooter/default/4.png</image:loc></image:image><image:image><image:loc>https://tde-wiki.github.io/assets/gallery/sharpshooter/default/5.png</image:loc></image:image></url>
+  <url><loc>https://tde-wiki.github.io/towers/assault-outpost/gallery/</loc><image:image><image:loc>https://tde-wiki.github.io/assets/gallery/assault-outpost/default/1.png</image:loc></image:image><image:image><image:loc>https://tde-wiki.github.io/assets/gallery/assault-outpost/default/2.png</image:loc></image:image><image:image><image:loc>https://tde-wiki.github.io/assets/gallery/assault-outpost/default/3.png</image:loc></image:image><image:image><image:loc>https://tde-wiki.github.io/assets/gallery/assault-outpost/default/4.png</image:loc></image:image><image:image><image:loc>https://tde-wiki.github.io/assets/gallery/assault-outpost/default/5.png</image:loc></image:image><image:image><image:loc>https://tde-wiki.github.io/assets/gallery/assault-outpost/default/6.png</image:loc></image:image></url>
+  <url><loc>https://tde-wiki.github.io/towers/factory/gallery/</loc><image:image><image:loc>https://tde-wiki.github.io/assets/gallery/factory/default/1.png</image:loc></image:image><image:image><image:loc>https://tde-wiki.github.io/assets/gallery/factory/default/2.png</image:loc></image:image><image:image><image:loc>https://tde-wiki.github.io/assets/gallery/factory/default/3.png</image:loc></image:image><image:image><image:loc>https://tde-wiki.github.io/assets/gallery/factory/default/4.png</image:loc></image:image><image:image><image:loc>https://tde-wiki.github.io/assets/gallery/factory/default/5.png</image:loc></image:image><image:image><image:loc>https://tde-wiki.github.io/assets/gallery/factory/default/6.png</image:loc></image:image></url>
+  <url><loc>https://tde-wiki.github.io/towers/orbital-striker/gallery/</loc><image:image><image:loc>https://tde-wiki.github.io/assets/gallery/orbital-striker/default/1.png</image:loc></image:image><image:image><image:loc>https://tde-wiki.github.io/assets/gallery/orbital-striker/default/2.png</image:loc></image:image><image:image><image:loc>https://tde-wiki.github.io/assets/gallery/orbital-striker/default/3.png</image:loc></image:image><image:image><image:loc>https://tde-wiki.github.io/assets/gallery/orbital-striker/default/4.png</image:loc></image:image><image:image><image:loc>https://tde-wiki.github.io/assets/gallery/orbital-striker/default/5.png</image:loc></image:image></url>
+  <url><loc>https://tde-wiki.github.io/towers/ashen-reaper/gallery/</loc><image:image><image:loc>https://tde-wiki.github.io/assets/gallery/ashen-reaper/default/1.png</image:loc></image:image><image:image><image:loc>https://tde-wiki.github.io/assets/gallery/ashen-reaper/default/2.png</image:loc></image:image><image:image><image:loc>https://tde-wiki.github.io/assets/gallery/ashen-reaper/default/3.png</image:loc></image:image><image:image><image:loc>https://tde-wiki.github.io/assets/gallery/ashen-reaper/default/4.png</image:loc></image:image><image:image><image:loc>https://tde-wiki.github.io/assets/gallery/ashen-reaper/default/5.png</image:loc></image:image></url>
 </urlset>

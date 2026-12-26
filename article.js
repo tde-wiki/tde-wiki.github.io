@@ -265,6 +265,33 @@ function galleryIndex(root) {
       '</strong><small>' + tower.category + '</small></a>').join('') + '</div>';
 }
 
+function gallerySwipes(surface, step) {
+  let start;
+  surface.addEventListener('touchstart', event => {
+    start = event.touches.length === 1 ? event.touches[0] : null;
+  }, {passive: true});
+  // Stop horizontal flicks from starting inertial scrolling that consumes the next tap.
+  surface.addEventListener('touchmove', event => {
+    if (!start || !event.cancelable || event.touches.length !== 1) return;
+    const dx = Math.abs(event.touches[0].clientX - start.clientX);
+    const dy = Math.abs(event.touches[0].clientY - start.clientY);
+    if (dx > 8 && dx > dy * 1.5) event.preventDefault();
+  }, {passive: false});
+  surface.addEventListener('touchcancel', () => { start = null; });
+  surface.addEventListener('touchend', event => {
+    const first = start;
+    start = null;
+    const last = event.changedTouches[0];
+    if (!first || event.touches.length || first.identifier !== last.identifier) return;
+    const dx = last.clientX - first.clientX;
+    const dy = last.clientY - first.clientY;
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    // Keep a swipe from also activating the preview button.
+    if (event.cancelable) event.preventDefault();
+    step(dx < 0 ? 1 : -1);
+  }, {passive: false});
+}
+
 function towerGallery(root, tower) {
   const skins = skinRenders[tower.id] || { Default: {} };
   const icon = tower.image.startsWith('/assets/ui/');
@@ -280,32 +307,56 @@ function towerGallery(root, tower) {
       }
       const i = images.push({ src: renders[level], title }) - 1;
       return '<button type="button" class="skin-thumb" data-image="' + i + '" aria-label="' + title +
-        '"><img src="' + renders[level] + '" alt="">' + label + '</button>';
+        '"><img src="' + renders[level] + '" alt="' + tower.name + ' · ' + title + '">' + label + '</button>';
     }).join('');
     return '<section class="skin-row"><h3>' + skin + '</h3><div>' + cells + '</div></section>';
   }).join('');
+  const arrow = (name, delta) => images.length < 2 ? '' :
+    '<button type="button" class="gallery-arrow" data-step="' + delta + '" aria-label="' + name +
+    ' image"><svg aria-hidden="true"><use href="#down"/></svg></button>';
+  const controls = arrow('Previous', -1) + '<span aria-live="polite"></span>' + arrow('Next', 1);
   root.innerHTML = '<div class="gallery-view" data-category="' + tower.category + '">' +
     '<figure><button class="art gallery-preview" type="button" aria-label="Enlarge image">' +
-    '<img alt=""><svg aria-hidden="true"><use href="#external"/></svg></button><figcaption></figcaption></figure>' +
+    '<img alt=""><svg aria-hidden="true"><use href="#external"/></svg></button><figcaption class="gallery-controls">' + controls + '</figcaption></figure>' +
     '<div class="skin-list"><h2>Skins</h2>' + rows +
     (missing ? '<p class="table-note">Dimmed levels don’t have renders yet.</p>' : '') +
     '<p class="related"><a href="/towers/gallery/">All tower galleries</a></p></div></div>' +
     '<dialog aria-label="Enlarged image"><button type="button" aria-label="Close image">' +
-    '<svg><use href="#close"/></svg></button><img alt=""><p></p></dialog>';
+    '<svg><use href="#close"/></svg></button><img alt=""><div class="gallery-controls">' + controls + '</div></dialog>';
   if (!images.length) images.push({ src: tower.image, title: tower.name + ' · Wiki icon' });
   const preview = root.querySelector('.gallery-preview');
   const dialog = root.querySelector('dialog');
   const buttons = root.querySelectorAll('[data-image]');
+  let current = 0;
   function select(index) {
+    current = index;
     const image = images[index];
     for (const img of root.querySelectorAll('.gallery-preview img, dialog img')) {
       img.src = image.src;
-      img.alt = image.title;
+      img.alt = tower.name + ' · ' + image.title;
     }
     preview.classList.toggle('is-icon', icon && index === 0);
     buttons.forEach(b => b.setAttribute('aria-pressed', Number(b.dataset.image) === index));
-    root.querySelector('figcaption').textContent = image.title;
-    dialog.querySelector('p').textContent = image.title;
+    for (const caption of root.querySelectorAll('.gallery-controls span')) caption.textContent = image.title;
+  }
+  function step(delta) {
+    select((current + delta + images.length) % images.length);
+  }
+  if (images.length > 1) {
+    gallerySwipes(preview, step);
+    gallerySwipes(dialog.querySelector('img'), step);
+    for (const arrow of root.querySelectorAll('.gallery-arrow')) {
+      arrow.addEventListener('click', () => step(Number(arrow.dataset.step)));
+    }
+    for (const area of [root.querySelector('figure'), dialog]) {
+      area.addEventListener('keydown', event => {
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
+        if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+          event.preventDefault();
+          step(event.key === 'ArrowLeft' ? -1 : 1);
+        }
+      });
+    }
   }
   buttons.forEach(button => button.addEventListener('click', () => select(Number(button.dataset.image))));
   preview.addEventListener('click', () => dialog.showModal());

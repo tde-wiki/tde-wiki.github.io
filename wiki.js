@@ -303,6 +303,51 @@ function dismissOutside(event) {
 document.addEventListener('pointerdown', dismissOutside);
 document.addEventListener('focusin', dismissOutside);
 
+function setPageMetadata({path, description, hidden, image, missing}) {
+  const base = 'https://tde-wiki.github.io/';
+  const siteName = 'Tower Defense Elite Wiki';
+  $('meta[name="robots"]').content = hidden ? 'noindex,follow' : 'index,follow,max-image-preview:large';
+  $('meta[name="description"]').content = description;
+  $('#page-schema')?.remove();
+  let canonical = $('link[rel="canonical"]');
+  if (missing) {
+    canonical?.remove();
+    return;
+  }
+  if (!canonical) {
+    canonical = document.createElement('link');
+    canonical.rel = 'canonical';
+    document.head.append(canonical);
+  }
+  canonical.href = base + (path ? path + '/' : '');
+  if (hidden) return;
+  const schema = {
+    '@context':'https://schema.org',
+    '@type':path ? 'WebPage' : 'WebSite',
+    url:canonical.href, name:path ? $('h1').textContent : siteName, description, inLanguage:'en',
+  };
+  if (image) schema.image = new URL(image, base).href;
+  if (path) {
+    const trail = Array.from($$('.crumbs a:not([hidden])'), a => [a.textContent, new URL(a.pathname,base).href]);
+    trail.push([schema.name, canonical.href]);
+    schema.breadcrumb = {
+      '@type':'BreadcrumbList',
+      itemListElement:trail.map(([name,item],i) => ({'@type':'ListItem',position:i+1,name,item})),
+    };
+  }
+  const script = document.createElement('script');
+  script.id = 'page-schema';
+  script.type = 'application/ld+json';
+  script.textContent = JSON.stringify(schema).replace(/</g, '\\u003c');
+  document.head.append(script);
+}
+
+function renderMissing() {
+  $('#missing').innerHTML = '<div class="lost-art" aria-hidden="true">4<img src="/assets/enemies/imp.png" alt="">4</div>' +
+    '<p>This page may have moved, or the link may be incorrect.</p>' +
+    '<div class="lost-links"><a href="/">Main Page</a>' + ['towers','enemies','waves'].map(link).join('') + '</div>';
+}
+
 function renderPage(move = true) {
   const legacy = location.hash.slice(1);
   if (legacy && legacy !== 'top' && /^[a-z0-9-]+(?:\/[a-z0-9-]+)*$/.test(legacy) &&
@@ -317,11 +362,16 @@ function renderPage(move = true) {
   const hash = pathB ? 'towers/orbital-striker' : waveRoute ? 'gamemodes/' + waveRoute[1] : page;
   const entry = encounterPages.get(hash);
   const wave = waveRoute && Number(waveRoute[2]) <= entry?.waves?.length ? Number(waveRoute[2]) : null;
-  const item = sections.includes(hash) ? hash : null;
-  const directory = hash === 'categories';
-  const home = !item && !directory;
+  const validGallery = !gallery || hash === 'towers' || towerPages.has(hash);
+  const item = sections.includes(hash) && validGallery && (!waveRoute || wave) ? hash : null;
+  const directory = route === 'categories';
+  const home = route === '';
+  const missing = !item && !directory && !home;
   dismissMenus();
   resetSearch();
+  $('#missing').hidden = !missing;
+  if (missing) renderMissing();
+  else $('#missing').replaceChildren();
   $('#index').hidden = !home;
   if (home) renderHome();
   else $('#index').replaceChildren();
@@ -343,10 +393,10 @@ function renderPage(move = true) {
   const parent = $('.crumbs a:last-child');
   parent.href = '/' + (category || 'categories') + '/';
   parent.textContent = category ? label(category) : 'All Categories';
-  $('.crumbs').hidden = home;
+  $('.crumbs').hidden = home || missing;
   $('.crumbs span').hidden = parent.hidden = directory || item === 'journal';
   $('.switch').hidden = !home;
-  const heading = item ? label(item) : directory ? 'All Categories' : 'Tower Defense Elite Wiki';
+  const heading = missing ? '404 · Page not found' : item ? label(item) : directory ? 'All Categories' : 'Tower Defense Elite Wiki';
   const summaries = {
     '': 'Explore Tower Defense Elite on Roblox. Browse tower upgrades, enemies, bosses, gamemodes and wave schedules.',
     categories: 'Browse all Tower Defense Elite Wiki categories, from towers and enemies to gamemodes and waves.',
@@ -365,7 +415,7 @@ function renderPage(move = true) {
     gamemodes: 'Compare Tower Defense Elite gamemodes, wave counts, party scaling and rewards.',
     waves: 'Browse every wave by gamemode to see enemy counts, spawn timing, bonuses and boss waves.'
   };
-  const suffix = gallery ? ' Gallery' : pathB ? ' · Path B' : wave ? ' · Wave ' + wave : '';
+  const suffix = missing ? '' : gallery ? ' Gallery' : pathB ? ' · Path B' : wave ? ' · Wave ' + wave : '';
   $('h1').innerHTML = item && !tower && !entry && !suffix ? titleWithIcon(item) : heading + suffix;
   document.title = (home ? '' : heading + suffix + ' · ') + 'Tower Defense Elite Wiki';
   let description = tower?.description || entry?.about || summaries[route];
@@ -378,20 +428,22 @@ function renderPage(move = true) {
     const groups = entry.waves[wave - 1].groups.map(g => g.count + ' × ' + g.name);
     description = heading + ' wave ' + wave + ' in Tower Defense Elite. Spawn groups include ' + groups.slice(0, 5).join(', ') + '.';
   }
+  if (missing) description = 'This page could not be found. Browse towers, enemies and waves in the Tower Defense Elite Wiki.';
   const empty = gallery && tower && !$('.skin-thumb');
-  $('meta[name="robots"]').content = empty ? 'noindex,follow' : 'index,follow';
-  $('meta[name="description"]').content = description || heading + ' · Tower Defense Elite Wiki';
-  const canonical = wave === 1 ? item : gallery && pathB ? item + '/gallery' : route;
-  $('link[rel="canonical"]').href = 'https://tde-wiki.github.io/' + (canonical ? canonical + '/' : '');
+  setPageMetadata({
+    path:wave === 1 ? item : gallery && pathB ? item + '/gallery' : route,
+    description:description || heading + ' · Tower Defense Elite Wiki',
+    hidden:missing || empty, missing, image:tower?.image || entry?.image,
+  });
   const topic = hash.split('/')[0];
   const textSection = ['enemies', 'bosses', 'journal'].includes(topic) ? 'enemies' :
     ['towers', 'skins'].includes(topic) ? 'towers' :
     ['gamemodes', 'waves'].includes(topic) ? 'waves' : 'guides';
-  $('#plain-text').href = home || directory ? '/llms.txt' : '/text/' + textSection + '.txt';
+  $('#plain-text').href = home || directory || missing ? '/llms.txt' : '/text/' + textSection + '.txt';
   showRecent(item);
   $$('header [aria-current]').forEach(el => el.removeAttribute('aria-current'));
   const current = category || item || (home ? 'home' : 'categories');
-  $$('header a[href="' + (home ? '/' : '/' + current + '/') + '"]').forEach(el => el.setAttribute('aria-current', 'page'));
+  if (!missing) $$('header a[href="' + (home ? '/' : '/' + current + '/') + '"]').forEach(el => el.setAttribute('aria-current', 'page'));
   if (wave) {
     $('.wave-guide h3').focus({ preventScroll: true });
     $('.wave-guide').scrollIntoView();

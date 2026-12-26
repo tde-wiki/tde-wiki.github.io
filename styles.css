@@ -355,3 +355,54 @@ footer svg { transform: rotate(180deg); width: 16px; height: 16px }
   #history { right: -25px }
 }
 @media (hover: none) { kbd { display: none } }
+
+/* Broken links */
+main:has(#missing:not([hidden])) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-block: clamp(32px, 6vw, 72px);
+  background: radial-gradient(ellipse at top, #3e3044, #242426 65%);
+}
+main:has(#missing:not([hidden])) .heading { margin: 18px 0 8px }
+#missing { display: contents }
+#missing p { color: #d3cfd5; max-width: 40ch }
+.lost-art {
+  display: flex;
+  order: -1;
+  align-items: center;
+  color: #e6b2f6;
+  font: 700 clamp(80px, 15vw, 148px)/1 Ubuntu, sans-serif;
+  text-shadow: 0 5px #6b477a;
+}
+.lost-art img {
+  width: 1.12em;
+  height: 1.12em;
+  margin: 0 -.06em;
+  object-fit: contain;
+  border-radius: 50%;
+  background: #e6b2f619;
+  border: 2px solid #e6b2f650;
+  transform: rotate(10deg);
+}
+.lost-links { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 24px }
+.lost-links a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  font-weight: 700;
+  padding: 8px 18px;
+  border-radius: 6px;
+  border: 1px solid #57535c;
+  background: #333236;
+}
+.lost-links a:first-child { color: #271f2b; background: var(--link) }
+.lost-links a:hover { border-color: white; filter: brightness(1.1) }
+.lost-links img { width: 23px }
+@media (max-width: 620px) {
+  .lost-links { width: 100%; max-width: 360px; display: grid; grid-template-columns: repeat(2, 1fr) }
+  .lost-links a { font-size: 15px; padding-inline: 5px }
+}
