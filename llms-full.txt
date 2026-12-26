@@ -364,6 +364,40 @@ In-game description · “A whole army ready to fight for you.”
 
 Core Game · December 21, 2026. Level stats exclude Mastery and external buffs. A dash means no value is listed.
 
+## Compare towers
+https://tde-wiki.github.io/towers/compare/
+
+Starter Striker · Lv. 5
+
+Advanced Sharpshooter · Lv. 5
+
+Key stats | Striker · Lv. 5 | Sharpshooter · Lv. 5
+DPS | 64 | 364.58
+Damage | 8 | 700
+Cooldown | 0.125s | 0.9s
+Range | 15 | 22
+HP | 350 | 750
+Hidden detection | Yes | Yes
+Damage type | Bullet | Bullet
+
+Costs & limits | Striker · Lv. 5 | Sharpshooter · Lv. 5
+Total spent | $13,400 | $44,050
+Level cost | $9,250 | $30,000
+Unlock cost | Free | 5,000 Tokens
+Placement limit | — | 8
+
+Special stats | Striker · Lv. 5 | Sharpshooter · Lv. 5
+Cost per DPS | $209.38 | $120.82
+Resistance pierce | — | 25%
+Magazine | — | 5
+Aim time | — | 0.7s
+Reload duration | — | 2.5s
+Magazine cycle duration | — | 9.6s
+Stop duration | — | 1.4s
+Tactical reload delay | — | 3s
+
+Level cost is the price of this upgrade or the initial placement. Total spent includes all earlier levels. A dash means no value is listed. Stats exclude Mastery and external buffs.
+
 ## Cryotech
 https://tde-wiki.github.io/towers/cryotech/
 
@@ -820,9 +854,17 @@ Size = Massive
 Base cash = $200
 Journal = 25 Tokens
 
-Overview
+Abilities & behavior
 
+Weak to bullets and explosions
 Abwasted is a much tougher version of Wasted. It resists collisions and melee attacks but takes extra damage from bullets and explosions.
+
+Damage resistance
+
+Bullet = Weak -10%
+Explosion = Weak -10%
+Melee = 25%
+Collision = 50%
 
 Wave appearances
 
@@ -834,14 +876,7 @@ Trial
 
 ★ Boss attribute on this wave.
 
-Damage resistance
-
-Collision = 50%
-Melee = 25%
-Bullet = -10%
-Explosion = -10%
-
-Base stats can change with the gamemode, wave, party size and modifiers. Negative resistance indicates a weakness.
+Base stats can change with the gamemode, wave, party size and modifiers.
 
 ## Alchemist
 https://tde-wiki.github.io/enemies/alchemist/
@@ -852,8 +887,9 @@ Size = Normal
 Base cash = $800
 Journal = 35 Tokens
 
-Overview
+Abilities & behavior
 
+Heals and conceals allies
 Alchemist throws potions that heal, speed up or permanently conceal allies. It can heal itself below half health. Its potions leave puddles with a radius of 4.5 studs.
 
 Wave appearances
@@ -884,8 +920,9 @@ Size = Huge
 Base cash = $4,000
 Journal = 50 Tokens
 
-Overview
+Abilities & behavior
 
+Speeds up when Leasher dies
 Brute enters with a Leasher. The tether limits its movement until the Leasher dies, at which point Brute speeds up.
 
 Can appear through
@@ -914,9 +951,14 @@ Size = Big
 Base cash = $125
 Journal = 25 Tokens
 
-Overview
+Abilities & behavior
 
+Resists melee damage
 Bulky appears as a wave boss in Tutorial and Casual. Its base form resists melee damage.
+
+Damage resistance
+
+Melee = 10%
 
 Wave appearances
 
@@ -935,11 +977,7 @@ Gamemode changes
 
 Tutorial · 92 HP · 2.95 speed · $128 base cash · Weak variant without special abilities or resistances
 
-Damage resistance
-
-Melee = 10%
-
-Base stats can change with the gamemode, wave, party size and modifiers. Negative resistance indicates a weakness.
+Base stats can change with the gamemode, wave, party size and modifiers.
 
 ## Bulwark
 https://tde-wiki.github.io/enemies/bulwark/
@@ -950,8 +988,9 @@ Size = Huge
 Base cash = $10,000
 Journal = 65 Tokens
 
-Overview
+Abilities & behavior
 
+Stuns towers for 2s
 Bulwark thrusts at towers from up to 10 studs away. The attack deals 650 damage and stuns for 2 seconds.
 
 Tower attack
@@ -960,6 +999,10 @@ Damage = 650
 Range = 10
 Stun = 2s
 Cooldown = 6s
+
+Damage resistance
+
+Bullet = 10%
 
 Can appear through
 
@@ -972,11 +1015,7 @@ Standard
 
 ★ Boss attribute on this wave.
 
-Damage resistance
-
-Bullet = 10%
-
-Base stats can change with the gamemode, wave, party size and modifiers. Negative resistance indicates a weakness.
+Base stats can change with the gamemode, wave, party size and modifiers.
 
 ## Delver
 https://tde-wiki.github.io/enemies/delver/
@@ -987,9 +1026,16 @@ Size = Medium
 Base cash = $1,500
 Journal = 50 Tokens
 
-Overview
+Abilities & behavior
 
+Creates rocks on the path
 Delver mines two rocks at a time. At half health it creates three rocks with double health and starts losing its armor. Delver begins immune to explosions.
+
+Damage resistance
+
+All = 10%
+Collision = 80%
+Explosion = Immune 100%
 
 Related enemies
 
@@ -1002,13 +1048,7 @@ Standard
 
 ★ Boss attribute on this wave.
 
-Damage resistance
-
-All = 10%
-Collision = 80%
-Explosion = 100%
-
-Base stats can change with the gamemode, wave, party size and modifiers. Negative resistance indicates a weakness.
+Base stats can change with the gamemode, wave, party size and modifiers.
 
 ## Demon
 https://tde-wiki.github.io/enemies/demon/
@@ -1019,8 +1059,9 @@ Size = Medium
 Base cash = $150
 Journal = 25 Tokens
 
-Overview
+Abilities & behavior
 
+Splits into three Imps
 A defeated Demon splits into three Imps. A Hellspawn can release three Demons on death.
 
 Can appear through
@@ -1047,8 +1088,9 @@ Size = Normal
 Base cash = $0
 Journal = 30 Tokens
 
-Overview
+Abilities & behavior
 
+Transforms after 4–6s
 Dormant changes into Enraged after 4–6 seconds if it is still alive and on the path.
 
 Can appear through
@@ -1077,9 +1119,14 @@ Size = Large
 Base cash = $2,000
 Journal = 35 Tokens
 
-Overview
+Abilities & behavior
 
+Fast form of Dormant
 Enraged is the faster form of Dormant. It has 4,000 base HP and 30% general damage resistance.
+
+Damage resistance
+
+All = 30%
 
 Can appear through
 
@@ -1089,11 +1136,7 @@ Wave appearances
 
 No direct spawns in the current wave schedules.
 
-Damage resistance
-
-All = 30%
-
-Base stats can change with the gamemode, wave, party size and modifiers. Negative resistance indicates a weakness.
+Base stats can change with the gamemode, wave, party size and modifiers.
 
 ## Executioner
 https://tde-wiki.github.io/enemies/executioner/
@@ -1104,8 +1147,9 @@ Size = Boss
 Base cash = $3,000
 Journal = 100 Tokens
 
-Overview
+Abilities & behavior
 
+Rage at 40% HP
 Executioner swings its axe, dashes and throws the axe at distant targets. A direct throw stuns for 4 seconds. Tutorial uses a weakened version without these attacks.
 
 Phases
@@ -1115,6 +1159,18 @@ Its first attack comes after 3.5 seconds. The normal attack cooldown is 6 second
 
 40% HP · Rage
 During a 2-second windup, damage and effect resistance rise to 90%. A shockwave stuns nearby towers for 1.5 seconds. Movement speed increases by 50% and attack cooldown falls to 3.5 seconds.
+
+Damage resistance
+
+All = 0%
+Bullet = 5%
+Collision = 10%
+
+Effect resistance
+
+Freeze = 50%
+Chill = 70%
+Ice = 70%
 
 Wave appearances
 
@@ -1135,19 +1191,7 @@ Tutorial · 580 HP · 2.4 speed · $1,100 base cash · Weak variant without spec
 
 Casual · 7,500 HP · 15% bullet resistance
 
-Damage resistance
-
-All = 0%
-Bullet = 5%
-Collision = 10%
-
-Effect resistance
-
-Chill = 70%
-Ice = 70%
-Freeze = 50%
-
-Base stats can change with the gamemode, wave, party size and modifiers. Negative resistance indicates a weakness.
+Base stats can change with the gamemode, wave, party size and modifiers.
 
 ## Faded
 https://tde-wiki.github.io/enemies/faded/
@@ -1159,8 +1203,9 @@ Attributes = Hidden
 Base cash = $35
 Journal = 20 Tokens
 
-Overview
+Abilities & behavior
 
+Requires hidden detection
 Faded has the Hidden attribute. Towers need hidden detection to target it while it is concealed. Tutorial removes that attribute.
 
 Wave appearances
@@ -1189,9 +1234,14 @@ Size = Small
 Base cash = $0
 Journal = 15 Tokens
 
-Overview
+Abilities & behavior
 
+Released by Splatter
 Each cluster released by Splatter starts with 10% of that Splatter’s maximum HP. The base stats below apply to the standalone enemy.
+
+Damage resistance
+
+All = 50%
 
 Can appear through
 
@@ -1202,11 +1252,7 @@ Wave appearances
 Trial
 22 26 32
 
-Damage resistance
-
-All = 50%
-
-Base stats can change with the gamemode, wave, party size and modifiers. Negative resistance indicates a weakness.
+Base stats can change with the gamemode, wave, party size and modifiers.
 
 ## Heavy
 https://tde-wiki.github.io/enemies/heavy/
@@ -1217,8 +1263,9 @@ Size = Normal
 Base cash = $30
 Journal = 15 Tokens
 
-Overview
+Abilities & behavior
 
+Slow, high early HP
 Heavy has six times the health of Regular in Casual, but moves more slowly.
 
 Wave appearances
@@ -1247,8 +1294,9 @@ Size = Large
 Base cash = $750
 Journal = 40 Tokens
 
-Overview
+Abilities & behavior
 
+Releases three Demons
 Defeating Hellspawn releases three Demons. Each Demon can split again into three Imps.
 
 Can appear through
@@ -1275,8 +1323,9 @@ Size = Tiny
 Base cash = $0
 Journal = 15 Tokens
 
-Overview
+Abilities & behavior
 
+Explodes on death
 On death, Imp explodes within 6 studs. The explosion deals 12 damage to towers and stuns them for 1 second.
 
 Can appear through
@@ -1298,9 +1347,21 @@ Size = Big
 Base cash = $300
 Journal = 35 Tokens
 
-Overview
+Abilities & behavior
 
+Speeds up at 25% HP
 Ironclad starts with a weakness to fire. At 25% HP or less its armor hardens, its speed doubles and its general damage resistance rises to 70%. It becomes immune to fire and burn.
+
+Damage resistance
+
+Fire = Weak -100%
+All = 20%
+Explosion = 50%
+
+Effect resistance
+
+Fire = Weak -100%
+Burn = Weak -100%
 
 Can appear through
 
@@ -1311,18 +1372,7 @@ Wave appearances
 Standard
 16 19 28 30
 
-Damage resistance
-
-All = 20%
-Fire = -100%
-Explosion = 50%
-
-Effect resistance
-
-Fire = -100%
-Burn = -100%
-
-Base stats can change with the gamemode, wave, party size and modifiers. Negative resistance indicates a weakness.
+Base stats can change with the gamemode, wave, party size and modifiers.
 
 ## Leasher
 https://tde-wiki.github.io/enemies/leasher/
@@ -1333,8 +1383,9 @@ Size = Normal
 Base cash = $0
 Journal = 25 Tokens
 
-Overview
+Abilities & behavior
 
+Restrains Brute
 Leasher restrains Brute. Stunning Leasher holds Brute at the end of the chain. Defeating Leasher lets Brute move faster.
 
 Can appear through
@@ -1357,14 +1408,10 @@ Shield = 15
 Base cash = $69
 Journal = 25 Tokens
 
-Overview
+Abilities & behavior
 
+Weak to poison
 Mouse has a 15 HP shield and high resistance to most effects. Poison is its main weakness.
-
-Wave appearances
-
-Trial
-9 12 22 26 31
 
 Damage resistance
 
@@ -1372,17 +1419,22 @@ All = 75%
 
 Effect resistance
 
-Hurt = 100%
-Shock = 100%
-Fire = 100%
-Ice = 100%
-Haste = 100%
-Reverse = 100%
-Stun = 100%
-Burn = 100%
-Poison = -200%
+Poison = Weak -200%
+Hurt = Immune 100%
+Shock = Immune 100%
+Fire = Immune 100%
+Ice = Immune 100%
+Haste = Immune 100%
+Reverse = Immune 100%
+Stun = Immune 100%
+Burn = Immune 100%
 
-Base stats can change with the gamemode, wave, party size and modifiers. Negative resistance indicates a weakness.
+Wave appearances
+
+Trial
+9 12 22 26 31
+
+Base stats can change with the gamemode, wave, party size and modifiers.
 
 ## Occultist
 https://tde-wiki.github.io/enemies/occultist/
@@ -1393,9 +1445,15 @@ Size = Medium
 Base cash = $2,000
 Journal = 50 Tokens
 
-Overview
+Abilities & behavior
 
+Summons 3–5 enemies
 Occultist summons 3–5 enemies at a time. Each summon has a 1% chance to be Dormant and a 33% chance each to be Imp, Demon or Hellspawn. Occultist can also heal and accelerate an ally.
+
+Damage resistance
+
+Melee = Weak -20%
+Collision = Immune 100%
 
 Related enemies
 
@@ -1408,12 +1466,7 @@ Standard
 
 ★ Boss attribute on this wave.
 
-Damage resistance
-
-Collision = 100%
-Melee = -20%
-
-Base stats can change with the gamemode, wave, party size and modifiers. Negative resistance indicates a weakness.
+Base stats can change with the gamemode, wave, party size and modifiers.
 
 ## Plated
 https://tde-wiki.github.io/enemies/plated/
@@ -1424,9 +1477,14 @@ Size = Normal
 Base cash = $200
 Journal = 25 Tokens
 
-Overview
+Abilities & behavior
 
+20% damage resistance
 Armor reduces incoming damage by 20%. Tutorial removes this resistance.
+
+Damage resistance
+
+All = 20%
 
 Wave appearances
 
@@ -1443,11 +1501,7 @@ Gamemode changes
 
 Tutorial · 38 HP · 3.25 speed · $49 base cash · Weak variant without special abilities or resistances
 
-Damage resistance
-
-All = 20%
-
-Base stats can change with the gamemode, wave, party size and modifiers. Negative resistance indicates a weakness.
+Base stats can change with the gamemode, wave, party size and modifiers.
 
 ## Raider
 https://tde-wiki.github.io/enemies/raider/
@@ -1459,8 +1513,9 @@ Shield = 750
 Base cash = $700
 Journal = 40 Tokens
 
-Overview
+Abilities & behavior
 
+Slows when its shield breaks
 Raider starts with a 750 HP shield. When it breaks, Raider moves at 55% of its original speed. Its attacks can stun towers for 3 seconds.
 
 Tower attack
@@ -1469,6 +1524,11 @@ Damage = 110
 Range = 5.5
 Stun = 3s
 Cooldown = 3s
+
+Damage resistance
+
+All = 35%
+Melee = 75%
 
 Can appear through
 
@@ -1482,12 +1542,7 @@ Standard
 Trial
 21 23 24 25 26 27 28 29 30 31 32 33 34 35
 
-Damage resistance
-
-Melee = 75%
-All = 35%
-
-Base stats can change with the gamemode, wave, party size and modifiers. Negative resistance indicates a weakness.
+Base stats can change with the gamemode, wave, party size and modifiers.
 
 ## Rapid
 https://tde-wiki.github.io/enemies/rapid/
@@ -1498,8 +1553,9 @@ Size = Normal
 Base cash = $10
 Journal = 15 Tokens
 
-Overview
+Abilities & behavior
 
+Fast early attacker
 Rapid moves slightly faster than Swift and has 12 base HP.
 
 Wave appearances
@@ -1521,8 +1577,9 @@ Size = Normal
 Base cash = $5
 Journal = 10 Tokens
 
-Overview
+Abilities & behavior
 
+Opening wave enemy
 Regular is the first enemy in Tutorial, Casual and Trial. It has 5 HP in all three modes.
 
 Wave appearances
@@ -1551,9 +1608,17 @@ Size = Massive
 Base cash = $0
 Journal = 10 Tokens
 
-Overview
+Abilities & behavior
 
 Delver can create this stationary rock on the path. It resists 95% of damage and is immune to status effects.
+
+Damage resistance
+
+All = 95%
+
+Effect resistance
+
+All = Immune 100%
 
 Can appear through
 
@@ -1563,15 +1628,7 @@ Wave appearances
 
 No direct spawns in the current wave schedules.
 
-Damage resistance
-
-All = 95%
-
-Effect resistance
-
-All = 100%
-
-Base stats can change with the gamemode, wave, party size and modifiers. Negative resistance indicates a weakness.
+Base stats can change with the gamemode, wave, party size and modifiers.
 
 ## Rock2
 https://tde-wiki.github.io/enemies/rock2/
@@ -1582,9 +1639,17 @@ Size = Massive
 Base cash = $0
 Journal = 10 Tokens
 
-Overview
+Abilities & behavior
 
 Delver can create this stationary rock on the path. It resists 95% of damage and is immune to status effects.
+
+Damage resistance
+
+All = 95%
+
+Effect resistance
+
+All = Immune 100%
 
 Can appear through
 
@@ -1594,15 +1659,7 @@ Wave appearances
 
 No direct spawns in the current wave schedules.
 
-Damage resistance
-
-All = 95%
-
-Effect resistance
-
-All = 100%
-
-Base stats can change with the gamemode, wave, party size and modifiers. Negative resistance indicates a weakness.
+Base stats can change with the gamemode, wave, party size and modifiers.
 
 ## Rock3
 https://tde-wiki.github.io/enemies/rock3/
@@ -1613,9 +1670,17 @@ Size = Massive
 Base cash = $0
 Journal = 10 Tokens
 
-Overview
+Abilities & behavior
 
 Delver can create this stationary rock on the path. It resists 95% of damage and is immune to status effects.
+
+Damage resistance
+
+All = 95%
+
+Effect resistance
+
+All = Immune 100%
 
 Can appear through
 
@@ -1625,15 +1690,7 @@ Wave appearances
 
 No direct spawns in the current wave schedules.
 
-Damage resistance
-
-All = 95%
-
-Effect resistance
-
-All = 100%
-
-Base stats can change with the gamemode, wave, party size and modifiers. Negative resistance indicates a weakness.
+Base stats can change with the gamemode, wave, party size and modifiers.
 
 ## Scavenger
 https://tde-wiki.github.io/enemies/scavenger/
@@ -1644,8 +1701,9 @@ Size = Normal
 Base cash = $500
 Journal = 25 Tokens
 
-Overview
+Abilities & behavior
 
+Stuns towers in melee range
 Scavenger strikes towers within 5.5 studs with its sword. Each hit stuns the target for 2 seconds.
 
 Tower attack
@@ -1655,6 +1713,10 @@ Range = 5.5
 Stun = 2s
 Cooldown = 3s
 
+Damage resistance
+
+Melee = 50%
+
 Wave appearances
 
 Standard
@@ -1663,11 +1725,7 @@ Standard
 Trial
 16 18 21 23 25 27 29 30 31 33 34 35
 
-Damage resistance
-
-Melee = 50%
-
-Base stats can change with the gamemode, wave, party size and modifiers. Negative resistance indicates a weakness.
+Base stats can change with the gamemode, wave, party size and modifiers.
 
 ## Slinger
 https://tde-wiki.github.io/enemies/slinger/
@@ -1678,8 +1736,9 @@ Size = Normal
 Base cash = $50
 Journal = 30 Tokens
 
-Overview
+Abilities & behavior
 
+Gains damage near allies
 Slinger fires at towers from up to 14 studs away. Each ally within 7 studs adds 2 damage to its shot, up to 10 allies.
 
 Tower attack
@@ -1705,9 +1764,15 @@ Size = Normal
 Base cash = $50
 Journal = 20 Tokens
 
-Overview
+Abilities & behavior
 
+Resists bullets
 Spiky has 25% general damage resistance and a separate 50% bullet resistance.
+
+Damage resistance
+
+All = 25%
+Bullet = 50%
 
 Wave appearances
 
@@ -1717,12 +1782,7 @@ Standard
 Trial
 10 23 27 32
 
-Damage resistance
-
-All = 25%
-Bullet = 50%
-
-Base stats can change with the gamemode, wave, party size and modifiers. Negative resistance indicates a weakness.
+Base stats can change with the gamemode, wave, party size and modifiers.
 
 ## Splatter
 https://tde-wiki.github.io/enemies/splatter/
@@ -1733,9 +1793,15 @@ Size = Huge
 Base cash = $800
 Journal = 40 Tokens
 
-Overview
+Abilities & behavior
 
+Explodes and releases clusters
 Splatter explodes on death within a radius of 7 studs. The blast takes 15% of a tower’s maximum HP and stuns it for 2 seconds. It also damages units, poisons players and heals nearby enemies. It releases 2–5 Flesh Clusters depending on how far it travelled.
+
+Damage resistance
+
+All = 15%
+Collision = 75%
 
 Related enemies
 
@@ -1760,12 +1826,7 @@ Tutorial · 219 HP · $270 base cash · Weak variant without special abilities o
 
 Casual · 850 HP
 
-Damage resistance
-
-Collision = 75%
-All = 15%
-
-Base stats can change with the gamemode, wave, party size and modifiers. Negative resistance indicates a weakness.
+Base stats can change with the gamemode, wave, party size and modifiers.
 
 ## Swift
 https://tde-wiki.github.io/enemies/swift/
@@ -1776,8 +1837,9 @@ Size = Normal
 Base cash = $5
 Journal = 10 Tokens
 
-Overview
+Abilities & behavior
 
+Fast early attacker
 Swift moves at 5 studs per second. Its Tutorial variant moves slightly faster and has one extra hit point.
 
 Wave appearances
@@ -1807,8 +1869,9 @@ Attributes = Boss
 Base cash = $20,000
 Journal = 150 Tokens
 
-Overview
+Abilities & behavior
 
+Shield, sword and final rush
 The Bastion is the final boss of Standard. It changes weapons and defenses as its HP falls. Its opening slam deals 150 damage to towers and 400 to units.
 
 Phases
@@ -1828,6 +1891,14 @@ Plants the sword, dealing 325 damage in a 15-stud radius and stunning towers for
 20% HP · Rush
 Begins its final rush with 65% resistance. Watch for damaging footsteps and stomps.
 
+Damage resistance
+
+All = 45%
+
+Effect resistance
+
+All = 45%
+
 Related enemies
 
 Bulwark · Warden · Ironclad · Raider · Brute · Hellspawn · Dormant
@@ -1837,15 +1908,7 @@ Wave appearances
 Standard
 30
 
-Damage resistance
-
-All = 45%
-
-Effect resistance
-
-All = 45%
-
-Base stats can change with the gamemode, wave, party size and modifiers. Negative resistance indicates a weakness.
+Base stats can change with the gamemode, wave, party size and modifiers.
 
 ## Torcher
 https://tde-wiki.github.io/enemies/torcher/
@@ -1857,20 +1920,21 @@ Attributes = Focus
 Base cash = $750
 Journal = 40 Tokens
 
-Overview
+Abilities & behavior
 
+Reveals concealed enemies
 Torcher reveals concealed enemies within 11 studs. Each concealed ally in its aura adds 10 percentage points of defense, up to 90%.
+
+Damage resistance
+
+All = 2%
 
 Wave appearances
 
 Standard
 21 29
 
-Damage resistance
-
-All = 2%
-
-Base stats can change with the gamemode, wave, party size and modifiers. Negative resistance indicates a weakness.
+Base stats can change with the gamemode, wave, party size and modifiers.
 
 ## Warden
 https://tde-wiki.github.io/enemies/warden/
@@ -1881,8 +1945,9 @@ Size = Huge
 Base cash = $10,000
 Journal = 65 Tokens
 
-Overview
+Abilities & behavior
 
+Area stun for 5s
 Warden strikes towers with an area attack. Its hammer deals 250 damage and stuns for 5 seconds in a radius of 5 studs.
 
 Tower attack
@@ -1892,6 +1957,10 @@ Range = 6.75
 Stun = 5s
 Cooldown = 4s
 Splash radius = 5
+
+Damage resistance
+
+All = 10%
 
 Can appear through
 
@@ -1904,11 +1973,7 @@ Standard
 
 ★ Boss attribute on this wave.
 
-Damage resistance
-
-All = 10%
-
-Base stats can change with the gamemode, wave, party size and modifiers. Negative resistance indicates a weakness.
+Base stats can change with the gamemode, wave, party size and modifiers.
 
 ## Wasted
 https://tde-wiki.github.io/enemies/wasted/
@@ -1919,8 +1984,9 @@ Size = Normal
 Base cash = $10
 Journal = 15 Tokens
 
-Overview
+Abilities & behavior
 
+Opens Standard
 Wasted opens Standard. It starts with 7 HP and moves more slowly than Regular.
 
 Wave appearances

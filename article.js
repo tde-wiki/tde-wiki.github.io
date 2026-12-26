@@ -21,6 +21,7 @@ function towerTabs(tower, pathB, gallery) {
   const active = ' aria-current="page"';
   return '<div class="page-tabs" role="navigation" aria-label="Tower pages">' +
     '<a href="' + base + '/"' + (gallery ? '' : active) + '>' + (tower ? 'Article' : 'Towers') + '</a>' +
+    (tower ? '' : '<a href="/towers/compare/">Compare</a>') +
     '<a href="' + base + '/gallery/"' + (gallery ? active : '') + '>' +
     '<img src="/assets/ui/camera.png" alt="">Gallery</a></div>';
 }
@@ -226,7 +227,8 @@ function towerArticle(root, tower, pathB) {
   }
   root.innerHTML = intro + tables +
     '<p class="game-quote">In-game description · <em>“' + tower.gameDescription + '”</em></p>' +
-    '<p class="related"><a href="/towers/">All towers</a></p>';
+    '<p class="related"><a class="compare-link" href="/towers/compare/?a=' + tower.id +
+    '&amp;aLevel=1">Compare towers</a><a href="/towers/">All towers</a></p>';
   setupViews(root);
   const selectLevel = setupComparison(root, indices, groups.Upgrades['Total spent']);
   const levelButtons = root.querySelectorAll('.level-picker button');
@@ -235,6 +237,7 @@ function towerArticle(root, tower, pathB) {
   levelButtons.forEach((button, j) => button.addEventListener('click', () => {
     selectLevel(j);
     const level = levels[indices[j]];
+    root.querySelector('.compare-link').href = '/towers/compare/?a=' + tower.id + '&aLevel=' + level;
     const render = renders?.[level];
     root.querySelector('.portrait-link b').textContent = 'Lv. ' + level + (render ? '' : ' · No render');
     model.classList.toggle('symbol', !render);

@@ -10,17 +10,18 @@ const icons = {
   towers: 'tower', units: 'units', enemies: 'enemy', bosses: 'boss',
   maps: 'maps', gamemodes: 'gamemodes', waves: 'wave', modifiers: 'modifiers',
   mastery: 'mastery', skins: 'skins', cores: 'core', achievements: 'achievements',
-  journal: 'journal',
+  journal: 'journal', 'towers/compare': 'dps',
 };
 const categories = Object.values(groups).flat();
 const towerPages = new Map(towerList.map(tower => ['towers/' + tower.id, tower]));
-const sections = [...categories, 'journal', ...towerPages.keys(), ...encounterPages.keys()];
+const sections = [...categories, 'journal', 'towers/compare', ...towerPages.keys(), ...encounterPages.keys()];
 const $ = selector => document.querySelector(selector);
 const $$ = selector => document.querySelectorAll(selector);
 const input = $('#query');
 const results = $('#results');
 
 function label(id) {
+  if (id === 'towers/compare') return 'Compare towers';
   if (encounterPages.has(id)) return encounterPages.get(id).name;
   if (towerPages.has(id)) return towerPages.get(id).name;
   return id[0].toUpperCase() + id.slice(1);
@@ -51,25 +52,28 @@ function buildNavigation() {
 }
 
 function renderHome() {
-  const topics = ['units', 'enemies', 'mastery', 'maps', 'skins', 'gamemodes', 'cores', 'waves', 'achievements', 'modifiers'];
-  $('#index').innerHTML = `
-      <p class="wiki-intro">Tower Defense Elite is a Roblox tower defense game. Compare tower upgrades, check enemy stats and plan for each wave by gamemode.</p>
-      <div class="features">
-        <a href="/towers/">
-          <span class="picture squad" aria-hidden="true">
-            <img class="left" src="/assets/gallery/anarchist/default/1.png" alt="">
-            <img class="right" src="/assets/gallery/survivalist/default/1.png" alt="">
-            <img class="center" src="/assets/gallery/striker/default/1.png" alt="">
-          </span>
-          <span class="caption"><img src="/assets/ui/tower.png" alt="">Towers</span>
-        </a>
-        <a href="/bosses/">
-          <span class="picture boss" aria-hidden="true"><img src="/assets/enemies/the-bastion.png" alt=""></span>
-          <span class="caption"><img src="/assets/ui/boss.png" alt="">Bosses</span>
-        </a>
-      </div>
-      <div class="topics">${topics.map(link).join('')}</div>
-    `;
+  const bossCount = enemyList.filter(e => e.size === 'Boss').length;
+  const featured = [
+    ['towers', towerList.length + ' towers', ['anarchist', 'striker', 'sharpshooter']],
+    ['enemies', enemyList.length + ' entries', ['demon', 'heavy', 'alchemist']],
+    ['bosses', bossCount + ' bosses', ['executioner', 'the-bastion']],
+  ];
+  const cards = featured.map(([id, count, ids]) => {
+    const images = ids.map(slug => id === 'towers' ? towerPages.get('towers/' + slug).image :
+      artPath(encounterPages.get('enemies/' + slug)));
+    return '<a href="/' + id + '/" class="feature-' + id + '">' +
+      '<span class="picture" aria-hidden="true">' + images.map(src => '<img src="' + src + '" alt="">').join('') +
+      '</span><span class="caption">' + titleWithIcon(id) + '<small>' + count + '</small></span></a>';
+  });
+  const topics = {
+    'Towers & units': ['towers/compare', 'units', 'skins'],
+    'Gameplay': ['gamemodes', 'waves', 'maps', 'modifiers'],
+    'Progression': ['mastery', 'cores', 'achievements', 'journal'],
+  };
+  $('#index').innerHTML = '<p class="wiki-intro">Explore Tower Defense Elite on Roblox. Compare upgrades, check enemy weaknesses and plan your waves.</p>' +
+    '<div class="features">' + cards.join('') + '</div><div class="topics">' +
+    Object.entries(topics).map(([group, ids]) => '<section><h2>' + group + '</h2>' + ids.map(link).join('') + '</section>').join('') +
+    '</div>';
 }
 
 function readHistory() {
@@ -133,16 +137,114 @@ function resetSearch() {
   input.value = '';
   $('#clear').hidden = true;
 }
+// Search terms are lookup hints only. Display names always come from the wiki.
+const searchAliases = {
+  towers: ['башни', 'turrets'], enemies: ['mobs', 'враги'], bosses: ['боссы'],
+  'towers/compare': ['vs', 'comparison', 'сравнение', 'сравнить башни'],
+  gamemodes: ['modes', 'режимы'], maps: ['карты'], waves: ['волны'],
+  units: ['troops', 'юниты'], mastery: ['мастерство'], skins: ['скины'],
+  achievements: ['ачивки', 'достижения'], cores: ['ядра'], journal: ['журнал'],
+  modifiers: ['модификаторы'], striker: ['страйкер'], survivalist: ['выживальщик'],
+  anarchist: ['анархист', 'molotov'], cryotech: ['криотех', 'freezer', 'ice tower'],
+  sharpshooter: ['sniper', 'снайпер', 'шарпшутер'], factory: ['farm', 'ферма', 'фабрика'],
+  'assault-outpost': ['outpost', 'barracks', 'аванпост', 'казарма'],
+  'orbital-striker': ['orbital', 'орбитальный страйкер'], 'ashen-reaper': ['жнец'],
+  'the-bastion': ['бастион'], executioner: ['палач'],
+};
+function normalizeSearch(value) {
+  return String(value).toLowerCase().replace(/(\d),(?=\d{3}\b)/g, '$1')
+    .replace(/[’']/g, '').replace(/[^\p{L}\p{N}.]+/gu, ' ').trim();
+}
+
+function searchRecord(id) {
+  const tower = towerPages.get(id);
+  const entry = encounterPages.get(id);
+  const key = tower?.id || entry?.id || id;
+  const aliases = (searchAliases[key] || []).map(normalizeSearch);
+  const terms = [];
+  let kind = 'Guide';
+  if (tower) {
+    kind = 'Tower';
+    terms.push(tower.role, tower.category, tower.description, tower.gameDescription);
+    if (tower.tokens != null) terms.push(tower.tokens + ' Tokens');
+    for (const [group, rows] of Object.entries(tower.groups)) {
+      terms.push(group);
+      for (const [stat, values] of Object.entries(rows)) {
+        const listed = [...new Set(values.filter(v => v != null))];
+        if (stat === 'Detection unlock') terms.push('Hidden detection', 'HD');
+        for (const v of listed) terms.push(stat + ' ' + v);
+      }
+    }
+  } else if (entry?.waves) {
+    kind = 'Gamemode';
+    terms.push(entry.about, entry.waves.length + ' waves', entry.tokens + ' Tokens');
+  } else if (entry) {
+    kind = entry.size === 'Boss' ? 'Boss' : 'Enemy';
+    terms.push(enemyNotes[key], entry.about, entry.size, ...(entry.traits || []),
+      'HP ' + entry.hp, 'Speed ' + entry.speed, 'Cash ' + entry.cash, ...(entry.phases || []).flat());
+    if (entry.shield) terms.push('Shield ' + entry.shield);
+    for (const [stat, value] of Object.entries(entry.attack || {})) terms.push(stat + ' ' + value);
+    for (const [type, values] of [['Damage', entry.damage], ['Effect', entry.effects]]) {
+      for (const [name, value] of Object.entries(values || {})) {
+        const detail = value < 0 ? 'weakness' : value === 1 ? 'immunity' : 'resistance';
+        terms.push(name + ' ' + detail + ' ' + fmt(value * 100) + '% · ' + type);
+      }
+    }
+  }
+  const fields = terms.filter(Boolean).map(text => ({text, key:normalizeSearch(text)}));
+  const name = normalizeSearch(label(id));
+  return {id, name, aliases, fields, kind};
+}
+const searchRecords = sections.map(searchRecord);
+
+const searchTerms = {
+  урон:'damage', дпс:'dps', здоровье:'hp', хп:'hp', дальность:'range',
+  заморозка:'freeze', яд:'poison', огонь:'fire', оглушение:'stun',
+  слабость:'weakness', иммунитет:'immunity', щит:'shield', скорость:'speed',
+  невидимость:'hidden', цена:'price', health:'hp',
+};
+function wikiMatches(query) {
+  const tokens = normalizeSearch(query).split(' ').map(t => Object.hasOwn(searchTerms,t) ? searchTerms[t] : t);
+  const q = tokens.join(' ');
+  if (!q) return [];
+  const matches = [];
+  for (const {name, aliases, fields, kind, id} of searchRecords) {
+    const alias = aliases.find(a => a.startsWith(q));
+    let rank = name === q ? 0 : name.startsWith(q) ? 1 : name.includes(q) ? 2 : alias ? 3 : 4;
+    let detail = rank === 3 ? alias : '';
+    if (rank === 4) {
+      if (q.length < 2) continue;
+      const terms = tokens.filter(t => !name.includes(t) && !aliases.some(a => a.includes(t)));
+      const contains = (field,t) => /^\d/.test(t) ? field.key.split(' ').includes(t) : field.key.includes(t);
+      const together = fields.filter(f => terms.every(t => contains(f,t)));
+      // A number or resistance must match the requested stat, not an unrelated value on the page.
+      if (!together.length && (terms.some(t => /^(\d|resist|weak|immun)/.test(t)) ||
+          !terms.every(t => fields.some(f => contains(f,t))))) continue;
+      const exact = together.find(f => f.key === q);
+      const prefix = together.find(f => f.key.startsWith(q));
+      const field = exact || prefix || together.find(f => f.key.includes(q)) || together[0] ||
+        fields.find(f => terms.some(t => contains(f,t)));
+      if (!field) continue;
+      rank = exact ? 4 : prefix ? 5 : together.length ? 6 : 7;
+      const offset = Math.max(0,field.key.indexOf(terms[0]) - 20);
+      detail = offset ? '…' + field.text.slice(offset) : field.text;
+    }
+    matches.push({id, rank, hint:kind + (detail ? ' · ' + detail : '')});
+  }
+  return matches.sort((a,b) => a.rank - b.rank);
+}
+
 function search() {
   const query = input.value.toLowerCase().trim();
   $('#clear').hidden = !input.value;
   closeSearch();
   if (!query) return;
-  const matches = sections.filter(id => label(id).toLowerCase().includes(query.replaceAll('’', "'")));
-  results.innerHTML = matches.map(id =>
+  const matches = wikiMatches(query);
+  results.innerHTML = matches.map(({id, hint}) =>
     '<a role="option" aria-selected="false" tabindex="-1" id="match-' + id +
-    '" href="/' + id + '/">' + titleWithIcon(id) + '</a>'
+    '" href="/' + id + '/"><span>' + titleWithIcon(id) + '</span><small>' + hint + '</small></a>'
   ).join('');
+  $('#matches').scrollTop = 0;
   $('.no-results').hidden = matches.length > 0;
   $('#matches').hidden = false;
   input.setAttribute('aria-expanded', 'true');
@@ -225,17 +327,19 @@ function renderPage(move = true) {
   else $('#index').replaceChildren();
   $('#directory').hidden = !directory;
   const tower = towerPages.get(item);
-  const inTowers = item === 'towers' || !!tower;
+  const comparing = item === 'towers/compare';
+  const inTowers = item === 'towers' || !!tower || comparing;
   const guide = $('#guide');
   const inGuide = directory || (!!item && !inTowers);
   const category = entry ? (entry.waves ? 'gamemodes' : entry.size === 'Boss' ? 'bosses' : 'enemies') :
-    tower ? 'towers' : null;
+    (tower || comparing) ? 'towers' : null;
   guide.hidden = !inGuide;
   renderGuide(guide, directory ? 'categories' : item, wave);
   const content = $('#tower-content');
   content.hidden = !inTowers;
   content.replaceChildren();
-  if (inTowers) renderTowers(content, tower, pathB, gallery);
+  if (comparing) renderComparison(content);
+  else if (inTowers) renderTowers(content, tower, pathB, gallery);
   const parent = $('.crumbs a:last-child');
   parent.href = '/' + (category || 'categories') + '/';
   parent.textContent = category ? label(category) : 'All Categories';
@@ -246,6 +350,7 @@ function renderPage(move = true) {
   const summaries = {
     '': 'Explore Tower Defense Elite on Roblox. Browse tower upgrades, enemies, bosses, gamemodes and wave schedules.',
     categories: 'Browse all Tower Defense Elite Wiki categories, from towers and enemies to gamemodes and waves.',
+    'towers/compare': 'Compare two Tower Defense Elite towers at any level, including upgrade paths, total cost, DPS and special abilities.',
     towers: 'Compare tower unlock prices, placement costs and stats in Tower Defense Elite. Browse shop, unreleased and admin-only towers.',
     achievements: 'Check the requirements and Token, Core and nametag rewards for all 22 Tower Defense Elite achievements.',
     cores: 'Find Starter, Intermediate and Overclocked Cores in Tower Defense Elite. Compare victory rewards, daily rewards, achievements and tower Module drops.',

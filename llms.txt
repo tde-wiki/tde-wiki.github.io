@@ -161,6 +161,7 @@
 - [The Ashen Reaper Gallery](https://tde-wiki.github.io/towers/ashen-reaper/gallery/)
 - [Assault Outpost](https://tde-wiki.github.io/towers/assault-outpost/)
 - [Assault Outpost Gallery](https://tde-wiki.github.io/towers/assault-outpost/gallery/)
+- [Compare towers](https://tde-wiki.github.io/towers/compare/)
 - [Cryotech](https://tde-wiki.github.io/towers/cryotech/)
 - [Cryotech Gallery](https://tde-wiki.github.io/towers/cryotech/gallery/)
 - [Factory](https://tde-wiki.github.io/towers/factory/)

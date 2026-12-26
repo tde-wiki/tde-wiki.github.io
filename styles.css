@@ -159,66 +159,102 @@ h1 img { width: 39px }
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space);
 }
-.features, .topics { grid-template-columns: repeat(2, minmax(0, 1fr)) }
 .features a {
   display: block;
-  background: var(--raised);
-  border: 1px solid #4a4a4a;
-  border-radius: 4px;
+  background: #303034;
+  border: 1px solid #49494f;
+  border-radius: 10px;
   overflow: hidden;
-  text-shadow: 0 1px 2px #000b;
 }
+.feature-towers { --glow: #63497e }
+.feature-enemies { --glow: #396458 }
+.feature-bosses { --glow: #903e42 }
 .picture {
   position: relative;
   display: block;
-  aspect-ratio: 2.45;
+  aspect-ratio: 1.94;
   isolation: isolate;
   overflow: hidden;
-  background: #191919;
-}
-.picture img {
-  position: absolute;
-  display: block;
-  width: auto;
-  left: 50%;
-  transform: translateX(-50%);
-  filter: drop-shadow(0 3px 4px #0007);
+  background: radial-gradient(circle, #ffffff12 1px, transparent 1.2px) center / 15px 15px,
+    radial-gradient(ellipse at 50% 95%, var(--glow), #191a1f 90%);
 }
 .picture::before {
   content: "";
   position: absolute;
-  inset: -30px;
-  background: #222 center / cover no-repeat;
-  filter: blur(28px) brightness(.54);
+  height: 130%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  left: 50%;
+  top: 10%;
+  transform: translateX(-50%);
+  box-shadow: 0 0 0 1px #ffffff18, 0 0 0 21px #ffffff06, 0 0 0 22px #ffffff13;
 }
-.squad::before { background-image: url(assets/gallery/striker/default/1.png); background-position: left 39% }
-.boss::before { background-image: url(assets/enemies/the-bastion.png); background-position: center 31% }
-.boss img { height: 100%; bottom: 0 }
-.squad .left { left: 23%; height: 100%; bottom: -5% }
-.squad .right { left: 77%; height: 100%; bottom: -5% }
-.squad .center { height: 116%; bottom: -12%; left: 50% }
-.caption {
-  justify-content: center;
-  font-weight: 700;
-  font-size: 20px;
-  height: 54px;
-  border-top: 1px solid #474747;
+.picture img {
+  position: absolute;
+  height: 95%;
+  bottom: -8%;
+  left: 23%;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 3px 4px #0007);
 }
-.caption img { width: 30px; height: 30px }
-.features a:hover, .features a:focus-visible { border-color: #9c7aa4; background: #414141 }
-.topics { margin-top: var(--space); gap: 0 var(--space) }
+.picture img:nth-child(3) { left: 77% }
+.picture img:nth-child(2) { z-index: 1; left: 50%; height: 115%; bottom: -14% }
+.feature-bosses img { left: 29%; height: 100% }
+.feature-bosses img:nth-child(2) { left: 67%; height: 111%; bottom: -8% }
+.caption { gap: 9px; font-size: 19px; font-weight: 700; padding: 12px 15px }
+.caption small { margin-left: auto; font-size: 13px; font-weight: 500; color: #ceccd2 }
+.caption img { width: 25px; height: 25px }
+.features a:hover, .features a:focus-visible { border-color: #ba8dcc; background: #39353f }
+.topics { margin-top: 24px }
+.topics h2 { font-size: 17px; margin-bottom: 8px; color: var(--link) }
 .topics a, #directory a {
   height: 54px;
   padding-inline: 15px;
-  font-size: 17px;
-  gap: 14px;
+  font-size: 16px;
+  gap: 12px;
   font-weight: 700;
-  background: #2d2d2d;
+  background: #2d2d30;
 }
 .topics a { border-bottom: 1px solid #424242 }
-.topics a:nth-last-child(-n+2) { border-bottom: 0 }
+.topics a::after {
+  content: "";
+  margin-left: auto;
+  width: 7px;
+  height: 7px;
+  border-top: 2px solid #a7a5ab;
+  border-right: 2px solid #a7a5ab;
+  transform: rotate(45deg);
+}
+.topics a:first-of-type { border-radius: 7px 7px 0 0 }
+.topics a:last-child { border-bottom: 0; border-radius: 0 0 7px 7px }
 .topics a:hover, #directory a:hover { background: #3a3a3a; color: #fff }
-.topics img, #directory img { width: 32px; height: 32px }
+.topics img, #directory img { width: 26px; height: 26px; object-fit: contain }
+#results a { display: block; padding: 9px 10px }
+#results a span { display: flex; gap: 10px; align-items: center; font-weight: 700 }
+#results a img { object-fit: contain }
+#results a small { display: block; margin-left: 33px; color: #cdcad2; text-overflow: ellipsis; overflow: hidden; white-space: nowrap }
+@media (max-width: 930px) {
+  .caption { padding: 10px; font-size: 16px }
+  .caption img { width: 21px; height: 21px }
+  .caption small { font-size: 12px }
+}
+@media (max-width: 760px) {
+  .features { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px }
+  .caption { justify-content: center; padding: 10px 0; font-size: 15px }
+  .caption small, .caption img { display: none }
+  .picture { aspect-ratio: 1.15 }
+  .picture img { height: 70%; left: 17% }
+  .picture img:nth-child(3) { left: 83% }
+  .picture img:nth-child(2) { height: 105%; bottom: -11% }
+  .feature-bosses img:first-child { display: none }
+  .feature-bosses img:nth-child(2) { height: 98%; left: 50%; bottom: -3% }
+  .topics { grid-template-columns: 1fr; gap: 18px; margin-top: 20px }
+  .topics h2 { font-size: 16px }
+}
+@media (max-width: 360px) {
+  .caption { font-size: 14px }
+  .features { gap: 5px }
+}
 .crumbs { margin-bottom: 18px; font-size: 15px }
 .crumbs span { margin-inline: 6px; color: #999 }
 .wiki-intro { color: #d3d3d3; line-height: 1.5; margin: -4px 0 20px; max-width: 76ch }
@@ -272,13 +308,8 @@ footer svg { transform: rotate(180deg); width: 16px; height: 16px }
   nav > a, nav button { width: 100%; justify-content: space-between; font-size: 16px; height: 44px }
   nav > a[aria-current]::after, nav .dropdown:has([aria-current]) > button::after { display: none }
   nav .popup { position: static; box-shadow: none; background: #1b1b1b; border: 0 }
-  .picture { aspect-ratio: 1.8 }
-  .squad .left, .squad .right { height: 81% }
-  .squad .center { height: 94% }
   .heading { margin-bottom: 15px }
   h1 { font-size: 26px }
-  .caption { height: 46px; font-size: 17px }
-  .caption img { width: 26px; height: 26px }
   main { margin-top: 16px }
 }
 @media (max-width: 675px) {
@@ -288,12 +319,6 @@ footer svg { transform: rotate(180deg); width: 16px; height: 16px }
   .brand img { width: 94px; margin-left: -8px }
   .topics a, #directory a { font-size: 15px; padding-inline: 9px; gap: 7px }
   .topics img, #directory img { width: 24px; height: 24px }
-  .picture { aspect-ratio: 1.4 }
-  .squad .left { left: 22%; height: 90% }
-  .squad .right { left: 78%; height: 92% }
-  .squad .center { height: 106%; left: 50% }
-  .caption { font-size: 16px; height: 43px; gap: 6px }
-  .caption img { width: 23px; height: 23px }
   #directory { grid-template-columns: 1fr 1fr }
 }
 @media (max-width: 560px) {

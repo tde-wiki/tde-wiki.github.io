@@ -44,7 +44,7 @@ async function build(browser) {
         compare.querySelector('.comparison-body').innerHTML = '<h2>At placement</h2>' + comparisonTables(false) +
           '<h2>At max level</h2>' + comparisonTables(true);
       }
-      for (const el of html.querySelectorAll('.tower-views, .level-picker, .level-readout, .compare-controls, .upgrade-difference, .enemy-tools, .enemy-empty')) el.remove();
+      for (const el of html.querySelectorAll('.duo-selects, .tower-views, .level-picker, .level-readout, .compare-controls, .upgrade-difference, .enemy-tools, .enemy-empty')) el.remove();
       html.querySelector('.level-comparison')?.classList.remove('paired');
       for (const cell of html.querySelectorAll('.level-stats :is(.selected, [hidden])')) {
         cell.removeAttribute('class');

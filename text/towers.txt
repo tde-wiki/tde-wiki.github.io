@@ -364,6 +364,40 @@ In-game description · “A whole army ready to fight for you.”
 
 Core Game · December 21, 2026. Level stats exclude Mastery and external buffs. A dash means no value is listed.
 
+## Compare towers
+https://tde-wiki.github.io/towers/compare/
+
+Starter Striker · Lv. 5
+
+Advanced Sharpshooter · Lv. 5
+
+Key stats | Striker · Lv. 5 | Sharpshooter · Lv. 5
+DPS | 64 | 364.58
+Damage | 8 | 700
+Cooldown | 0.125s | 0.9s
+Range | 15 | 22
+HP | 350 | 750
+Hidden detection | Yes | Yes
+Damage type | Bullet | Bullet
+
+Costs & limits | Striker · Lv. 5 | Sharpshooter · Lv. 5
+Total spent | $13,400 | $44,050
+Level cost | $9,250 | $30,000
+Unlock cost | Free | 5,000 Tokens
+Placement limit | — | 8
+
+Special stats | Striker · Lv. 5 | Sharpshooter · Lv. 5
+Cost per DPS | $209.38 | $120.82
+Resistance pierce | — | 25%
+Magazine | — | 5
+Aim time | — | 0.7s
+Reload duration | — | 2.5s
+Magazine cycle duration | — | 9.6s
+Stop duration | — | 1.4s
+Tactical reload delay | — | 3s
+
+Level cost is the price of this upgrade or the initial placement. Total spent includes all earlier levels. A dash means no value is listed. Stats exclude Mastery and external buffs.
+
 ## Cryotech
 https://tde-wiki.github.io/towers/cryotech/
 

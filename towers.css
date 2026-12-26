@@ -246,3 +246,57 @@ main:has(.tower-overview) h1 img { display: none }
   #tower-content > .stat-toolbar:first-child button { flex: 1 }
   .balance-note { font-size: 13px }
 }
+
+/* Two independent tower loadouts */
+.duo { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; margin-bottom: 18px }
+.duo-side { background: #303034; border: 1px solid #494950; border-radius: 9px; overflow: hidden }
+.duo-preview { display: block }
+.duo-preview:hover { color: var(--link) }
+.duo-preview .tower-field { height: 155px }
+.duo-name { display: block; padding: 10px 12px; font-weight: 700 }
+.duo-side:has(.duo-selects) .duo-name { display: none }
+/* The native picker remains interactive while its visible label can wrap. */
+.duo-choice {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  padding: 5px 10px;
+  border-radius: 5px;
+  background: #212124;
+  border: 1px solid #626068;
+  font-weight: 700;
+}
+.duo-choice::after {
+  content: "";
+  flex: 0 0 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.duo-choice:focus-within { outline: 2px solid var(--link); outline-offset: 1px }
+.duo-selects .duo-choice select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer }
+.duo-selects { display: grid; grid-template-columns: minmax(0, 1fr) 108px; gap: 8px; padding: 10px 12px 12px }
+.duo-selects select { min-width: 0; height: 44px; padding: 0 8px; background: #212124; color: white; border-radius: 5px; border: 1px solid #626068; font: inherit }
+.duo-results table { table-layout: fixed; margin-bottom: 18px }
+.duo-results thead th:first-child { color: var(--link); font-size: 16px }
+.duo-results th small { display: block; color: #cecad0; font-size: 13px }
+.duo-results tbody th { font-weight: 500 }
+.duo-results td { font-weight: 700; overflow-wrap: anywhere }
+.duo-results tr > :nth-child(2) { border-inline: 1px solid #454545 }
+#tower-content .related .compare-link { margin-right: 20px; font-weight: 700 }
+@media (max-width: 680px) {
+  .duo { gap: 8px; margin-bottom: 12px }
+  .duo-preview .tower-field { height: 125px }
+  .duo-preview .tower-field small { font-size: 12px; top: 5px; left: 7px }
+  .duo-selects { grid-template-columns: minmax(0,1fr); gap: 6px; padding: 7px }
+  .duo-selects select { padding: 0 3px; font-size: 16px }
+  .duo-name { font-size: 14px; padding: 8px 7px }
+  .duo-choice { padding: 5px 7px; font-size: 14px; line-height: 1.2; min-height: 48px }
+  .duo-side { display: flex; flex-direction: column; justify-content: space-between }
+  .duo-results .stat-label img { display: none }
+  #tower-content .duo-results :is(th,td) { font-size: 13px; padding: 10px 4px; line-height: 1.3; overflow-wrap: anywhere }
+  #tower-content .duo-results th:first-child { padding-left: 7px; width: 36% }
+}

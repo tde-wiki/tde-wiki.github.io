@@ -237,8 +237,15 @@ function skinGuide() {
 }
 
 function resistanceList(label, values) {
-  return values ? titleBlock(label, factList(Object.entries(values).map(([name,value]) =>
-    [name, fmt(value * 100) + '%']))) : '';
+  if (!values) return '';
+  const rows = Object.entries(values).sort((a,b) => a[1] - b[1]).map(([name,value]) => {
+    const state = value < 0 ? 'weak' : value === 1 ? 'immune' : 'regular';
+    const note = state === 'weak' ? 'Weak' : state === 'immune' ? 'Immune' : '';
+    return '<div class="' + state + '" style="--amount:' + Math.min(Math.abs(value) * 100, 100) + '%">' +
+      '<dt>' + name + '</dt><dd>' + (note ? '<small>' + note + '</small> ' : '') +
+      fmt(value * 100) + '%</dd></div>';
+  });
+  return '<section><h2>' + label + '</h2><dl class="resist-list">' + rows.join('') + '</dl></section>';
 }
 
 function enemyPage(root, e) {
@@ -247,11 +254,13 @@ function enemyPage(root, e) {
   if (e.traits) stats.push(['Attributes',e.traits.join(', ')]);
   stats.push(['Base cash',cash(e.cash)], ['Journal',tokenText(e.journal)]);
   const scheduled = direct.get(e);
-  let body = '<h2>Overview</h2><p>' + e.about + '</p>';
+  let body = '<h2>Abilities & behavior</h2>' + (enemyNotes[e.id] ? '<strong class="enemy-note">' + enemyNotes[e.id] + '</strong>' : '') + '<p>' + e.about + '</p>';
   if (e.phases) body += titleBlock('Phases', '<ol class="phases">' + e.phases.map(([title,desc]) =>
     '<li><strong>' + title + '</strong><p>' + desc + '</p></li>').join('') + '</ol>');
   if (e.attack) body += titleBlock('Tower attack', factList(Object.entries(e.attack).map(([k,v]) =>
     [k,fmt(v) + (['Stun','Cooldown'].includes(k) ? 's' : '')])));
+  if (e.damage || e.effects) body += '<div class="resist">' +
+    resistanceList('Damage resistance', e.damage) + resistanceList('Effect resistance', e.effects) + '</div>';
   const from = parents(e);
   if (from.length) body += titleBlock('Can appear through', '<p>' + from.map(p => enemyAnchor(p.name)).join(' · ') + '</p>');
   if (e.related) body += titleBlock('Related enemies', '<p>' + e.related.map(enemyAnchor).join(' · ') + '</p>');
@@ -275,11 +284,9 @@ function enemyPage(root, e) {
   }).join(''));
   const sidebar = '<aside class="guide-info"><div class="guide-art ' + encounterIcon(e) + '-art">' +
     enemyArt(e) + '</div>' + factList(stats) + '</aside>';
-  root.innerHTML = '<div class="guide-layout">' + sidebar + '<div class="guide-copy">' + body +
-    '</div></div><div class="resist">' + resistanceList('Damage resistance',e.damage) +
-    resistanceList('Effect resistance',e.effects) + '</div>' +
-    '<p class="fine">Base stats can change with the gamemode, wave, party size and modifiers.' +
-    (e.damage || e.effects ? ' Negative resistance indicates a weakness.' : '') + '</p>';
+  root.innerHTML = '<div class="guide-layout enemy-article">' + sidebar +
+    '<div class="guide-copy">' + body + '</div></div>' +
+    '<p class="fine">Base stats can change with the gamemode, wave, party size and modifiers.</p>';
 }
 
 function modeIndex(root) {

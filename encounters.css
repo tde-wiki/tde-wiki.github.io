@@ -272,3 +272,97 @@
   .enemy-table thead span { font-size: 11px }
   .enemy-table thead tr { padding: 0 4px }
 }
+
+/* Enemy profiles */
+.enemy-article .guide-art {
+  background: radial-gradient(circle, #ffffff10 0 57px, #ffffff35 58px, transparent 59px),
+    radial-gradient(#ffffff15 1px, transparent 1.5px) center / 14px 14px,
+    radial-gradient(circle, var(--tint), #202024);
+}
+.enemy-note {
+  display: block;
+  margin-bottom: 6px;
+  color: #ebbbf3;
+}
+.enemy-article .phases {
+  list-style: none;
+  padding: 0 0 0 8px;
+}
+.enemy-article .phases li {
+  margin: 0;
+  position: relative;
+  padding: 0 0 17px 20px;
+}
+.phases li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  inset: 9px auto -9px -1px;
+  width: 2px;
+  background: #57445b;
+}
+.phases li:last-child { padding-bottom: 0 }
+.phases li::after {
+  content: "";
+  position: absolute;
+  left: -5px;
+  top: 5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--link);
+  box-shadow: 0 0 0 4px #493b4c;
+}
+.enemy-article .guide-copy .guide-facts {
+  grid-template-columns: repeat(auto-fit,minmax(114px,1fr));
+  gap: 1px;
+  background: #444;
+  border: 1px solid #444;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.enemy-article .guide-copy .guide-facts > div {
+  display: block;
+  border: 0;
+  background: #2b2b2d;
+}
+.enemy-article .guide-copy dd { margin: 0 }
+.enemy-article .guide-copy .guide-facts dd { font-size: 19px; margin-top: 4px }
+.enemy-article .resist {
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  margin-top: 22px;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,255px),1fr));
+  gap: 20px;
+}
+.resist-list {
+  border-radius: 6px;
+  border: 1px solid #48484a;
+  background: #2b2b2d;
+}
+.resist-list > div {
+  --bar: #97c5f6;
+  display: grid;
+  align-items: baseline;
+  grid-template-columns: 1fr auto;
+  padding: 10px 13px;
+  gap: 6px;
+  font-size: 15px;
+}
+.resist-list .immune { --bar: #dfabf6 }
+.resist-list .weak { --bar: #ffac81 }
+.resist-list dd { font-weight: bold; color: var(--bar) }
+.resist-list small { font-size: 13px; font-weight: normal; margin-right: 4px }
+.resist-list > div::after {
+  content: "";
+  grid-column: 1 / -1;
+  height: 4px;
+  background: linear-gradient(to right, var(--bar) var(--amount), #49494b var(--amount));
+  border-radius: 8px;
+}
+@media (max-width: 580px) {
+  .enemy-article .guide-info { grid-template-columns: 33% minmax(0,1fr) }
+  .enemy-article .guide-info .guide-facts dd { text-align: right }
+  .enemy-article .mode-waves { display: block }
+  .enemy-article .mode-waves strong { display: block; margin: 4px 0 9px }
+  #guide .enemy-article .mode-waves div a { padding: 10px; min-width: 40px }
+}
