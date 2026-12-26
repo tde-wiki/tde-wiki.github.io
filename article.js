@@ -32,73 +32,153 @@ function towerProfile(tower, indices, pathB) {
     '<div><dt>Unlock cost</dt><dd class="unlock">' + unlockPrice(tower) + '</dd></div>';
   return '<aside class="tower-intro" aria-label="Tower information">' +
     '<a class="portrait-link art" href="/towers/' + tower.id + (pathB ? '/b' : '') + '/gallery/">' +
-    portrait(tower) + '<span>View gallery <svg aria-hidden="true"><use href="#external"/></svg></span></a>' +
+    portrait(tower) + '<b>Lv. 1</b><span><img src="/assets/ui/camera.png" alt="">Gallery</span></a>' +
     '<p class="tower-role"><strong>' + tower.category + '</strong> · ' + tower.role + '</p>' +
     '<dl>' + unlock + '<div><dt>Placement</dt><dd>' + formatStat('Price', Price[0]) + '</dd></div>' +
     (tower.limit ? '<div><dt>Placement limit</dt><dd>' + tower.limit + '</dd></div>' : '') +
-    '<div><dt>Max level</dt><dd>' + tower.levels[last] + '</dd></div>' +
-    '<div><dt>Total cost</dt><dd>' + formatStat('Total spent', total[last]) + '</dd></div></dl></aside>';
+    '<div><dt>Total at Lv. ' + tower.levels[last] + '</dt><dd>' + formatStat('Total spent', total[last]) + '</dd></div></dl></aside>';
 }
 
 const levelStats = {
-  anarchist: ['Burn DPS', 'Stacked burn DPS', 'Range', 'Cooldown', 'Burn stacks', 'Bomb count'],
-  factory: ['Cash per wave', 'Total payback', 'HP', 'Range', 'Bonus per tower', 'Maximum bonus'],
-  'assault-outpost': ['HP', 'Range', 'Spawn gap', 'Cycle duration', 'Unit HP per cycle', 'Unit HP per second'],
-  'orbital-striker': ['Damage', 'Cooldown', 'Range', 'Shot DPS', 'HP', 'Shot type'],
-  'ashen-reaper': ['Damage', 'Cooldown', 'Range', 'DPS', 'HP', 'Splash range'],
-  cryotech: ['Damage', 'Cooldown or aim', 'Range', 'DPS', 'HP', 'Chill per hit'],
+  anarchist: ['Burn DPS', 'Stacked burn DPS', 'Burn stacks', 'Range', 'Cooldown', 'Bomb count'],
+  factory: ['Cash per wave', 'Cash per wave at cap', 'Total payback', 'Bonus per tower', 'Range', 'HP'],
+  'assault-outpost': ['Unit HP per cycle', 'Unit HP per second', 'Cycle duration', 'Spawn gap', 'Range', 'HP'],
+  'orbital-striker': ['Shot DPS', 'Damage', 'Cooldown', 'Range', 'HP', 'Shot type'],
+  'ashen-reaper': ['DPS', 'Damage', 'Cooldown', 'Range', 'HP', 'Splash range'],
+  cryotech: ['DPS', 'Damage', 'Cooldown or aim', 'Range', 'Chill per hit', 'Freeze duration'],
+  sharpshooter: ['DPS', 'Damage', 'Cooldown', 'Range', 'Magazine', 'Reload duration'],
+  survivalist: ['DPS', 'Damage', 'Cooldown', 'Range', 'HP', 'Critical damage'],
 };
 
 function levelSummary(tower, indices, position) {
   const stats = towerStats(tower);
   const index = indices[position];
   const previous = indices[position - 1];
-  const fields = levelStats[tower.id] || ['Damage', 'Cooldown', 'Range', 'DPS', 'HP', 'Detection'];
-  function value(name, i) {
-    if (name === 'Detection') {
-      return stats['Detection unlock'].slice(0, i + 1).find(Boolean) || null;
+  const fields = levelStats[tower.id] || ['DPS', 'Damage', 'Cooldown', 'Range', 'HP', 'Damage type'];
+  const facts = fields.map(name => {
+    const current = stats[name][index];
+    const old = stats[name][previous];
+    let label = name;
+    if (name === 'Cooldown or aim') label = position >= 3 ? 'Aim time' : 'Cooldown';
+    if (name === 'Cash per wave at cap') label = 'At max bonus';
+    const value = current == null ? '—' : formatStat(name, current) + (name === 'Total payback' ? ' waves' : '');
+    let change = '';
+    if (position && current != null && current !== old) {
+      if (typeof current === 'number' && typeof old === 'number') {
+        const diff = current - old;
+        const lowerIsBetter = /cooldown|reload|payback|cycle duration/i.test(name);
+        const better = lowerIsBetter ? diff < 0 : diff > 0;
+        change = '<small class="' + (better ? 'gain' : 'loss') + '">' +
+          (diff > 0 ? '+' : '−') + formatStat(name, Math.abs(diff)) + '</small>';
+      } else {
+        change = '<small class="gain">' + (old == null ? 'New' : 'was ' + old) + '</small>';
+      }
     }
-    return stats[name][i];
-  }
-  function display(name, v) {
-    return formatStat(name, v) + (name === 'Total payback' ? ' waves' : '');
-  }
-  const lines = fields.map(name => {
-    const current = value(name, index);
-    const old = position ? value(name, previous) : null;
-    const change = old != null && old !== current ?
-      '<span class="was">' + display(name, old) + ' → </span>' : '';
-    return '<div><dt>' + statLabel(name) + '</dt><dd>' + change + display(name, current) + '</dd></div>';
+    return '<div><dt>' + statLabel(label) + '</dt><dd>' + value + change + '</dd></div>';
   });
   const price = formatStat('Price', stats.Price[index]);
   const spent = formatStat('Total spent', stats['Total spent'][index]);
-  return '<div class="level-cost"><strong>' + (position ? 'Upgrade' : 'Placement') + ' · ' + price +
-    '</strong><span>Total spent ' + spent + '</span></div><dl class="level-facts">' + lines.join('') + '</dl>';
+  const info = [];
+  if (stats['Detection unlock']) {
+    const unlock = stats['Detection unlock'].findIndex(Boolean);
+    info.push('Hidden detection ' + (index >= unlock ? '<strong>Active</strong>' : 'from Lv. ' + tower.levels[unlock]));
+  }
+  if (tower.groups['Units per cycle']) {
+    const units = Object.entries(tower.groups['Units per cycle']).filter(([, counts]) => counts[index]);
+    info.push('Per cycle · ' + units.map(([unit, counts]) => counts[index] + ' × ' + unit).join(', '));
+  }
+  if (tower.id === 'factory') info.push('Maximum bonus · ' + (stats['Maximum bonus'][index] || 'None'));
+  if (tower.id === 'anarchist') info.push('Damage per bomb · ' + (stats['Damage per bomb'][index] || 'No bombs'));
+  return '<div class="level-cost"><span>' + (position ? 'Upgrade' : 'Placement') + ' <b>' + price +
+    '</b></span><span>Total spent <b>' + spent + '</b></span></div>' +
+    '<dl class="level-facts">' + facts.join('') + '</dl><div class="level-extra"><span>' + info.join(' · ') +
+    '</span><span>' + (position ? 'Changes vs. Lv. ' + tower.levels[previous] : 'Base stats') + '</span></div>';
 }
 
 function upgradePanel(tower, indices, pathB) {
-  const branch = tower.levels.includes('4B') ?
-    switcher('Upgrade path', ['Path A', 'Path B'], pathB ? 'Path B' : 'Path A') : '';
-  return '<div class="stat-toolbar"><h2>Upgrades</h2>' + branch + '</div>' +
+  const paths = ['Path A · Charged Rounds', 'Path B · Orbital Beam'];
+  const branch = tower.levels.includes('4B') ? switcher('Upgrade path', paths, paths[pathB ? 1 : 0]) : '';
+  return '<div class="stat-toolbar"><h2>Level stats</h2>' + branch + '</div>' +
     '<div class="level-picker" role="group" aria-label="Tower level">' +
     indices.map((i, j) => '<button type="button" aria-pressed="' + (j === 0) + '">' +
       '<span>Lv.</span> ' + tower.levels[i] + '</button>').join('') +
     '</div><div class="level-readout" aria-live="polite">' + levelSummary(tower, indices, 0) + '</div>';
 }
 
+function comparisonControls(levels, indices) {
+  const options = indices.map((i, j) => '<option value="' + j + '">Lv. ' + levels[i] + '</option>').join('');
+  return '<div class="compare-controls">' + switcher('Comparison view', ['All levels', 'Two levels'], 'All levels') +
+    '<div class="pair" hidden><select aria-label="First level">' + options + '</select>' +
+    '<span>vs.</span><select aria-label="Second level">' + options + '</select></div></div>';
+}
+
+function setupComparison(root, indices, totals) {
+  const panel = root.querySelector('.level-comparison');
+  const buttons = panel.querySelectorAll('.stat-switch button');
+  const pair = panel.querySelector('.pair');
+  const [first, second] = pair.querySelectorAll('select');
+  const cost = panel.querySelector('.upgrade-difference');
+  const rows = panel.querySelectorAll('.level-stats tr');
+  let selected = 0;
+  let custom = false;
+  function refresh(two) {
+    panel.classList.toggle('paired', two);
+    pair.hidden = cost.hidden = !two;
+    if (two) {
+      const extra = totals[indices[second.selectedIndex]] - totals[indices[first.selectedIndex]];
+      cost.textContent = first.selectedOptions[0].text + ' → ' + second.selectedOptions[0].text +
+        ' costs ' + formatStat('Price', extra);
+    }
+    buttons.forEach((b, i) => b.setAttribute('aria-pressed', i === Number(two)));
+    for (const row of rows) {
+      for (let j = 0; j < indices.length; j++) {
+        const cell = row.cells[j + 1];
+        cell.hidden = two && j !== first.selectedIndex && j !== second.selectedIndex;
+        cell.classList.toggle('selected', j === (two ? second.selectedIndex : selected));
+      }
+    }
+  }
+  // Use chronological columns, even when the player starts with the later level.
+  function setPair(a, b) {
+    first.selectedIndex = Math.min(a, b);
+    second.selectedIndex = Math.max(a, b);
+    for (const choice of first.options) choice.disabled = choice.index === second.selectedIndex;
+    for (const choice of second.options) choice.disabled = choice.index === first.selectedIndex;
+  }
+  pair.addEventListener('change', () => {
+    custom = true;
+    setPair(first.selectedIndex, second.selectedIndex);
+    refresh(true);
+  });
+  buttons.forEach((button, i) => button.addEventListener('click', () => refresh(i === 1)));
+  function selectLevel(j) {
+    selected = j;
+    if (!custom) setPair(j ? j - 1 : 0, j || indices.length - 1);
+    refresh(!pair.hidden);
+  }
+  setPair(0, indices.length - 1);
+  refresh(window.matchMedia('(max-width: 760px)').matches);
+  return selectLevel;
+}
+
 function towerArticle(root, tower, pathB) {
   const { levels, groups, mastery } = tower;
   const indices = levels.map((_, i) => i).filter(i => !levels[i].endsWith(pathB ? 'A' : 'B'));
   const intro = '<div class="article-lead" data-category="' + tower.category + '">' +
-    towerProfile(tower, indices, pathB) + '<div class="article-body"><h2>Overview</h2>' +
-    '<p><em>“' + tower.gameDescription + '”</em></p><p>' + tower.description + '</p>' +
+    towerProfile(tower, indices, pathB) + '<div class="article-body"><p>' + tower.description + '</p>' +
     upgradePanel(tower, indices, pathB) + '</div></div>';
   let tables = Object.entries(groups).map(([title, rows]) => {
     let note = '';
     if (title === 'Units per cycle') note = '<p class="table-note">The first unit of each type starts two seconds after the previous type. Repeated units are spaced evenly within the cycle. HP totals exclude shields and Vanguard.</p>';
     if (title === 'Humvee') note = '<h2>Unit stats by outpost level</h2>';
     if (title === 'Vanguard') note = '<h2>Direct control</h2><p>At level 6, press F to buy a Vanguard or take control of this outpost’s existing Vanguard.</p>';
-    return note + statTable(title, levels, rows, indices);
+    const table = statTable(title, levels, rows, indices);
+    if (groups['Units per cycle']?.[title]) {
+      const active = indices.filter(i => groups['Units per cycle'][title][i]);
+      const range = levels[active[0]] + (active.length > 1 ? '–' + levels[active.at(-1)] : '');
+      return note + '<details class="unit-stats"><summary>' + title + ' · Lv. ' + range + '</summary>' + table + '</details>';
+    }
+    return note + table;
   }).join('');
   if (tower.id === 'sharpshooter') {
     tables += '<p class="table-note">DPS assumes continuous fire. Each shot requires aim time. After the last shot, reload replaces the usual cooldown. With a partial magazine, Sharpshooter starts a tactical reload after 3 seconds without a target.</p>';
@@ -113,39 +193,39 @@ function towerArticle(root, tower, pathB) {
   if (levels.includes('4B')) {
     tables += '<p class="table-note">Shot DPS covers regular attacks. Average DPS estimates assume continuous fire against one target. Cost per DPS includes the average contribution from Overcharge or the beam.</p>';
   }
+  tables = '<section class="level-comparison"><div class="comparison-heading"><h2 class="full-heading">Compare levels</h2>' +
+    comparisonControls(levels, indices) + '</div><p class="upgrade-difference" aria-live="polite" hidden></p>' + tables + '</section>';
   if (mastery) {
-    tables += '<h2>Mastery</h2><p>The first upgrade costs ' + mastery.start.Modules + ' Modules and ' +
+    tables += '<h2 class="mastery-heading">Mastery</h2><p>The first upgrade costs ' + mastery.start.Modules + ' Modules and ' +
       mastery.start.Tokens + ' Tokens. Each row shows the total bonus earned during that stage.</p>' +
       guideTable('Mastery', ['Levels', 'Stat', 'Stage bonus'], mastery.stages);
     if (tower.id === 'sharpshooter') tables += '<p class="table-note">At maximum Mastery, the last round deals 20% more damage and fully pierces resistance.</p>';
   }
-  root.innerHTML = intro + '<h2 class="full-heading">Level stats</h2>' +
-    '<p class="scroll-hint">Scroll sideways to compare levels. The tables move together.</p>' + tables +
+  root.innerHTML = intro + tables +
+    '<p class="game-quote">In-game description · <em>“' + tower.gameDescription + '”</em></p>' +
     '<p class="related"><a href="/towers/">All towers</a></p>';
-  const scrollers = root.querySelectorAll('.stat-scroll:not([aria-label="Unit"])');
-  for (const scroller of scrollers) {
-    scroller.addEventListener('scroll', () => {
-      for (const other of scrollers) {
-        if (other.scrollLeft !== scroller.scrollLeft) other.scrollLeft = scroller.scrollLeft;
-      }
-    });
-  }
+  const selectLevel = setupComparison(root, indices, groups.Upgrades['Total spent']);
   const levelButtons = root.querySelectorAll('.level-picker button');
   const renders = skinRenders[tower.id]?.Default;
   const model = root.querySelector('.portrait-link img');
   levelButtons.forEach((button, j) => button.addEventListener('click', () => {
-    model.src = renders?.[levels[indices[j]]] || tower.image;
+    selectLevel(j);
+    const level = levels[indices[j]];
+    const render = renders?.[level];
+    root.querySelector('.portrait-link b').textContent = 'Lv. ' + level + (render ? '' : ' · No render');
+    model.classList.toggle('symbol', !render);
+    model.src = render || '/assets/ui/tower.png';
     levelButtons.forEach(b => b.setAttribute('aria-pressed', b === button));
     root.querySelector('.level-readout').innerHTML = levelSummary(tower, indices, j);
   }));
-  root.querySelectorAll('.stat-switch button').forEach((button, i) => {
+  root.querySelectorAll('.article-body .stat-switch button').forEach((button, i) => {
     button.addEventListener('click', () => {
       if (button.getAttribute('aria-pressed') === 'true') return;
       const selected = [...levelButtons].findIndex(b => b.getAttribute('aria-pressed') === 'true');
       history.replaceState(null, '', '/towers/' + tower.id + (i ? '/b/' : '/'));
       renderPage(false);
       root.querySelectorAll('.level-picker button')[selected].click();
-      root.querySelector('.stat-switch [aria-pressed="true"]').focus({ preventScroll: true });
+      root.querySelector('.article-body .stat-switch [aria-pressed="true"]').focus({ preventScroll: true });
     });
   });
 }
@@ -218,5 +298,5 @@ function renderTowers(root, tower, pathB, gallery = false) {
   } else {
     towerIndex(root);
   }
-  root.insertAdjacentHTML('afterbegin', towerTabs(tower, pathB, gallery));
+  if (!tower || gallery) root.insertAdjacentHTML('afterbegin', towerTabs(tower, pathB, gallery));
 }

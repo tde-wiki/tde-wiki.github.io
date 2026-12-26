@@ -156,26 +156,7 @@ main:has(.tower-overview) h1 img { display: none }
 .comparison-body h2, .stat-scroll + h2 { margin-top: 28px }
 .balance-note { border-top: 1px solid var(--line); margin-top: 22px; padding-top: 14px; color: #aaa }
 
-/* Individual tower pages */
-.scroll-hint { display: none; font-size: 13px; color: var(--subtle) }
-.stat-scroll { overflow-x: auto; margin: 12px 0 18px; scrollbar-color: #777 #252525 }
-.stat-scroll:focus-visible { outline: 2px solid var(--link); outline-offset: -2px }
-#tower-content .level-stats { table-layout: fixed; min-width: 710px; overflow: visible }
-#tower-content .level-stats th:first-child {
-  width: 225px;
-  position: sticky;
-  left: 0;
-  background: inherit;
-  border-right: 1px solid var(--line);
-  padding-left: 12px;
-}
-.level-stats thead tr { background: #393939 }
-.level-stats thead th:first-child { font-size: 16px; color: var(--link) }
-.level-stats tbody th { font-weight: 500 }
-.level-stats .stat-label { gap: 9px }
-#tower-content .level-stats td { white-space: nowrap }
 .related a { display: inline-block; font-size: 16px; color: var(--link); margin-top: 12px }
-
 @media (max-width: 1040px) {
   .stat-label { gap: 4px }
   .comparison .stat-label img { width: 18px; height: 18px }
@@ -190,10 +171,6 @@ main:has(.tower-overview) h1 img { display: none }
   .comparison th:first-child { width: 31% }
   #tower-content .comparison { font-size: 14px }
 }
-@media (max-width: 825px) {
-  #tower-content .level-stats th:first-child { width: 185px }
-  .scroll-hint { display: block; margin-top: 5px }
-}
 @media (max-width: 760px) {
   #tower-content h2 { font-size: 19px }
   .comparison, .comparison tbody { display: block }
@@ -205,10 +182,6 @@ main:has(.tower-overview) h1 img { display: none }
   .comparison a { gap: 10px; padding: 6px 12px 0 }
   #tower-content .comparison td { padding: 5px 0; font-size: 15px }
   .comparison td::before { content: attr(data-label); display: block; font-size: 13px; font-weight: 500; color: var(--subtle) }
-  #tower-content .level-stats { min-width: 622px; font-size: 14px }
-  #tower-content .level-stats th:first-child { width: 148px; padding-left: 8px }
-  .level-stats .stat-label { gap: 5px; line-height: 1.25 }
-  .level-stats .stat-label img { width: 19px; height: 19px }
 }
 @media (max-width: 560px) {
   .stat-toolbar { flex-wrap: wrap; gap: 9px }
@@ -216,11 +189,5 @@ main:has(.tower-overview) h1 img { display: none }
   .stat-switch button { font-size: 14px; padding-inline: 12px }
   #tower-content > .stat-toolbar:first-child .stat-switch { width: 100% }
   #tower-content > .stat-toolbar:first-child button { flex: 1 }
-  #tower-content .level-stats th:first-child { width: 120px }
-  #tower-content .level-stats { min-width: 586px }
-  .level-stats .stat-label { font-size: 13px }
-  .level-stats .stat-label img { width: 16px; height: 16px }
-  #tower-content .level-stats thead th { font-size: 14px }
-  .stat-scroll { margin-bottom: 14px }
   .balance-note { font-size: 13px }
 }

@@ -170,16 +170,11 @@ Starter · Burn damage
 Unlock cost = 500 Tokens
 Placement = $500
 Placement limit = 8
-Max level = 5
-Total cost = $14,483
-
-Overview
-
-“A fiery addition to your loadout.”
+Total at Lv. 5 = $14,483
 
 Anarchist throws Molotovs that leave burning pools on the path. Burn stacks twice at level 3 and three times at level 5. From level 4, each throw also scatters bombs.
 
-Level stats
+Compare levels
 
 Attack | Lv. 1 | Lv. 2 | Lv. 3 | Lv. 4 | Lv. 5
 Range | 8 | 9 | 9 | 11 | 11
@@ -222,6 +217,8 @@ Levels | Stat | Stage bonus
 9–13 | Puddle Duration | +50%
 14–18 | Burn Damage | +50%
 
+In-game description · “A fiery addition to your loadout.”
+
 Core Game · December 21, 2026. Level stats exclude Mastery and external buffs. A dash means no value is listed.
 
 ## The Ashen Reaper
@@ -231,16 +228,11 @@ Admin Only · Splash damage
 
 Placement = $3,000
 Placement limit = 4
-Max level = 5
-Total cost = $38,700
-
-Overview
-
-“Not all monsters fight against us”
+Total at Lv. 5 = $38,700
 
 The Ashen Reaper is an admin-only tower that deals splash damage. Every 15 kills it summons a black hole that deals four ticks of damage and slows enemies by 25% for 3 seconds.
 
-Level stats
+Compare levels
 
 Attack | Lv. 1 | Lv. 2 | Lv. 3 | Lv. 4 | Lv. 5
 Damage | 26 | 44 | 68 | 110 | 180
@@ -248,7 +240,7 @@ Cooldown | 2.4s | 2.25s | 2.1s | 2s | 1.9s
 Range | 11 | 12.5 | 14 | 16 | 18
 Splash range | 4.5 | 5 | 5.75 | 6.5 | 7.5
 DPS | 10.83 | 19.56 | 32.38 | 55 | 94.74
-Detection unlock | — | — | — | — | HD+
+Hidden detection | No | No | No | No | Yes
 Damage type | Darkness | Darkness | Darkness | Darkness | Darkness
 
 Upgrades | Lv. 1 | Lv. 2 | Lv. 3 | Lv. 4 | Lv. 5
@@ -262,6 +254,8 @@ Damage per tick | 9 | 13 | 18 | 25 | 36
 Total damage | 36 | 52 | 72 | 100 | 144
 Tick interval | 0.5s | 0.5s | 0.5s | 0.5s | 0.5s
 
+In-game description · “Not all monsters fight against us”
+
 Core Game · December 21, 2026. Level stats exclude Mastery and external buffs. A dash means no value is listed.
 
 ## Assault Outpost
@@ -272,16 +266,11 @@ Elite · Unit spawning
 Unlock cost = 25,000 Tokens
 Placement = $2,000
 Placement limit = 2
-Max level = 6
-Total cost = $76,900
-
-Overview
-
-“A whole army ready to fight for you.”
+Total at Lv. 6 = $76,900
 
 Assault Outpost deploys vehicles and infantry at staggered intervals. Level 5 replaces the Humvee with a Tank. At level 6, each 30-second cycle sends out one Elite Tank, two Elite Humvees and five Elite Soldiers.
 
-Level stats
+Compare levels
 
 Deployment | Lv. 1 | Lv. 2 | Lv. 3 | Lv. 4 | Lv. 5 | Lv. 6
 Cycle duration | 20s | 20s | 20s | 20s | 30s | 30s
@@ -388,6 +377,8 @@ Levels | Stat | Stage bonus
 9–14 | Unit HP | +25%
 15–20 | Spawn Cooldown | -20%
 
+In-game description · “A whole army ready to fight for you.”
+
 Core Game · December 21, 2026. Level stats exclude Mastery and external buffs. A dash means no value is listed.
 
 ## Cryotech
@@ -397,23 +388,18 @@ Intermediate · Chill and freeze
 
 Unlock cost = 1,250 Tokens
 Placement = $300
-Max level = 5
-Total cost = $9,477
-
-Overview
-
-“Ice technology is nice!”
+Total at Lv. 5 = $9,477
 
 Cryotech slows enemies with each laser hit. At level 4 it aims before firing and can freeze ordinary enemies. At level 5 the boss chill cap reaches 100% and a freeze lasts 2.5 seconds.
 
-Level stats
+Compare levels
 
 Attack | Lv. 1 | Lv. 2 | Lv. 3 | Lv. 4 | Lv. 5
 Damage | 2 | 4 | 10 | 40 | 75
 Cooldown or aim | 2s | 2s | 2s | 2s | 1.5s
 Range | 11 | 13 | 16 | 18 | 19
 DPS | 1 | 2 | 5 | 20 | 50
-Detection unlock | — | — | — | — | HD+
+Hidden detection | No | No | No | No | Yes
 Damage type | Laser | Laser | Laser | Laser | Laser
 
 Upgrades | Lv. 1 | Lv. 2 | Lv. 3 | Lv. 4 | Lv. 5
@@ -438,6 +424,8 @@ Levels | Stat | Stage bonus
 8–12 | Chill Duration | +30%
 13–17 | Cooldown | -15%
 
+In-game description · “Ice technology is nice!”
+
 Core Game · December 21, 2026. Level stats exclude Mastery and external buffs. A dash means no value is listed.
 
 ## Factory
@@ -448,16 +436,11 @@ Intermediate · Income
 Unlock cost = 2,000 Tokens
 Placement = $500
 Placement limit = 4
-Max level = 6
-Total cost = $34,500
-
-Overview
-
-“The base lives as long as its factories run. More factories, more money.”
+Total at Lv. 6 = $34,500
 
 Factory pays cash at the start of each wave. From level 4, nearby Factories you own increase its income. At level 6, three neighbors raise its payout from $5,000 to $6,500 per wave.
 
-Level stats
+Compare levels
 
 Income and range | Lv. 1 | Lv. 2 | Lv. 3 | Lv. 4 | Lv. 5 | Lv. 6
 Cash per wave | $200 | $325 | $625 | $1,250 | $2,500 | $5,000
@@ -486,6 +469,8 @@ Levels | Stat | Stage bonus
 7–11 | HP and Range | +10%
 12–15 | Income | +10%
 
+In-game description · “The base lives as long as its factories run. More factories, more money.”
+
 Core Game · December 21, 2026. Level stats exclude Mastery and external buffs. A dash means no value is listed.
 
 ## Orbital Striker
@@ -495,25 +480,20 @@ Unreleased · Branching upgrades
 
 Placement = $4,500
 Placement limit = 6
-Max level = 6A
-Total cost = $89,700
-
-Overview
-
-“A little help from space.”
+Total at Lv. 6A = $89,700
 
 Orbital Striker is unreleased. Level 3 unlocks Overcharge. At level 4, Charged Rounds switches to heavy laser shots, while Orbital Beam uses rapid bullet fire to charge a pulsing beam.
 
-Upgrades
-
 Level stats
+
+Compare levels
 
 Attack | Lv. 1 | Lv. 2 | Lv. 3 | Lv. 4A | Lv. 5A | Lv. 6A
 Damage | 11 | 18 | 26 | 70 | 120 | 190
 Cooldown | 0.3s | 0.27s | 0.24s | 0.32s | 0.3s | 0.28s
 Range | 14 | 16 | 18 | 23 | 26 | 30
 Shot DPS | 36.67 | 66.67 | 108.33 | 218.75 | 400 | 678.57
-Detection unlock | — | HD+ | — | — | — | —
+Hidden detection | No | Yes | Yes | Yes | Yes | Yes
 Shot type | Bullet | Bullet | Bullet | Laser | Laser | Laser
 
 Upgrades | Lv. 1 | Lv. 2 | Lv. 3 | Lv. 4A | Lv. 5A | Lv. 6A
@@ -532,6 +512,8 @@ Slow / cap | — | — | — | — | 1% / 15% | 1% / 15%
 
 Shot DPS covers regular attacks. Average DPS estimates assume continuous fire against one target. Cost per DPS includes the average contribution from Overcharge or the beam.
 
+In-game description · “A little help from space.”
+
 Core Game · December 21, 2026. Level stats exclude Mastery and external buffs. A dash means no value is listed.
 
 ## Orbital Striker · Path B
@@ -541,25 +523,20 @@ Unreleased · Branching upgrades
 
 Placement = $4,500
 Placement limit = 6
-Max level = 6B
-Total cost = $89,700
-
-Overview
-
-“A little help from space.”
+Total at Lv. 6B = $89,700
 
 Orbital Striker is unreleased. Level 3 unlocks Overcharge. At level 4, Charged Rounds switches to heavy laser shots, while Orbital Beam uses rapid bullet fire to charge a pulsing beam.
 
-Upgrades
-
 Level stats
+
+Compare levels
 
 Attack | Lv. 1 | Lv. 2 | Lv. 3 | Lv. 4B | Lv. 5B | Lv. 6B
 Damage | 11 | 18 | 26 | 20 | 31 | 42
 Cooldown | 0.3s | 0.27s | 0.24s | 0.12s | 0.1s | 0.08s
 Range | 14 | 16 | 18 | 22 | 24 | 26
 Shot DPS | 36.67 | 66.67 | 108.33 | 166.67 | 310 | 525
-Detection unlock | — | HD+ | — | — | — | —
+Hidden detection | No | Yes | Yes | Yes | Yes | Yes
 Shot type | Bullet | Bullet | Bullet | Bullet | Bullet | Bullet
 
 Upgrades | Lv. 1 | Lv. 2 | Lv. 3 | Lv. 4B | Lv. 5B | Lv. 6B
@@ -588,6 +565,8 @@ Beam heal | — | — | — | — | — | 3%
 
 Shot DPS covers regular attacks. Average DPS estimates assume continuous fire against one target. Cost per DPS includes the average contribution from Overcharge or the beam.
 
+In-game description · “A little help from space.”
+
 Core Game · December 21, 2026. Level stats exclude Mastery and external buffs. A dash means no value is listed.
 
 ## Sharpshooter
@@ -598,23 +577,18 @@ Advanced · Long range
 Unlock cost = 5,000 Tokens
 Placement = $1,050
 Placement limit = 8
-Max level = 5
-Total cost = $44,050
-
-Overview
-
-“I see them”
+Total at Lv. 5 = $44,050
 
 Sharpshooter aims before each shot and reloads after emptying its magazine. Level 2 unlocks hidden detection. From level 4, bullets pierce 25% of resistance. At level 5, each magazine holds five 700-damage rounds.
 
-Level stats
+Compare levels
 
 Attack | Lv. 1 | Lv. 2 | Lv. 3 | Lv. 4 | Lv. 5
 Damage | 25 | 45 | 90 | 220 | 700
 Cooldown | 1.2s | 1.2s | 1s | 0.9s | 0.9s
 Range | 15 | 17 | 17 | 19 | 22
 DPS | 7.25 | 14.52 | 35.06 | 104.76 | 364.58
-Detection unlock | — | HD+ | — | — | —
+Hidden detection | No | Yes | Yes | Yes | Yes
 Damage type | Bullet | Bullet | Bullet | Bullet | Bullet
 Resistance pierce | — | — | — | 25% | 25%
 
@@ -645,6 +619,8 @@ Levels | Stat | Stage bonus
 
 At maximum Mastery, the last round deals 20% more damage and fully pierces resistance.
 
+In-game description · “I see them”
+
 DEV Game. Level stats exclude Mastery and external buffs. A dash means no value is listed.
 
 ## Striker
@@ -654,23 +630,18 @@ Starter · Single target
 
 Unlock cost = Free
 Placement = $500
-Max level = 5
-Total cost = $13,400
-
-Overview
-
-“The first tower in your loadout.”
+Total at Lv. 5 = $13,400
 
 Striker is a free Starter tower that focuses on one target. Level 3 unlocks hidden detection and doubles its damage. At level 5 it fires eight shots per second for 64 DPS.
 
-Level stats
+Compare levels
 
 Attack | Lv. 1 | Lv. 2 | Lv. 3 | Lv. 4 | Lv. 5
 Damage | 1 | 1 | 2 | 4 | 8
 Cooldown | 0.25s | 0.22s | 0.2s | 0.15s | 0.125s
 Range | 10 | 12 | 12 | 14 | 15
 DPS | 4 | 4.55 | 10 | 26.67 | 64
-Detection unlock | — | — | HD+ | — | —
+Hidden detection | No | No | Yes | Yes | Yes
 Damage type | Bullet | Bullet | Bullet | Bullet | Bullet
 
 Upgrades | Lv. 1 | Lv. 2 | Lv. 3 | Lv. 4 | Lv. 5
@@ -688,6 +659,8 @@ Levels | Stat | Stage bonus
 8–12 | Range | +10%
 13–16 | Cooldown | -25%
 
+In-game description · “The first tower in your loadout.”
+
 Core Game · December 21, 2026. Level stats exclude Mastery and external buffs. A dash means no value is listed.
 
 ## Survivalist
@@ -698,23 +671,18 @@ Starter · Melee
 Unlock cost = 250 Tokens
 Placement = $550
 Placement limit = 10
-Max level = 5
-Total cost = $16,300
-
-Overview
-
-“He's still alive somehow.”
+Total at Lv. 5 = $16,300
 
 Survivalist attacks in melee range. From level 4, every fourth strike deals triple damage. At level 5, a critical strike deals 210 damage and slows the target by 25% for 3 seconds.
 
-Level stats
+Compare levels
 
 Attack | Lv. 1 | Lv. 2 | Lv. 3 | Lv. 4 | Lv. 5
 Damage | 8 | 12 | 20 | 30 | 70
 Cooldown | 1s | 1s | 0.9s | 0.75s | 0.75s
 Range | 4 | 4 | 5 | 6 | 6
 DPS | 8 | 12 | 22.22 | 60 | 140
-Detection unlock | — | — | HD+ | — | —
+Hidden detection | No | No | Yes | Yes | Yes
 Damage type | Melee | Melee | Melee | Melee | Melee
 
 Upgrades | Lv. 1 | Lv. 2 | Lv. 3 | Lv. 4 | Lv. 5
@@ -737,6 +705,8 @@ Levels | Stat | Stage bonus
 2–10 | Cooldown | -20%
 11–15 | Damage | +20%
 16–20 | HP | +50%
+
+In-game description · “He's still alive somehow.”
 
 Core Game · December 21, 2026. Level stats exclude Mastery and external buffs. A dash means no value is listed.
 

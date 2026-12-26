@@ -145,13 +145,20 @@ function towerIndex(root) {
 }
 
 // Only show rows that have values on the selected upgrade path.
-function statTable(title, columns, rows, indices, units = false) {
+function statTable(title, columns, rows, indices) {
   const keys = Object.keys(rows).filter(key => indices.some(i => rows[key][i] != null));
   if (!keys.length) return '';
-  const headings = indices.map(i => '<th scope="col">' + (units ? '' : 'Lv. ') + columns[i] + '</th>').join('');
-  const body = keys.map(key => '<tr><th scope="row">' + statLabel(key) + '</th>' +
-    indices.map(i => '<td>' + formatStat(key, rows[key][i]) + '</td>').join('') + '</tr>').join('');
-  return '<div class="stat-scroll" role="region" aria-label="' + title + '" tabindex="0">' +
-    '<table class="level-stats" aria-label="' + title + '"><thead><tr><th scope="col">' +
-    title + '</th>' + headings + '</tr></thead><tbody>' + body + '</tbody></table></div>';
+  const headings = indices.map(i => '<th scope="col">Lv. ' + columns[i] + '</th>').join('');
+  const body = keys.map(key => {
+    const detection = key === 'Detection unlock';
+    const label = detection ? 'Hidden detection' : key;
+    const values = indices.map((i, j) => {
+      const value = detection ? (indices.slice(0, j + 1).some(n => rows[key][n]) ? 'Yes' : 'No') :
+        formatStat(key, rows[key][i]);
+      return '<td data-level="Lv. ' + columns[i] + '">' + value + '</td>';
+    });
+    return '<tr><th scope="row">' + statLabel(label) + '</th>' + values.join('') + '</tr>';
+  }).join('');
+  return '<div class="stat-scroll"><table class="level-stats" aria-label="' + title +
+    '"><thead><tr><th scope="col">' + title + '</th>' + headings + '</tr></thead><tbody>' + body + '</tbody></table></div>';
 }

@@ -26,23 +26,16 @@ main:has(.gallery-grid) .heading, #tower-content:has(.tower-overview, .gallery-g
 main:has(.gallery-grid) h1 { font-size: 36px }
 main:has(.gallery-grid) h1 img, .tower-overview::before { display: none }
 
-/* Tower infobox */
+/* Tower overview */
 .article-lead {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(254px, 26vw, 310px);
+  grid-template-columns: clamp(250px, 26vw, 310px) minmax(0, 1fr);
+  gap: clamp(20px, 2.6vw, 36px);
   align-items: start;
-  gap: clamp(22px, 3vw, 42px);
-  margin-bottom: 28px;
+  margin-bottom: 26px;
 }
-.article-body { grid-area: 1 / 1 }
-.article-body > p { line-height: 1.65; color: #e4e4e4; margin: 10px 0 24px }
-.tower-intro {
-  grid-area: 1 / 2;
-  overflow: hidden;
-  border: 1px solid #515151;
-  background: #2b2b2b;
-  border-radius: 5px;
-}
+.article-body > p { line-height: 1.55; color: #e4e4e4; margin: 0 0 20px }
+.tower-intro { overflow: hidden; border: 1px solid #494949; background: #2b2b2b; border-radius: 8px }
 .art {
   position: relative;
   display: grid;
@@ -53,28 +46,28 @@ main:has(.gallery-grid) h1 img, .tower-overview::before { display: none }
     radial-gradient(ellipse at 50% 48%, var(--shade), #202020 91%);
 }
 .art img { object-fit: contain; filter: drop-shadow(0 5px 5px #0005) }
-.portrait-link { height: 212px }
-.portrait-link .portrait { width: 228px; height: 228px; margin-top: -6px }
-.portrait-link .symbol { width: 116px; height: 116px; padding: 0 }
-.portrait-link span {
+.portrait-link { height: 238px }
+.portrait-link .portrait { position: absolute; width: 100%; height: 110%; top: -4% }
+.portrait-link .symbol { width: 60%; height: 60%; top: 20%; padding: 0 }
+.portrait-link span, .portrait-link b {
   position: absolute;
-  right: 8px;
-  bottom: 8px;
   display: flex;
-  gap: 4px;
+  gap: 6px;
   align-items: center;
-  padding: 4px 7px;
-  background: #181818df;
+  padding: 4px 8px;
+  background: #19171dd9;
   border: 1px solid #ffffff36;
-  border-radius: 3px;
+  border-radius: 5px;
   font-size: 13px;
 }
-.portrait-link svg { width: 15px; height: 15px }
-.portrait-link:hover span { color: var(--link) }
-.tower-role { text-align: center; padding: 8px; background: #383838; font-size: 15px }
+.portrait-link span { bottom: 10px; right: 10px }
+.portrait-link b { top: 10px; left: 10px }
+.portrait-link span img { width: 17px }
+.portrait-link:hover span { color: var(--link); border-color: var(--link) }
+.tower-role { text-align: center; padding: 9px; background: #ffffff09; font-size: 15px }
 .tower-role strong { color: var(--tier) }
-.tower-intro dl, .level-facts { margin: 0; font-size: 15px }
-.tower-intro dl > div, .level-facts > div, .level-cost {
+.tower-intro dl { margin: 0; font-size: 15px }
+.tower-intro dl > div, .level-cost, .level-extra, .comparison-heading, .compare-controls, .pair {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -82,30 +75,80 @@ main:has(.gallery-grid) h1 img, .tower-overview::before { display: none }
 }
 .tower-intro dl > div { padding: 8px 14px; border-top: 1px solid #414141 }
 .tower-intro dt { color: #cdcdcd }
-.tower-intro dd, .level-facts dd { font-weight: 700; margin: 0; text-align: right }
-.level-picker { display: flex; background: #1c1c1c; border-radius: 4px 4px 0 0; overflow: hidden }
+.tower-intro dd { font-weight: 700; margin: 0; text-align: right }
+.article-body .stat-toolbar { flex-wrap: wrap }
+.article-body .stat-switch { align-items: stretch }
+.article-body .stat-switch :is(button,a) { text-align: center; flex: 1 1 auto; padding: 6px 12px; font-size: 14px }
+.article-body .stat-switch [aria-current] { color: var(--link) }
+.level-picker {
+  display: flex;
+  background: #19191b;
+  border: 1px solid #48464b;
+  padding: 4px;
+  gap: 4px;
+  border-radius: 8px 8px 0 0;
+}
 .level-picker button {
   flex: 1;
-  min-height: 42px;
+  min-height: 38px;
   justify-content: center;
   font-size: 15px;
   font-weight: 700;
   gap: 4px;
   color: #ccc;
-  border-bottom: 2px solid #494949;
+  border: 1px solid transparent;
+  border-radius: 5px;
 }
 .level-picker button:hover { background: #313131; color: white }
-.level-picker [aria-pressed="true"] { background: #413447; color: #efc3ff; border-color: #dc92f2 }
-.level-readout { border: 1px solid #484848; border-top: 0; border-radius: 0 0 4px 4px; background: #292929 }
-.level-cost { background: #333; font-size: 15px; padding: 12px 16px }
-.level-cost span { color: #d3d3d3; font-size: 14px }
-.level-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 4px 16px 8px; gap: 0 28px }
-.level-facts > div { min-height: 47px; padding: 7px 0; line-height: 1.25 }
-.level-facts > div:nth-child(n+3) { border-top: 1px solid #424242 }
-.level-facts dt { color: #ddd }
-.level-facts dd { flex-shrink: 0 }
-.was { color: var(--subtle); font-weight: 500; font-size: 14px }
-.full-heading { padding-top: 19px; border-top: 1px solid var(--line) }
+.level-picker [aria-pressed="true"] { background: #563e60; color: #f7ddff; border-color: #b985cb }
+.level-readout { border: 1px solid #48464b; border-top: 0; border-radius: 0 0 8px 8px; background: #2a2a2c; overflow: hidden }
+.level-cost { background: #343336; padding: 11px 16px; color: #d3d1d6; font-size: 14px }
+.level-cost b { color: white; margin-left: 5px; font-size: 16px }
+.level-facts {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: #424144;
+}
+.level-facts > div { padding: 12px 16px; background: #29292b }
+.level-facts dt { font-size: 14px; color: #d3d1d6; line-height: 1.25 }
+.level-facts .stat-label { flex-direction: row; gap: 7px }
+.level-facts .stat-label img { width: 18px; height: 18px; opacity: .8 }
+.level-facts dd { font-size: 23px; font-weight: 700; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; margin: 4px 0 0; line-height: 1.25 }
+.level-facts dd small { font-size: 14px; font-weight: 500 }
+.gain, .level-extra strong { color: #8ddfb2 }
+.loss { color: #ffba97 }
+.level-extra { border-top: 1px solid var(--line); padding: 10px 16px; font-size: 14px; color: #ddd }
+.level-extra span:last-child { color: var(--subtle); font-size: 13px; flex-shrink: 0 }
+
+/* Level comparison */
+.comparison-heading { border-top: 1px solid var(--line); padding-top: 20px; flex-wrap: wrap }
+.compare-controls { flex-wrap: wrap }
+.upgrade-difference { color: #b6e8cd; margin-top: 10px; font-size: 15px; text-align: right }
+.compare-controls .stat-switch { border-radius: 6px }
+.compare-controls button { min-height: 34px; border-radius: 4px }
+.pair { font-size: 14px; color: var(--subtle); gap: 8px }
+.pair select { background: #323134; border: 1px solid #615d65; border-radius: 5px; padding: 7px; color: white; font: inherit; cursor: pointer; min-height: 40px }
+.stat-scroll { margin: 14px 0 20px }
+#tower-content .level-stats { table-layout: fixed; border-radius: 7px }
+#tower-content .level-stats th:first-child { width: 24%; padding-left: 14px }
+#tower-content .paired .level-stats th:first-child { width: 40% }
+.level-stats thead th:first-child { font-size: 16px; color: var(--link) }
+.level-stats tbody th { font-weight: 500 }
+.level-stats .stat-label { gap: 9px }
+.level-stats th.selected { background: #57425f; color: #fdeaff }
+.level-stats td.selected { background: #cc83ed17; font-weight: 700; color: #f5dcff }
+.level-stats td { overflow-wrap: anywhere }
+.mastery-heading, .level-comparison > h2 { margin: 24px 0 10px }
+.game-quote { margin-top: 24px; color: #ccc }
+.unit-stats { margin: 8px 0; border: 1px solid var(--line); border-radius: 6px; background: #2c2c2c }
+.unit-stats summary { color: var(--link); padding: 12px 15px; cursor: pointer; font-weight: 700 }
+.unit-stats .stat-scroll { margin: 0 }
+#tower-content .unit-stats .level-stats { border: none; border-radius: 0 0 6px 6px }
+#tower-content .guide-scroll table { border: 0 }
+#tower-content .guide-scroll th:first-child { padding-left: 8px }
+#tower-content .guide-scroll :is(th,td) { white-space: normal }
 
 /* Tower gallery */
 .gallery-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px 16px }
@@ -145,49 +188,83 @@ dialog button { position: absolute; right: 8px; top: 8px; padding: 8px; z-index:
 dialog img { width: min(80vw, 76dvh, 860px); aspect-ratio: 1; object-fit: contain }
 
 @media (max-width: 1090px) {
-  .level-facts { column-gap: 16px; padding-inline: 12px; font-size: 14px }
-  .level-facts .stat-label { gap: 5px }
-  .level-facts img { width: 18px; height: 18px }
-  .was { display: block; font-size: 13px }
+  .level-facts > div { padding: 12px 10px }
+  .level-facts dd { font-size: 20px }
+  .level-facts dd small { font-size: 13px }
+  .level-facts dt { font-size: 13px }
+  .level-facts .stat-label { gap: 4px }
+  .level-facts .stat-label img { width: 16px; height: 16px }
+  .level-stats .stat-label { gap: 5px }
+  #tower-content .level-stats { font-size: 14px }
 }
 @media (max-width: 930px) {
-  .level-facts { grid-template-columns: 1fr }
-  .level-facts > div { min-height: 36px }
-  .level-facts > div:nth-child(n+2) { border-top: 1px solid #424242 }
-  .was { display: inline }
   .gallery-view { gap: 20px }
   .gallery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+  .level-facts { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .level-extra { flex-wrap: wrap; gap: 4px }
+  #tower-content .level-stats :is(th,td) { padding: 10px 3px }
+  #tower-content .level-stats th:first-child { padding-left: 8px }
+  .level-stats .stat-label img { width: 16px; height: 16px }
 }
 @media (max-width: 760px) {
-  .article-lead { display: flex; flex-direction: column; align-items: stretch; gap: 18px; margin-bottom: 20px }
-  .tower-intro { display: grid; grid-template-columns: 42% 1fr; grid-template-rows: auto 1fr }
-  .portrait-link { grid-row: 1 / 3; height: auto; min-height: 180px }
-  .portrait-link .portrait { position: absolute; width: 100%; height: 100%; margin-top: -6px }
-  .portrait-link .symbol { width: 65%; height: 65% }
-  .portrait-link span { font-size: 12px; padding: 2px 6px; bottom: 5px; right: 5px }
+  .article-lead { display: flex; flex-direction: column; align-items: stretch; gap: 14px; margin-bottom: 20px }
+  .tower-intro { display: grid; grid-template-columns: 39% 1fr; grid-template-rows: auto 1fr }
+  .portrait-link { grid-row: 1 / 3; height: auto; min-height: 142px }
+  .portrait-link .portrait { height: 95%; top: 0 }
+  .portrait-link span, .portrait-link b { font-size: 12px; padding: 2px 6px }
+  .portrait-link b { top: 4px; left: 4px }
+  .portrait-link span { bottom: 4px; right: 4px }
   .tower-intro dl { font-size: 14px; align-self: center }
-  .tower-intro dl > div { padding: 8px 10px }
+  .tower-intro dl > div { padding: 7px 10px }
   .tower-role { font-size: 14px }
-  .article-body > p { font-size: 15px; margin: 6px 0 16px }
+  .article-body > p { font-size: 15px; margin-bottom: 14px }
   .page-tabs { margin-bottom: 16px }
   .page-tabs a { padding-block: 6px 9px }
   .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 10px }
   .gallery-view { grid-template-columns: 1fr }
   .gallery-preview { aspect-ratio: 1.4; max-height: 340px }
   .gallery-grid a { font-size: 15px }
-  .level-picker button { font-size: 14px }
+  .level-picker button { font-size: 14px; min-height: 40px }
   main:has(.gallery-grid) h1 { font-size: 27px }
+  .level-facts > div { padding: 10px 12px }
+  .comparison-heading { padding-top: 16px }
+  .compare-controls { width: 100% }
+  .upgrade-difference { text-align: center; font-size: 14px }
+  .article-body .stat-switch { width: 100% }
+  .article-body .stat-switch :is(button,a) { flex: 1; padding-inline: 5px }
+  .compare-controls .stat-switch, .pair { flex: 1 1 200px }
+  .compare-controls button { flex: 1; padding: 0 6px; min-height: 36px }
+  .pair select { flex: 1 }
+  .level-stats .stat-label { line-height: 1.25 }
+  .level-stats thead th:first-child { font-size: 14px }
+  #tower-content .paired .level-stats th:first-child { width: 43% }
+
+  /* Keep every level readable even without JS. Group values under each stat. */
+  .level-comparison:not(.paired) .level-stats :is(thead,tbody) { display: block }
+  #tower-content .level-comparison:not(.paired) .level-stats { display: block }
+  .level-comparison:not(.paired) .level-stats tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) }
+  .level-comparison:not(.paired) .level-stats thead th:not(:first-child) { position: absolute; clip-path: inset(50%); width: 1px; overflow: hidden }
+  #tower-content .level-comparison:not(.paired) .level-stats th:first-child { width: 100%; grid-column: 1/-1; padding: 9px 10px }
+  #tower-content .level-comparison:not(.paired) .level-stats td { border-top: 0; padding: 4px 3px 8px }
+  .level-comparison:not(.paired) .level-stats td::before { content: attr(data-level); display: block; color: var(--subtle); font-weight: 500; font-size: 12px }
 }
 @media (max-width: 480px) {
-  .tower-intro { grid-template-columns: 39% 1fr }
-  .tower-role { padding: 8px 4px; font-size: 13px }
-  .tower-intro dl > div { padding: 8px; gap: 4px }
+  .tower-role { padding: 6px 4px; font-size: 13px }
+  .tower-intro dl > div { padding: 7px; gap: 4px }
   .tower-intro dt { font-size: 13px }
-  .portrait-link { min-height: 152px }
-  .level-cost { font-size: 14px; padding: 10px; flex-wrap: wrap }
-  .level-cost span { font-size: 13px }
+  .level-cost { font-size: 13px; padding: 9px 10px; flex-wrap: wrap; gap: 4px }
+  .level-cost b { font-size: 14px; margin-left: 2px }
+  .level-extra { padding: 9px 10px; font-size: 13px }
   .level-picker button { font-size: 13px; gap: 2px }
-  .level-facts > div { min-height: 40px }
+  .level-picker { gap: 2px; padding: 3px }
+  .level-facts > div { padding: 9px }
+  .level-facts dd { font-size: 18px; gap: 0 5px }
+  .level-facts dd small { font-size: 12px }
+  #tower-content .level-stats, .level-stats thead { font-size: 13px }
+  #tower-content .guide-scroll table, #tower-content .guide-scroll thead { font-size: 13px }
   .pending { min-width: 0; padding: 7px; font-size: 13px }
   .skin-row > div { gap: 5px }
+}
+@media (max-width: 360px) {
+  .level-picker button span, .paired .stat-label img { display: none }
 }

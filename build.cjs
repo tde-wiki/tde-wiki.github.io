@@ -44,7 +44,12 @@ async function build(browser) {
         compare.querySelector('.comparison-body').innerHTML = '<h2>At placement</h2>' + comparisonTables(false) +
           '<h2>At max level</h2>' + comparisonTables(true);
       }
-      for (const el of html.querySelectorAll('.level-picker, .level-readout, .enemy-tools, .enemy-empty')) el.remove();
+      for (const el of html.querySelectorAll('.level-picker, .level-readout, .compare-controls, .upgrade-difference, .enemy-tools, .enemy-empty')) el.remove();
+      html.querySelector('.level-comparison')?.classList.remove('paired');
+      for (const cell of html.querySelectorAll('.level-stats :is(.selected, [hidden])')) {
+        cell.removeAttribute('class');
+        cell.hidden = false;
+      }
       for (const th of html.querySelectorAll('.enemy-table thead th')) th.textContent = th.querySelector('button').firstChild.data;
       if (!html.querySelector('.stat-toolbar .stat-switch')) html.querySelector('.article-body .stat-toolbar')?.remove();
       // The tables already contain all levels. Expose both upgrade branches as links.
