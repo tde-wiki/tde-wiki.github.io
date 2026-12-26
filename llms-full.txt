@@ -135,32 +135,15 @@ Admin Only
 Tower | Total spent | Damage | Cooldown | Range | HP | DPS
 The Ashen Reaper · Splash damage | $38,700 | 180 | 1.9s | 18 | 1,700 | 94.74
 
-Starter
-
-Striker Starter Free
-Survivalist Starter 250 Tokens
-Anarchist Starter 500 Tokens
-
-Intermediate
-
-Cryotech Intermediate 1,250 Tokens
-Factory Intermediate 2,000 Tokens
-
-Advanced
-
-Sharpshooter Advanced 5,000 Tokens
-
-Elite
-
-Assault Outpost Elite 25,000 Tokens
-
-Unreleased
-
-Orbital Striker Branching upgrades Unreleased
-
-Admin Only
-
-The Ashen Reaper Splash damage Admin Only
+Starter Striker Single target Free
+Starter Survivalist Melee 250 Tokens
+Starter Anarchist Burn damage 500 Tokens
+Intermediate Cryotech Chill and freeze 1,250 Tokens
+Intermediate Factory Income 2,000 Tokens
+Advanced Sharpshooter Long range 5,000 Tokens
+Elite Assault Outpost Unit spawning 25,000 Tokens
+Unreleased Orbital Striker Branching upgrades
+Admin Only The Ashen Reaper Splash damage
 
 ## Anarchist
 https://tde-wiki.github.io/towers/anarchist/

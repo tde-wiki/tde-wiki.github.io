@@ -28,69 +28,124 @@ main:has(.tower-overview) h1 img { display: none }
 }
 .compare[open] { border-bottom: 1px solid var(--line); padding-bottom: 24px }
 .compare .stat-toolbar { margin-top: 18px }
-[data-category] { --tier: #ddd; --shade: #636363 }
-.tower-category { margin-top: 27px }
+[data-category] { --tier: #d3d5df; --shade: #636776 }
 [data-category="Intermediate"] { --tier: #9adeab; --shade: #396648 }
-[data-category="Advanced"] { --tier: #94caff; --shade: #30567d }
+[data-category="Advanced"] { --tier: #ff6262; --shade: #a22631 }
 [data-category="Elite"] { --tier: #e0a3ff; --shade: #6a4088 }
 [data-category="Unreleased"] { --tier: #ffcd7d; --shade: #805c33 }
 [data-category="Admin Only"] { --tier: #ff928a; --shade: #8d3936 }
-#tower-content .tower-category h2 {
-  font-size: 32px;
-  text-align: center;
-  margin: 0 0 21px;
-  color: var(--tier);
-  text-shadow: 0 2px 2px #000, 0 0 4px #000;
+
+.tower-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 24px;
 }
-.tower-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px }
 .tower-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid #47474d;
+  background: #2c2c30;
+}
+.tower-card:hover, .tower-card:focus-visible { border-color: var(--tier); background: #353539 }
+.tower-card:focus-visible { outline-color: var(--tier) }
+
+/* A dotted range plot behind the model. The tier only tints the rings and label. */
+.tower-field, [data-category] .art {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  width: min(150px, calc((100% - 14px) / 2));
-  aspect-ratio: 15 / 22;
-  border: 2px solid var(--tier);
-  border-radius: 11px;
-  text-align: center;
-  line-height: 1.16;
-  color: white;
-  background:
-    linear-gradient(18deg, #0004 19%, transparent 19.3%),
-    linear-gradient(135deg, transparent 33%, #fff1 33.3% 45%, transparent 45.3% 72%, #fff1 72.3%),
-    radial-gradient(ellipse at 50% 55%, #ffffff65, transparent 72%),
-    linear-gradient(180deg, #0004, transparent 62%, #0003), var(--shade);
-  text-shadow: 0 2px 2px #000, 1px 0 2px #000, -1px 0 2px #000, 0 -1px 2px #000;
+  background-color: #1c1d21;
+  background-image: radial-gradient(circle, #ffffff16 1px, transparent 1.2px);
+  background-size: 15px 15px;
+  background-position: center;
 }
-.tower-card:hover, .tower-card:focus-visible { border-color: white; box-shadow: 0 0 10px var(--shade) }
-.tower-card strong { display: block; font-size: 16px; margin: 10px 2px 1px; letter-spacing: -.3px }
-.tower-card small { display: block; font-size: 12px; font-weight: 700; color: var(--tier) }
-.tower-card .portrait {
+.tower-field::before, [data-category] .art::before {
+  content: "";
   position: absolute;
   z-index: -1;
-  width: 134%;
-  height: auto;
-  max-width: none;
+  height: 75%;
+  aspect-ratio: 1;
   left: 50%;
-  bottom: -7%;
-  transform: translateX(-50%);
-  filter: drop-shadow(0 3px 4px #0005);
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--shade) 32%, #24252a);
+  border: 1px solid color-mix(in srgb, var(--tier) 28%, transparent);
+  box-shadow: 0 0 0 17px #ffffff03, 0 0 0 18px color-mix(in srgb, var(--tier) 13%, transparent);
 }
-.tower-card .symbol { width: 66%; bottom: 26%; padding: 0 }
+.tower-field {
+  height: clamp(165px, 16vw, 198px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.tower-field .portrait {
+  position: absolute;
+  width: 100%;
+  height: 108%;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 6px #0008);
+}
+.tower-field .symbol { height: 62% }
+.tower-field small {
+  position: absolute;
+  top: 11px;
+  left: 12px;
+  color: var(--tier);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.tower-field small::before {
+  content: "";
+  height: 7px;
+  width: 7px;
+  background: currentColor;
+  border-radius: 50%;
+}
+.tower-caption {
+  flex: 1;
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr auto;
+  padding: 12px 16px;
+  gap: 1px 6px;
+}
+.tower-caption strong { font-size: 18px; line-height: 1.25 }
+.tower-caption > small { grid-column: 1; color: #c4c4cc; font-size: 14px }
 .unlock { display: flex; align-items: center; gap: 5px }
 .unlock img { width: 1.15em; height: 1.15em }
-.tower-card .unlock { position: absolute; bottom: 9px; left: 8px; font-size: 18px; font-weight: 700 }
-.tower-card .unlock img { filter: drop-shadow(0 2px 2px #0008) }
+.tower-caption .unlock { grid-area: 1/2/3/3; font-weight: 700 }
+@media (max-width: 1050px) {
+  .tower-grid { gap: 12px }
+  .tower-caption { padding: 11px }
+  .tower-caption strong { font-size: 16px }
+  .tower-field { height: 168px; align-items: end }
+  .tower-field .portrait { height: 96%; bottom: -3% }
+  .tower-field::before { top: 58%; height: 65% }
+}
+@media (max-width: 760px) {
+  .tower-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+}
 @media (max-width: 600px) {
-  main:has(.tower-overview) h1, #tower-content .tower-category h2 { font-size: 27px }
+  main:has(.tower-overview) h1 { font-size: 27px }
   .tower-overview { font-size: 14px }
-  .tower-grid { gap: 10px }
-  .tower-category { margin-top: 23px }
-  #tower-content .tower-category h2 { margin-bottom: 14px }
-  .tower-card { width: min(150px, calc((100% - 10px) / 2)) }
+  .tower-grid { gap: 10px; margin-top: 18px }
+  .tower-caption { display: flex; flex-direction: column; align-items: start; padding: 10px }
+  .tower-caption > small { font-size: 13px }
+  .tower-caption .unlock { font-size: 14px; margin-top: 5px }
+  .tower-caption strong { font-size: 15px }
+  .tower-field { height: clamp(135px, 39vw, 172px) }
+  .tower-field small { top: 7px; left: 9px; font-size: 12px }
 }
 @media (max-width: 360px) {
-  .tower-card strong { font-size: 14px }
-  .tower-card .unlock { font-size: 16px }
+  .tower-caption { padding: 8px }
+  .tower-caption strong { font-size: 14px }
 }
 
 /* Tower comparisons and upgrade tables */

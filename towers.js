@@ -54,18 +54,11 @@ function unlockPrice(tower) {
 }
 
 function towerCard(tower) {
-  const subtitle = tower.tokens == null ? tower.role : tower.category;
-  return '<a class="tower-card" href="/towers/' + tower.id + '/">' +
-    '<strong>' + tower.name + '</strong><small>' + subtitle + '</small>' +
-    portrait(tower) + '<span class="unlock">' + unlockPrice(tower) + '</span></a>';
-}
-
-function towerCategory(category) {
-  const towers = towerList.filter(tower => tower.category === category)
-    .sort((a, b) => a.tokens - b.tokens);
-  return '<section class="tower-category" data-category="' + category + '">' +
-    '<h2>' + category + '</h2><div class="tower-grid">' +
-    towers.map(towerCard).join('') + '</div></section>';
+  const price = tower.tokens == null ? '' : '<span class="unlock">' + unlockPrice(tower) + '</span>';
+  return '<a class="tower-card" data-category="' + tower.category + '" href="/towers/' + tower.id + '/">' +
+    '<span class="tower-field">' + portrait(tower) + '<small>' + tower.category + '</small></span>' +
+    '<span class="tower-caption"><strong>' + tower.name + '</strong><small>' + tower.role + '</small>' +
+    price + '</span></a>';
 }
 
 const columns = ['Tower', 'Total spent', 'Damage', 'Cooldown', 'Range', 'HP', 'DPS'];
@@ -130,7 +123,9 @@ function towerIndex(root) {
     '<div class="stat-toolbar"><h2>In-game stats</h2>' +
       switcher('Comparison level', ['Placement', 'Max level'], comparisonMode) + '</div>' +
     '<div class="comparison-body" aria-live="polite"></div></details>' +
-    towerCategories.map(towerCategory).join('');
+    '<div class="tower-grid">' + towerCategories.flatMap(category =>
+      towerList.filter(t => t.category === category).sort((a, b) => a.tokens - b.tokens)
+    ).map(towerCard).join('') + '</div>';
   const buttons = root.querySelectorAll('.stat-switch button');
   function update() {
     const max = comparisonMode === 'Max level';

@@ -161,11 +161,33 @@ function setupComparison(root, indices, totals) {
   return selectLevel;
 }
 
+function towerViews(mastery) {
+  const views = ['Stats', 'Compare'];
+  if (mastery) views.push('Mastery');
+  return '<div class="tower-views" role="group" aria-label="Tower details">' +
+    views.map((view, i) => '<button type="button" aria-controls="tower-' + view.toLowerCase() +
+      '" aria-pressed="' + (i === 0) + '">' + view + '</button>').join('') + '</div>';
+}
+
+function setupViews(root) {
+  const views = root.querySelector('.tower-views');
+  const buttons = views.querySelectorAll('button');
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      const profileBottom = root.querySelector('.portrait-link').getBoundingClientRect().bottom + window.scrollY;
+      for (const tab of buttons) tab.setAttribute('aria-pressed', tab === button);
+      // The view switcher stays reachable even at the bottom of long unit tables.
+      if (window.scrollY > profileBottom) window.scrollTo(0, profileBottom);
+    });
+  }
+}
+
 function towerArticle(root, tower, pathB) {
   const { levels, groups, mastery } = tower;
   const indices = levels.map((_, i) => i).filter(i => !levels[i].endsWith(pathB ? 'A' : 'B'));
   const intro = '<div class="article-lead" data-category="' + tower.category + '">' +
-    towerProfile(tower, indices, pathB) + '<div class="article-body"><p>' + tower.description + '</p>' +
+    towerProfile(tower, indices, pathB) + towerViews(mastery) +
+    '<div class="article-body" id="tower-stats"><p>' + tower.description + '</p>' +
     upgradePanel(tower, indices, pathB) + '</div></div>';
   let tables = Object.entries(groups).map(([title, rows]) => {
     let note = '';
@@ -193,17 +215,19 @@ function towerArticle(root, tower, pathB) {
   if (levels.includes('4B')) {
     tables += '<p class="table-note">Shot DPS covers regular attacks. Average DPS estimates assume continuous fire against one target. Cost per DPS includes the average contribution from Overcharge or the beam.</p>';
   }
-  tables = '<section class="level-comparison"><div class="comparison-heading"><h2 class="full-heading">Compare levels</h2>' +
+  tables = '<section class="level-comparison" id="tower-compare"><div class="comparison-heading"><h2 class="full-heading">Compare levels</h2>' +
     comparisonControls(levels, indices) + '</div><p class="upgrade-difference" aria-live="polite" hidden></p>' + tables + '</section>';
   if (mastery) {
-    tables += '<h2 class="mastery-heading">Mastery</h2><p>The first upgrade costs ' + mastery.start.Modules + ' Modules and ' +
+    tables += '<section id="tower-mastery"><h2 class="mastery-heading">Mastery</h2><p>The first upgrade costs ' + mastery.start.Modules + ' Modules and ' +
       mastery.start.Tokens + ' Tokens. Each row shows the total bonus earned during that stage.</p>' +
       guideTable('Mastery', ['Levels', 'Stat', 'Stage bonus'], mastery.stages);
     if (tower.id === 'sharpshooter') tables += '<p class="table-note">At maximum Mastery, the last round deals 20% more damage and fully pierces resistance.</p>';
+    tables += '</section>';
   }
   root.innerHTML = intro + tables +
     '<p class="game-quote">In-game description · <em>“' + tower.gameDescription + '”</em></p>' +
     '<p class="related"><a href="/towers/">All towers</a></p>';
+  setupViews(root);
   const selectLevel = setupComparison(root, indices, groups.Upgrades['Total spent']);
   const levelButtons = root.querySelectorAll('.level-picker button');
   const renders = skinRenders[tower.id]?.Default;
