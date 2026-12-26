@@ -300,3 +300,52 @@ main:has(.tower-overview) h1 img { display: none }
   #tower-content .duo-results :is(th,td) { font-size: 13px; padding: 10px 4px; line-height: 1.3; overflow-wrap: anywhere }
   #tower-content .duo-results th:first-child { padding-left: 7px; width: 36% }
 }
+
+/* Tower catalog filters */
+.catalog-tools { margin-top: 20px; font-size: 15px }
+.catalog-bar, .catalog-bar label, .catalog-summary { display: flex; align-items: center; gap: 8px }
+.catalog-bar label { margin-left: auto; color: var(--subtle) }
+.catalog-tools :is(select,input), .catalog-bar button {
+  min-width: 0;
+  height: 44px;
+  padding: 0 11px;
+  font: inherit;
+  color: var(--text);
+  background: #303034;
+  border: 1px solid #525256;
+  border-radius: 6px;
+}
+.catalog-bar button { justify-content: center; gap: 7px }
+.catalog-bar .filter-toggle { padding-inline: 15px }
+.catalog-bar .sort-order { width: 44px; padding: 0; flex-shrink: 0 }
+.catalog-bar .sort-order:not(.descending) svg { transform: scaleY(-1) }
+.catalog-bar button:disabled { opacity: .4; cursor: default }
+.catalog-bar button:enabled:hover, .catalog-bar button[aria-expanded=true] { border-color: var(--link); color: var(--link) }
+.filter-toggle span:empty { display: none }
+.filter-toggle span { background: var(--link); border-radius: 50%; min-width: 19px; color: #242025; font-size: 13px; font-weight: 700 }
+#tower-filters { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 12px; margin-top: 14px }
+#tower-filters label { color: #ccc; font-size: 14px }
+#tower-filters :is(select,input) { width: 100%; margin-top: 5px; background: #1d1d20; font-size: 16px }
+.catalog-summary { margin-top: 5px; color: var(--subtle); font-size: 14px; justify-content: space-between; min-height: 34px }
+.catalog-summary button { color: var(--link); padding: 7px 10px }
+.catalog-tools .table-note { margin: 0 0 12px }
+.catalog-tools + .tower-grid { margin-top: 7px }
+.card-metric { padding: 8px 15px; color: #edd2f6; background: #37303b; font-size: 15px; font-weight: 700 }
+@media (max-width: 920px) {
+  #tower-filters { grid-template-columns: repeat(3,minmax(0,1fr)) }
+}
+@media (max-width: 600px) {
+  .catalog-bar { gap: 6px }
+  .catalog-bar label { min-width: 0; flex: 1; font-size: 0; gap: 0 }
+  .catalog-bar select { width: 100%; font-size: 16px; padding-inline: 6px }
+  .catalog-bar .filter-toggle { padding: 0 9px }
+  #tower-filters { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px }
+  #tower-filters label:nth-child(3) { grid-column: span 2 }
+  .card-metric { padding: 7px 9px; font-size: 14px }
+}
+@media (max-width: 385px) {
+  .catalog-bar .filter-toggle svg { display: none }
+  .catalog-bar .filter-toggle { padding: 0 6px; gap: 4px }
+  #tower-filters :is(select,input) { padding-inline: 4px }
+  #tower-filters label { font-size: 13px }
+}

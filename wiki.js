@@ -97,6 +97,75 @@ function showRecent(item) {
   $('#recent').innerHTML = recent.length ? recent.map(link).join('') : '<p>No recent pages.</p>';
 }
 
+const favoriteKey = 'tde.favorites';
+const favoriteMenu = $('#favorites');
+const favoriteButton = $('.favorites > button');
+let canSave = true;
+function readFavorites() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(favoriteKey) || '[]');
+    return saved.filter(page => typeof page?.name === 'string' && typeof page.path === 'string' &&
+      /^\/(?:[a-z0-9-]+\/)*$/.test(page.path));
+  } catch {
+    return [];
+  }
+}
+let favorites = readFavorites();
+
+function showFavorites() {
+  const path = location.pathname.replace(/\/index\.html$/, '/');
+  const saved = favorites.some(page => page.path === path);
+  favoriteButton.classList.toggle('saved', saved);
+  favoriteMenu.innerHTML = '<strong>Favorites</strong>';
+  function toggle(target) {
+    if (favorites.some(page => page.path === target)) {
+      favorites = favorites.filter(page => page.path !== target);
+    } else {
+      favorites.unshift({path, name:$('h1').textContent});
+    }
+    try {
+      localStorage.setItem(favoriteKey, JSON.stringify(favorites));
+      canSave = true;
+    } catch {
+      canSave = false;
+    }
+    showFavorites();
+    (favoriteMenu.querySelector('button') || favoriteButton).focus({preventScroll:true});
+  }
+  if ($('#missing').hidden) {
+    const action = document.createElement('button');
+    action.className = 'save-page';
+    action.innerHTML = '<svg aria-hidden="true"><use href="#star"/></svg>' +
+      (saved ? 'Remove this page' : 'Add this page');
+    action.setAttribute('aria-pressed', saved);
+    action.onclick = () => toggle(path);
+    favoriteMenu.append(action);
+  }
+  for (const page of favorites) {
+    const row = document.createElement('div');
+    const a = document.createElement('a');
+    a.href = page.path;
+    a.textContent = page.name;
+    if (page.path === path) a.setAttribute('aria-current','page');
+    const remove = document.createElement('button');
+    remove.setAttribute('aria-label','Remove ' + page.name + ' from favorites');
+    remove.innerHTML = '<svg aria-hidden="true"><use href="#close"/></svg>';
+    remove.onclick = () => toggle(page.path);
+    row.append(a, remove);
+    favoriteMenu.append(row);
+  }
+  const note = document.createElement('p');
+  note.textContent = !canSave ? 'Storage unavailable. Favorites last until you reload.' :
+    favorites.length ? 'Saved in this browser.' : 'No favorite pages yet.';
+  favoriteMenu.append(note);
+}
+window.addEventListener('storage', event => {
+  if (event.key === favoriteKey || event.key === null) {
+    favorites = readFavorites();
+    showFavorites();
+  }
+});
+
 function setMenu(toggle, open) {
   toggle.setAttribute('aria-expanded', open);
   const target = document.getElementById(toggle.getAttribute('aria-controls'));
@@ -298,7 +367,7 @@ document.addEventListener('keydown', event => {
 
 function dismissOutside(event) {
   if (!event.target.closest('.finder')) closeSearch();
-  if (!event.target.closest('#nav, #mobile, .history')) dismissMenus();
+  if (!event.target.closest('#nav, #mobile, .history, .favorites')) dismissMenus();
 }
 document.addEventListener('pointerdown', dismissOutside);
 document.addEventListener('focusin', dismissOutside);
@@ -444,6 +513,7 @@ function renderPage(move = true) {
   $$('header [aria-current]').forEach(el => el.removeAttribute('aria-current'));
   const current = category || item || (home ? 'home' : 'categories');
   if (!missing) $$('header a[href="' + (home ? '/' : '/' + current + '/') + '"]').forEach(el => el.setAttribute('aria-current', 'page'));
+  showFavorites();
   if (wave) {
     $('.wave-guide h3').focus({ preventScroll: true });
     $('.wave-guide').scrollIntoView();

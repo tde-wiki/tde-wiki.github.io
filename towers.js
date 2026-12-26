@@ -53,12 +53,12 @@ function unlockPrice(tower) {
   return '<img src="/assets/ui/token.png" alt="Tokens" title="Tokens">' + statNumber.format(tower.tokens);
 }
 
-function towerCard(tower) {
+function towerCard(tower, info, branch) {
   const price = tower.tokens == null ? '' : '<span class="unlock">' + unlockPrice(tower) + '</span>';
-  return '<a class="tower-card" data-category="' + tower.category + '" href="/towers/' + tower.id + '/">' +
+  return '<a class="tower-card" data-category="' + tower.category + '" href="/towers/' + tower.id + '/' + branch + '">' +
     '<span class="tower-field">' + portrait(tower) + '<small>' + tower.category + '</small></span>' +
     '<span class="tower-caption"><strong>' + tower.name + '</strong><small>' + tower.role + '</small>' +
-    price + '</span></a>';
+    price + '</span>' + (info ? '<span class="card-metric">' + info + '</span>' : '') + '</a>';
 }
 
 const columns = ['Tower', 'Total spent', 'Damage', 'Cooldown', 'Range', 'HP', 'DPS'];
@@ -112,6 +112,123 @@ function comparisonTables(max) {
     ).join('');
 }
 
+// Sort the cards by a comparable max-level stat. For split upgrades, use the
+// strongest matching shot path and link to that branch.
+function catalogEntry(tower, damage) {
+  const stats = towerStats(tower);
+  const types = stats['Damage type'] || stats['Shot type'];
+  const dps = stats.DPS || stats['Shot DPS'] || stats['Burn DPS'];
+  const cost = stats['Cost per DPS'] || stats['Cost per burn DPS'];
+  const maxLevel = Math.max(...tower.levels.map(Number.parseFloat));
+  const indices = tower.levels.map((_,i) => i).filter(i =>
+    Number.parseFloat(tower.levels[i]) === maxLevel && (!damage || !types || types[i] === damage));
+  if (!indices.length) return null;
+  const specialTypes = stats['Burn DPS'] ? ['Burn','Bombs'] : ['None'];
+  if (!types && damage && !specialTypes.includes(damage)) return null;
+  const i = dps ? indices.sort((a,b) => dps[b] - dps[a])[0] : indices[0];
+  return {tower, level:tower.levels[i], hd:stats['Detection unlock']?.findIndex(Boolean) ?? -1,
+    tokens:tower.tokens, placement:stats.Price[0], total:stats['Total spent'][i],
+    dps:dps?.[i], efficiency:cost?.[i]};
+}
+
+function catalogTools(root) {
+  const form = root.querySelector('.catalog-tools');
+  const select = (name, label, options) => '<label>' + label + '<select name="' + name + '">' +
+    options.map(([key,text]) => '<option value="' + key + '">' + text + '</option>').join('') + '</select></label>';
+  const all = values => [['','All'], ...values.map(value => [value,value])];
+  const budget = (name,label) => '<label>' + label + '<input type="number" inputmode="numeric" name="' +
+    name + '" min="0" placeholder="Any"></label>';
+  form.innerHTML = '<div class="catalog-bar"><button type="button" class="filter-toggle" aria-controls="tower-filters" aria-expanded="false">' +
+    '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg>Filters<span></span></button>' +
+    select('sort','Sort by',[['','Default order'],['tokens','Unlock cost'],['placement','Placement cost'],
+      ['total','Total cost'],['dps','Max-level DPS'],['efficiency','Cost per DPS']]) +
+    '<button type="button" class="sort-order"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4v16m-4-4 4 4 4-4M13 5h8m-8 7h6m-6 7h3"/></svg></button></div>' +
+    '<div id="tower-filters" hidden>' + select('tier','Class',all(towerCategories)) +
+    select('damage','Damage type',all(['Bullet','Melee','Laser','Burn','Bombs','Darkness','None'])) +
+    select('hd','Hidden detection',[['','All'],['yes','Has HD'],['no','No listed HD']]) +
+    budget('tokens','Max tokens') + budget('placement','Max placement ($)') + '</div>' +
+    '<div class="catalog-summary"><span role="status"></span><button type="button">Reset</button></div>' +
+    '<p class="table-note" hidden></p>';
+  const toggle = form.querySelector('.filter-toggle');
+  const panel = form.querySelector('#tower-filters');
+  const direction = form.querySelector('.sort-order');
+  const sort = form.elements.sort;
+  const reset = form.querySelector('.catalog-summary button');
+  const summary = form.querySelector('[role=status]');
+  const note = form.querySelector('.table-note');
+  const params = new URLSearchParams(location.search);
+  const fields = [...form.querySelectorAll('select, input')];
+  for (const field of fields) {
+    const value = params.get(field.name);
+    if (!value) continue;
+    field.value = value;
+    if (!field.validity.valid || !field.value) field.value = '';
+  }
+  let descending = params.has('order') ? params.get('order') === 'desc' : sort.value === 'dps';
+
+  function update(save) {
+    const filters = Object.fromEntries(new FormData(form));
+    for (const name of ['tokens','placement']) {
+      if (!form.elements[name].validity.valid) filters[name] = '';
+    }
+    const {tier, damage, hd, tokens, placement, sort:key} = filters;
+    const active = [tier,damage,hd,tokens,placement].filter(Boolean).length;
+    const cards = towerCategories.flatMap(category => towerList.filter(t => t.category === category)
+      .sort((a,b) => a.tokens - b.tokens)).map(t => catalogEntry(t,damage)).filter(row => row &&
+        (!tier || row.tower.category === tier) && (!hd || (row.hd >= 0) === (hd === 'yes')) &&
+        (!tokens || (row.tokens != null && row.tokens <= Number(tokens))) &&
+        (!placement || row.placement <= Number(placement)));
+    if (key) cards.sort((a,b) => {
+      if (a[key] == null || b[key] == null) return Number(a[key] == null) - Number(b[key] == null);
+      return (a[key] - b[key]) * (descending ? -1 : 1);
+    });
+    toggle.querySelector('span').textContent = active || '';
+    direction.disabled = !key;
+    direction.classList.toggle('descending',descending);
+    direction.title = descending ? 'Descending · Switch to ascending' : 'Ascending · Switch to descending';
+    direction.setAttribute('aria-label',direction.title);
+    summary.textContent = cards.length ? cards.length + ' of ' + towerList.length + ' towers' : 'No matching towers';
+    reset.hidden = !active && !key;
+    note.hidden = !['dps','efficiency'].includes(key);
+    note.textContent = (key === 'efficiency' ? 'Lower cost per DPS is better. ' : '') +
+      'Max level, no buffs. Anarchist uses one burn stack. Orbital Striker uses shot DPS from the strongest matching path.';
+    root.querySelector('.tower-grid').innerHTML = cards.map(row => {
+      const metric = {placement:'Placement',total:'Total spent',dps:'DPS',efficiency:'Cost per DPS'}[key];
+      const branch = row.level.endsWith('B') ? 'b/' : '';
+      const value = row[key] == null ? '—' : (key === 'dps' ? '' : '$') + statNumber.format(row[key]);
+      const info = metric ? metric + (/[AB]$/.test(row.level) ? ' · ' + row.level : '') + ' ' + value :
+        hd === 'yes' ? 'HD at Lv. ' + row.tower.levels[row.hd] : '';
+      return towerCard(row.tower, info, branch);
+    }).join('');
+    if (save) {
+      const url = new URL(location.href);
+      for (const [name,value] of Object.entries(filters)) {
+        if (value) url.searchParams.set(name,value);
+        else url.searchParams.delete(name);
+      }
+      if (key) url.searchParams.set('order',descending ? 'desc' : 'asc');
+      else url.searchParams.delete('order');
+      history.replaceState(history.state,'',url);
+    }
+  }
+  toggle.onclick = () => {
+    panel.hidden = !panel.hidden;
+    toggle.setAttribute('aria-expanded',!panel.hidden);
+  };
+  form.oninput = event => {
+    if (event.target === sort) descending = sort.value === 'dps';
+    update(true);
+  };
+  form.onsubmit = event => event.preventDefault();
+  direction.onclick = () => { descending = !descending; update(true); };
+  reset.onclick = () => { form.reset(); descending = false; update(true); toggle.focus(); };
+  update(false);
+  if (toggle.querySelector('span').textContent) {
+    panel.hidden = false;
+    toggle.setAttribute('aria-expanded',true);
+  }
+}
+
 let comparisonMode = 'Placement';
 
 function towerIndex(root) {
@@ -123,9 +240,8 @@ function towerIndex(root) {
     '<div class="stat-toolbar"><h2>In-game stats</h2>' +
       switcher('Comparison level', ['Placement', 'Max level'], comparisonMode) + '</div>' +
     '<div class="comparison-body" aria-live="polite"></div></details>' +
-    '<div class="tower-grid">' + towerCategories.flatMap(category =>
-      towerList.filter(t => t.category === category).sort((a, b) => a.tokens - b.tokens)
-    ).map(towerCard).join('') + '</div>';
+    '<form class="catalog-tools" aria-label="Filter and sort towers"></form><div class="tower-grid"></div>';
+  catalogTools(root);
   const buttons = root.querySelectorAll('.stat-switch button');
   function update() {
     const max = comparisonMode === 'Max level';

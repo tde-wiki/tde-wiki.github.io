@@ -406,3 +406,30 @@ main:has(#missing:not([hidden])) .heading { margin: 18px 0 8px }
   .lost-links { width: 100%; max-width: 360px; display: grid; grid-template-columns: repeat(2, 1fr) }
   .lost-links a { font-size: 15px; padding-inline: 5px }
 }
+
+/* Saved pages */
+.favorites { position: static }
+.favorites > button { width: 40px; height: 42px; justify-content: center; color: #cecece }
+.favorites > button svg { width: 23px; height: 23px }
+.favorites .saved svg, .save-page[aria-pressed="true"] svg { color: #ffd179; fill: currentColor }
+#favorites { top: 82px; right: 54px; width: min(318px, 94vw); max-height: min(520px, 70dvh); overflow: auto; overscroll-behavior: contain }
+#favorites strong { display: block; padding: 8px 11px }
+#favorites .save-page { padding: 10px 12px; min-height: 44px; width: 100%; background: #43354b; color: #efc5fb; border-radius: 4px }
+#favorites div { display: flex; align-items: center; border-bottom: 1px solid var(--line) }
+#favorites div button { width: 42px; height: 44px; justify-content: center; color: #bbb }
+#favorites button:hover { color: white; background: #48454c }
+#favorites a { flex: 1; min-height: 44px; overflow-wrap: anywhere }
+#favorites p { font-size: 13px; padding: 9px 12px; color: var(--subtle) }
+footer { flex-wrap: wrap; row-gap: 12px }
+.release { flex-basis: 100%; text-align: center; font-size: 14px; color: #c9c6cd; border-bottom: 1px solid #363636; padding-bottom: 13px }
+.release time { color: var(--link); white-space: nowrap; font-weight: 700 }
+@media (max-width: 860px) {
+  .masthead { grid-template-columns: minmax(0, 1fr) repeat(3, auto) }
+  #favorites { top: calc(100% + 6px); right: 0 }
+}
+@media (max-width: 360px) {
+  .brand { font-size: 15px }
+  .brand img { width: 62px }
+  .favorites > button, .history > button, #mobile { width: 36px }
+  .release { font-size: 13px }
+}

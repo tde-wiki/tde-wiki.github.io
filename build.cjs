@@ -36,7 +36,7 @@ async function build(browser) {
       const html = document.documentElement.cloneNode(true);
       const tail = html.querySelector('body').lastChild;
       if (tail.nodeType === Node.TEXT_NODE && !tail.textContent.trim()) tail.remove();
-      for (const el of html.querySelectorAll('#recent, #directory[hidden], #nav .popup')) el.replaceChildren();
+      for (const el of html.querySelectorAll('#recent, #favorites, #directory[hidden], #nav .popup')) el.replaceChildren();
       // Static readers cannot operate the JS switches. Keep both comparisons and the full level tables.
       const compare = html.querySelector('.compare');
       if (compare) {
@@ -44,7 +44,7 @@ async function build(browser) {
         compare.querySelector('.comparison-body').innerHTML = '<h2>At placement</h2>' + comparisonTables(false) +
           '<h2>At max level</h2>' + comparisonTables(true);
       }
-      for (const el of html.querySelectorAll('dialog, .gallery-arrow, .duo-selects, .tower-views, .level-picker, .level-readout, .compare-controls, .upgrade-difference, .enemy-tools, .enemy-empty')) el.remove();
+      for (const el of html.querySelectorAll('.catalog-tools, dialog, .gallery-arrow, .duo-selects, .tower-views, .level-picker, .level-readout, .compare-controls, .upgrade-difference, .enemy-tools, .enemy-empty')) el.remove();
       html.querySelector('.level-comparison')?.classList.remove('paired');
       for (const cell of html.querySelectorAll('.level-stats :is(.selected, [hidden])')) {
         cell.removeAttribute('class');
