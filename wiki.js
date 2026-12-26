@@ -47,9 +47,29 @@ function buildNavigation() {
   });
   $('#nav').innerHTML = '<a href="/">Main Page</a>' + menus.join('') + '<a href="/journal/">Journal</a>';
 
-  const topics = ['units', 'enemies', 'mastery', 'maps', 'skins', 'gamemodes', 'cores', 'waves', 'achievements', 'modifiers'];
-  $('.topics').innerHTML = topics.map(link).join('');
   $('#directory').innerHTML = [...categories, 'journal'].sort().map(link).join('');
+}
+
+function renderHome() {
+  const topics = ['units', 'enemies', 'mastery', 'maps', 'skins', 'gamemodes', 'cores', 'waves', 'achievements', 'modifiers'];
+  $('#index').innerHTML = `
+      <p class="wiki-intro">Tower Defense Elite is a Roblox tower defense game. Compare tower upgrades, check enemy stats and plan for each wave by gamemode.</p>
+      <div class="features">
+        <a href="/towers/">
+          <span class="picture squad" aria-hidden="true">
+            <img class="left" src="/assets/gallery/anarchist/default/1.png" alt="">
+            <img class="right" src="/assets/gallery/survivalist/default/1.png" alt="">
+            <img class="center" src="/assets/gallery/striker/default/1.png" alt="">
+          </span>
+          <span class="caption"><img src="/assets/ui/tower.png" alt="">Towers</span>
+        </a>
+        <a href="/bosses/">
+          <span class="picture boss" aria-hidden="true"><img src="/assets/enemies/the-bastion.png" alt=""></span>
+          <span class="caption"><img src="/assets/ui/boss.png" alt="">Bosses</span>
+        </a>
+      </div>
+      <div class="topics">${topics.map(link).join('')}</div>
+    `;
 }
 
 function readHistory() {
@@ -201,6 +221,8 @@ function renderPage(move = true) {
   dismissMenus();
   resetSearch();
   $('#index').hidden = !home;
+  if (home) renderHome();
+  else $('#index').replaceChildren();
   $('#directory').hidden = !directory;
   const tower = towerPages.get(item);
   const inTowers = item === 'towers' || !!tower;
@@ -221,7 +243,6 @@ function renderPage(move = true) {
   $('.crumbs span').hidden = parent.hidden = directory || item === 'journal';
   $('.switch').hidden = !home;
   const heading = item ? label(item) : directory ? 'All Categories' : 'Tower Defense Elite Wiki';
-  $('h1').innerHTML = item && !tower && !entry ? titleWithIcon(item) : heading;
   const summaries = {
     '': 'Explore Tower Defense Elite on Roblox. Browse tower upgrades, enemies, bosses, gamemodes and wave schedules.',
     categories: 'Browse all Tower Defense Elite Wiki categories, from towers and enemies to gamemodes and waves.',
@@ -240,6 +261,7 @@ function renderPage(move = true) {
     waves: 'Browse every wave by gamemode to see enemy counts, spawn timing, bonuses and boss waves.'
   };
   const suffix = gallery ? ' Gallery' : pathB ? ' · Path B' : wave ? ' · Wave ' + wave : '';
+  $('h1').innerHTML = item && !tower && !entry && !suffix ? titleWithIcon(item) : heading + suffix;
   document.title = (home ? '' : heading + suffix + ' · ') + 'Tower Defense Elite Wiki';
   let description = tower?.description || entry?.about || summaries[route];
   if (entry && !entry.waves && !description.includes(entry.name)) {
@@ -256,6 +278,11 @@ function renderPage(move = true) {
   $('meta[name="description"]').content = description || heading + ' · Tower Defense Elite Wiki';
   const canonical = wave === 1 ? item : gallery && pathB ? item + '/gallery' : route;
   $('link[rel="canonical"]').href = 'https://tde-wiki.github.io/' + (canonical ? canonical + '/' : '');
+  const topic = hash.split('/')[0];
+  const textSection = ['enemies', 'bosses', 'journal'].includes(topic) ? 'enemies' :
+    ['towers', 'skins'].includes(topic) ? 'towers' :
+    ['gamemodes', 'waves'].includes(topic) ? 'waves' : 'guides';
+  $('#plain-text').href = home || directory ? '/llms.txt' : '/text/' + textSection + '.txt';
   showRecent(item);
   $$('header [aria-current]').forEach(el => el.removeAttribute('aria-current'));
   const current = category || item || (home ? 'home' : 'categories');

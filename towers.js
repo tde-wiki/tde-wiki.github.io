@@ -109,6 +109,16 @@ function comparison(towers, title, max) {
     '</tr></thead><tbody>' + rows + '</tbody></table>';
 }
 
+function comparisonTables(max) {
+  return comparison(
+    towerList.filter(t => t.tokens != null), 'Shop towers', max) +
+    '<p class="table-note">Total spent includes placement and upgrades. Anarchist shows burn DPS from one stack to the stack cap.' +
+    (max ? ' Cryotech shows aim time in the cooldown column.' : '') + '</p>' +
+    ['Unreleased', 'Admin Only'].map(category =>
+      '<h3>' + category + '</h3>' + comparison(towerList.filter(t => t.category === category), category, max)
+    ).join('');
+}
+
 let comparisonMode = 'Placement';
 
 function towerIndex(root) {
@@ -125,13 +135,7 @@ function towerIndex(root) {
   function update() {
     const max = comparisonMode === 'Max level';
     buttons.forEach(button => button.setAttribute('aria-pressed', button.textContent === comparisonMode));
-    root.querySelector('.comparison-body').innerHTML = comparison(
-      towerList.filter(t => t.tokens != null), 'Shop towers', max) +
-      '<p class="table-note">Total spent includes placement and upgrades. Anarchist shows burn DPS from one stack to the stack cap.' +
-      (max ? ' Cryotech shows aim time in the cooldown column.' : '') + '</p>' +
-      ['Unreleased', 'Admin Only'].map(category =>
-        '<h3>' + category + '</h3>' + comparison(towerList.filter(t => t.category === category), category, max)
-      ).join('');
+    root.querySelector('.comparison-body').innerHTML = comparisonTables(max);
   }
   buttons.forEach(button => button.addEventListener('click', () => {
     comparisonMode = button.textContent;

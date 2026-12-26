@@ -1,0 +1,1253 @@
+# Tower Defense Elite Wiki — Gamemodes and wave schedules
+
+## Gamemodes
+https://tde-wiki.github.io/gamemodes/
+
+Each gamemode has its own wave schedule and rewards. Difficulty is a property of the map.
+
+Tutorial 10 waves · 1,000 base HP Final boss · Executioner 100 Tokens 60 XP
+Casual 20 waves · 150 base HP Final boss · Executioner 500 Tokens 200 XP
+Standard 30 waves · 200 base HP Final boss · The Bastion 1,200 Tokens 300 XP
+Trial 35 waves · 200 base HP Final boss · Executioner 1,400 Tokens 350 XP
+
+Rewards shown are base victory rewards before bonuses and modifiers.
+
+## Casual
+https://tde-wiki.github.io/gamemodes/casual/
+
+Waves = 20
+Base HP = 150
+Victory = 500 Tokens
+Experience = 200 XP
+Core = Starter
+Speedrun = 10 min
+Prop cost = ×1
+
+Overview
+
+Regular opens the first wave. Later waves introduce hidden enemies, healing potions and explosive groups. The final wave includes a weakened Executioner.
+
+Victory rewards are listed before bonuses and modifiers. Winning within 10 minutes adds a 10% speedrun bonus.
+
+Scheduled enemies
+
+Regular · Swift · Heavy · Faded · Bulky · Alchemist · Plated · Splatter · Executioner
+
+Party scaling
+
+Players | Starting cash | Tower limit | Enemy HP | Bonus pool
+1 | $1,000 | 60 | ×1 | ×1
+2 | $1,000 | 30 | ×1 | ×1.6
+3 | $900 | 20 | ×1.05 | ×2.1
+4 | $800 | 18 | ×1.1 | ×2.4
+5 | $700 | 14 | ×1.15 | ×2.65
+6 | $600 | 10 | ×1.2 | ×2.88
+
+Waves (counts exclude summons and modifiers)
+
+Casual · Wave 1
+
+5 enemies · 25s timer · Base bonus $250 · Skip vote after 7s
+
+Enemy | Count | Delay | Interval | Wave changes
+Regular | 5 | 0s | 0.8s | —
+
+Delays start at the beginning of the wave. The bonus pool is split between players.
+
+Defeat rewards
+
+Rewards between these waves scale gradually from one checkpoint to the next.
+
+Wave | Tokens | XP
+0 | 1 | 1
+4 | 10 | 5
+9 | 50 | 30
+14 | 150 | 90
+19 | 300 | 180
+
+## Casual · Wave 2
+https://tde-wiki.github.io/gamemodes/casual/2/
+
+8 enemies · 25s timer · Base bonus $300 · Skip vote after 7s
+
+Enemy | Count | Delay | Interval | Wave changes
+Regular | 8 | 0s | 0.8s | —
+
+## Casual · Wave 3
+https://tde-wiki.github.io/gamemodes/casual/3/
+
+8 enemies · 30s timer · Base bonus $400 · Skip vote after 10s
+
+Enemy | Count | Delay | Interval | Wave changes
+Regular | 5 | 0s | 0.75s | —
+Swift | 3 | 1s | 1s | —
+
+## Casual · Wave 4
+https://tde-wiki.github.io/gamemodes/casual/4/
+
+14 enemies · 30s timer · Base bonus $500 · Skip vote after 10s
+
+Enemy | Count | Delay | Interval | Wave changes
+Regular | 8 | 0s | 0.7s | —
+Regular | 2 | 0s | 0.7s | Overgrown
+Swift | 4 | 1s | 0.9s | —
+
+## Casual · Wave 5
+https://tde-wiki.github.io/gamemodes/casual/5/
+
+11 enemies · 30s timer · Base bonus $750 · Skip vote after 10s
+
+Enemy | Count | Delay | Interval | Wave changes
+Heavy | 5 | 0s | 1.1s | —
+Regular | 6 | 1.5s | 0.55s | —
+
+## Casual · Wave 6
+https://tde-wiki.github.io/gamemodes/casual/6/
+
+20 enemies · 35s timer · Base bonus $900 · Skip vote after 10s
+
+Enemy | Count | Delay | Interval | Wave changes
+Swift | 5 | 0s | 0.7s | —
+Heavy | 8 | 0.8s | 1s | —
+Regular | 7 | 0.9s | 0.5s | —
+
+## Casual · Wave 7
+https://tde-wiki.github.io/gamemodes/casual/7/
+
+22 enemies · 35s timer · Base bonus $1,000 · Skip vote after 10s
+
+Enemy | Count | Delay | Interval | Wave changes
+Heavy | 12 | 0s | 0.85s | —
+Swift | 8 | 1.2s | 0.6s | —
+Swift | 2 | 1.25s | 0.5s | Overgrown
+
+## Casual · Wave 8
+https://tde-wiki.github.io/gamemodes/casual/8/
+
+10 enemies · 35s timer · Base bonus $1,050 · Skip vote after 10s
+
+Enemy | Count | Delay | Interval | Wave changes
+Swift | 5 | 0s | 0.35s | Overgrown
+Faded | 5 | 1.5s | 1s | HP ×0.75
+
+## Casual · Wave 9
+https://tde-wiki.github.io/gamemodes/casual/9/
+
+10 enemies · 35s timer · Base bonus $1,150 · Skip vote after 10s
+
+Enemy | Count | Delay | Interval | Wave changes
+Heavy | 7 | 0s | 0.7s | Overgrown · Speed ×0.8
+Swift | 3 | 1s | 1s | Overgrown · HP ×2 · Speed ×1.25
+
+## Casual · Wave 10
+https://tde-wiki.github.io/gamemodes/casual/10/
+
+21 enemies · 40s timer · Base bonus $1,750 · Skip vote after 15s
+
+Enemy | Count | Delay | Interval | Wave changes
+Regular | 6 | 0s | 0.7s | Overgrown
+Bulky | 1 | 0s | — | Boss
+Heavy | 6 | 1s | 0.8s | —
+Swift | 8 | 1s | 0.5s | —
+
+## Casual · Wave 11
+https://tde-wiki.github.io/gamemodes/casual/11/
+
+14 enemies · 40s timer · Base bonus $1,500 · Skip vote after 15s
+
+Enemy | Count | Delay | Interval | Wave changes
+Faded | 6 | 0s | 0.8s | HP ×1.25
+Swift | 4 | 1.5s | 0.5s | Overgrown · HP ×2 · Speed ×1.25
+Swift | 4 | 1.5s | 0.5s | Hidden · Overgrown · HP ×3
+
+## Casual · Wave 12
+https://tde-wiki.github.io/gamemodes/casual/12/
+
+8 enemies · 40s timer · Base bonus $1,750 · Skip vote after 15s
+
+Enemy | Count | Delay | Interval | Wave changes
+Bulky | 1 | 0s | — | —
+Heavy | 6 | 1.5s | 0.45s | Overgrown
+Bulky | 1 | 1.5s | — | —
+
+## Casual · Wave 13
+https://tde-wiki.github.io/gamemodes/casual/13/
+
+15 enemies · 45s timer · Base bonus $1,750 · Skip vote after 15s
+
+Enemy | Count | Delay | Interval | Wave changes
+Heavy | 6 | 1s | 0.65s | Overgrown
+Alchemist | 1 | 1s | — | Boss · HP ×0.8
+Heavy | 8 | 1s | 0.65s | Overgrown
+
+## Casual · Wave 14
+https://tde-wiki.github.io/gamemodes/casual/14/
+
+19 enemies · 45s timer · Base bonus $2,000 · Skip vote after 15s
+
+Enemy | Count | Delay | Interval | Wave changes
+Bulky | 1 | 0s | — | —
+Swift | 12 | 1s | 0.4s | —
+Plated | 6 | 1.5s | 0.9s | —
+
+## Casual · Wave 15
+https://tde-wiki.github.io/gamemodes/casual/15/
+
+9 enemies · 50s timer · Base bonus $3,500 · Skip vote after 20s
+
+Enemy | Count | Delay | Interval | Wave changes
+Bulky | 4 | 0s | 0.85s | —
+Splatter | 1 | 0s | — | Boss · Overgrown
+Plated | 4 | 0.45s | 0.35s | —
+
+## Casual · Wave 16
+https://tde-wiki.github.io/gamemodes/casual/16/
+
+25 enemies · 50s timer · Base bonus $5,500 · Skip vote after 20s
+
+Enemy | Count | Delay | Interval | Wave changes
+Alchemist | 1 | 0s | — | —
+Plated | 5 | 0.35s | 0.42s | —
+Plated | 4 | 0.5s | 0.35s | —
+Faded | 8 | 0.5s | 0.22s | —
+Heavy | 6 | 0.7s | 0.28s | —
+Alchemist | 1 | 2.5s | — | —
+
+## Casual · Wave 17
+https://tde-wiki.github.io/gamemodes/casual/17/
+
+22 enemies · 50s timer · Base bonus $8,000 · Skip vote after 20s
+
+Enemy | Count | Delay | Interval | Wave changes
+Splatter | 1 | 0s | — | —
+Plated | 5 | 0.3s | 0.4s | —
+Plated | 5 | 0.4s | 0.35s | —
+Bulky | 1 | 0.6s | — | —
+Bulky | 2 | 0.65s | 0.75s | —
+Faded | 7 | 0.8s | 0.3s | —
+Splatter | 1 | 3.2s | — | —
+
+## Casual · Wave 18
+https://tde-wiki.github.io/gamemodes/casual/18/
+
+30 enemies · 55s timer · Base bonus $12,000 · Skip vote after 20s
+
+Enemy | Count | Delay | Interval | Wave changes
+Alchemist | 2 | 0s | 3s | —
+Plated | 10 | 1s | 0.85s | —
+Faded | 14 | 1s | 0.55s | —
+Bulky | 4 | 1.5s | 1.8s | —
+
+## Casual · Wave 19
+https://tde-wiki.github.io/gamemodes/casual/19/
+
+28 enemies · Clear all enemies · Base bonus $16,000 · Skip vote after 25s
+
+Enemy | Count | Delay | Interval | Wave changes
+Splatter | 1 | 0s | — | —
+Splatter | 1 | 0s | — | —
+Plated | 10 | 1s | 0.85s | —
+Alchemist | 1 | 1s | — | —
+Faded | 10 | 1s | 0.5s | —
+Bulky | 5 | 1.5s | 1s | Overgrown
+
+## Casual · Wave 20
+https://tde-wiki.github.io/gamemodes/casual/20/
+
+37 enemies · Clear all enemies · Base bonus $15,000
+
+Enemy | Count | Delay | Interval | Wave changes
+Plated | 7 | 0s | 0.8s | —
+Bulky | 8 | 1.1s | 0.75s | Overgrown
+Executioner | 1 | 3s | — | Boss
+Heavy | 20 | 3.5s | 0.5s | Overgrown · Speed ×0.75 · HP ×3
+Splatter | 1 | 3.6s | — | HP ×0.35 · Speed ×2
+
+## Standard
+https://tde-wiki.github.io/gamemodes/standard/
+
+Waves = 30
+Base HP = 200
+Victory = 1,200 Tokens
+Experience = 300 XP
+Core = Intermediate
+Speedrun = 10 min
+Prop cost = ×1.5
+
+Overview
+
+Standard starts with Wasted and ends with The Bastion. Expect enemies that attack towers, summon reinforcements or change form.
+
+Victory rewards are listed before bonuses and modifiers. Winning within 10 minutes adds a 10% speedrun bonus.
+
+Scheduled enemies
+
+Wasted · Rapid · Spiky · Abwasted · Scavenger · Slinger · Demon · Ironclad · Dormant · Torcher · Brute · Raider · Delver · Hellspawn · Occultist · Bulwark · Warden · The Bastion
+
+Party scaling
+
+Players | Starting cash | Tower limit | Enemy HP | Bonus pool
+1 | $750 | 60 | ×1 | ×1
+2 | $700 | 30 | ×1 | ×1.6
+3 | $650 | 20 | ×1.05 | ×2.1
+4 | $600 | 18 | ×1.1 | ×2.4
+5 | $500 | 14 | ×1.15 | ×2.65
+6 | $425 | 10 | ×1.2 | ×2.88
+
+Waves (counts exclude summons and modifiers)
+
+Standard · Wave 1
+
+4 enemies · 25s timer · Base bonus $200 · Skip vote after 7s
+
+Enemy | Count | Delay | Interval | Wave changes
+Wasted | 4 | 0s | 0.75s | —
+
+Delays start at the beginning of the wave. The bonus pool is split between players.
+
+Defeat rewards
+
+Rewards between these waves scale gradually from one checkpoint to the next.
+
+Wave | Tokens | XP
+0 | 1 | 1
+4 | 10 | 5
+9 | 50 | 30
+14 | 150 | 90
+19 | 350 | 180
+24 | 700 | 200
+29 | 1,000 | 250
+
+## Standard · Wave 2
+https://tde-wiki.github.io/gamemodes/standard/2/
+
+6 enemies · 25s timer · Base bonus $300 · Skip vote after 7s
+
+Enemy | Count | Delay | Interval | Wave changes
+Wasted | 6 | 0s | 0.75s | —
+
+## Standard · Wave 3
+https://tde-wiki.github.io/gamemodes/standard/3/
+
+8 enemies · 30s timer · Base bonus $400 · Skip vote after 10s
+
+Enemy | Count | Delay | Interval | Wave changes
+Rapid | 1 | 0s | — | —
+Wasted | 6 | 1s | 0.75s | —
+Rapid | 1 | 1s | — | —
+
+## Standard · Wave 4
+https://tde-wiki.github.io/gamemodes/standard/4/
+
+11 enemies · 30s timer · Base bonus $500 · Skip vote after 10s
+
+Enemy | Count | Delay | Interval | Wave changes
+Wasted | 4 | 0s | 0.675s | —
+Rapid | 3 | 0.65s | 0.65s | —
+Wasted | 4 | 0.65s | 0.675s | —
+
+## Standard · Wave 5
+https://tde-wiki.github.io/gamemodes/standard/5/
+
+7 enemies · 30s timer · Base bonus $600 · Skip vote after 10s
+
+Enemy | Count | Delay | Interval | Wave changes
+Wasted | 7 | 0s | 0.7s | Overgrown
+
+## Standard · Wave 6
+https://tde-wiki.github.io/gamemodes/standard/6/
+
+10 enemies · 35s timer · Base bonus $700 · Skip vote after 10s
+
+Enemy | Count | Delay | Interval | Wave changes
+Rapid | 2 | 0s | 0.55s | —
+Spiky | 3 | 0.8s | 1s | —
+Wasted | 5 | 0.9s | 0.6s | —
+
+## Standard · Wave 7
+https://tde-wiki.github.io/gamemodes/standard/7/
+
+9 enemies · 35s timer · Base bonus $800 · Skip vote after 10s
+
+Enemy | Count | Delay | Interval | Wave changes
+Rapid | 9 | 0s | 0.55s | Overgrown
+
+## Standard · Wave 8
+https://tde-wiki.github.io/gamemodes/standard/8/
+
+3 enemies · 35s timer · Base bonus $1,000 · Skip vote after 10s
+
+Enemy | Count | Delay | Interval | Wave changes
+Spiky | 3 | 0s | 0.85s | Hidden · Speed ×0.85
+
+## Standard · Wave 9
+https://tde-wiki.github.io/gamemodes/standard/9/
+
+10 enemies · 50s timer · Base bonus $1,100 · Skip vote after 20s
+
+Enemy | Count | Delay | Interval | Wave changes
+Wasted | 8 | 0s | 0.55s | Overgrown
+Abwasted | 2 | 1s | 1.25s | Boss
+
+## Standard · Wave 10
+https://tde-wiki.github.io/gamemodes/standard/10/
+
+13 enemies · 40s timer · Base bonus $1,200 · Skip vote after 15s
+
+Enemy | Count | Delay | Interval | Wave changes
+Spiky | 8 | 0s | 0.85s | Hidden
+Rapid | 5 | 0.8s | 0.85s | Hidden · Overgrown · HP ×2 · Speed ×1.5
+
+## Standard · Wave 11
+https://tde-wiki.github.io/gamemodes/standard/11/
+
+3 enemies · 40s timer · Base bonus $1,400 · Skip vote after 15s
+
+Enemy | Count | Delay | Interval | Wave changes
+Scavenger | 3 | 0s | 1.15s | HP ×0.75
+
+## Standard · Wave 12
+https://tde-wiki.github.io/gamemodes/standard/12/
+
+7 enemies · 40s timer · Base bonus $1,600 · Skip vote after 15s
+
+Enemy | Count | Delay | Interval | Wave changes
+Scavenger | 1 | 0s | — | HP ×1.25
+Rapid | 3 | 0.8s | 0.85s | Hidden · Overgrown · HP ×8
+Abwasted | 3 | 1s | 1s | —
+
+## Standard · Wave 13
+https://tde-wiki.github.io/gamemodes/standard/13/
+
+12 enemies · 45s timer · Base bonus $2,000 · Skip vote after 15s
+
+Enemy | Count | Delay | Interval | Wave changes
+Spiky | 12 | 0s | 0.45s | Overgrown · HP ×0.8
+
+## Standard · Wave 14
+https://tde-wiki.github.io/gamemodes/standard/14/
+
+6 enemies · 45s timer · Base bonus $2,400 · Skip vote after 15s
+
+Enemy | Count | Delay | Interval | Wave changes
+Abwasted | 3 | 0s | 0.5s | Focus · Overgrown
+Slinger | 3 | 1s | 0.375s | —
+
+## Standard · Wave 15
+https://tde-wiki.github.io/gamemodes/standard/15/
+
+3 enemies · 45s timer · Base bonus $3,000 · Skip vote after 15s
+
+Enemy | Count | Delay | Interval | Wave changes
+Demon | 3 | 0s | 1s | —
+
+## Standard · Wave 16
+https://tde-wiki.github.io/gamemodes/standard/16/
+
+7 enemies · 45s timer · Base bonus $3,500 · Skip vote after 15s
+
+Enemy | Count | Delay | Interval | Wave changes
+Ironclad | 3 | 0s | 0.85s | —
+Scavenger | 4 | 2s | 1.1s | —
+
+## Standard · Wave 17
+https://tde-wiki.github.io/gamemodes/standard/17/
+
+14 enemies · 45s timer · Base bonus $4,000 · Skip vote after 20s
+
+Enemy | Count | Delay | Interval | Wave changes
+Demon | 6 | 0s | 0.75s | —
+Abwasted | 8 | 2s | 0.8s | —
+
+## Standard · Wave 18
+https://tde-wiki.github.io/gamemodes/standard/18/
+
+20 enemies · 50s timer · Base bonus $4,000 · Skip vote after 20s
+
+Enemy | Count | Delay | Interval | Wave changes
+Spiky | 20 | 0s | 0.4s | Overgrown · HP ×1.5 · Speed ×0.85
+
+## Standard · Wave 19
+https://tde-wiki.github.io/gamemodes/standard/19/
+
+17 enemies · 55s timer · Base bonus $5,250 · Skip vote after 20s
+
+Enemy | Count | Delay | Interval | Wave changes
+Demon | 6 | 0s | 0.75s | HP ×1.5
+Ironclad | 3 | 0.5s | 0.8s | —
+Slinger | 8 | 1s | 0.5s | —
+
+## Standard · Wave 20
+https://tde-wiki.github.io/gamemodes/standard/20/
+
+4 enemies · 140s timer · Base bonus $7,500 · Skip vote after 75s
+
+Enemy | Count | Delay | Interval | Wave changes
+Demon | 3 | 0s | 0.8s | HP ×2
+Dormant | 1 | 0.75s | — | Boss
+
+## Standard · Wave 21
+https://tde-wiki.github.io/gamemodes/standard/21/
+
+21 enemies · 55s timer · Base bonus $7,000 · Skip vote after 20s
+
+Enemy | Count | Delay | Interval | Wave changes
+Torcher | 1 | 0s | — | —
+Scavenger | 4 | 0.5s | 0.7s | Hidden
+Scavenger | 4 | 0.5s | 0.7s | Hidden
+Torcher | 1 | 1s | — | —
+Slinger | 11 | 1.75s | 0.45s | Hidden
+
+## Standard · Wave 22
+https://tde-wiki.github.io/gamemodes/standard/22/
+
+7 enemies · 140s timer · Base bonus $10,000 · Skip vote after 40s
+
+Enemy | Count | Delay | Interval | Wave changes
+Demon | 3 | 0s | 0.75s | HP ×1.5
+Rapid | 3 | 0.5s | 0.15s | HP ×3 · Speed ×3
+Brute | 1 | 1s | — | Boss · Overgrown
+
+## Standard · Wave 23
+https://tde-wiki.github.io/gamemodes/standard/23/
+
+7 enemies · 30s timer · Base bonus $12,000 · Skip vote after 10s
+
+Enemy | Count | Delay | Interval | Wave changes
+Raider | 6 | 0s | 0.7s | —
+Dormant | 1 | 2s | — | —
+
+## Standard · Wave 24
+https://tde-wiki.github.io/gamemodes/standard/24/
+
+8 enemies · 80s timer · Base bonus $15,000 · Skip vote after 40s
+
+Enemy | Count | Delay | Interval | Wave changes
+Raider | 1 | 0s | — | —
+Hellspawn | 5 | 1s | 1.3s | —
+Delver | 2 | 2s | 1.8s | Boss
+
+## Standard · Wave 25
+https://tde-wiki.github.io/gamemodes/standard/25/
+
+10 enemies · 270s timer · Base bonus $22,500 · Skip vote after 70s
+
+Enemy | Count | Delay | Interval | Wave changes
+Brute | 1 | 0s | — | —
+Hellspawn | 3 | 1s | 0.9s | —
+Occultist | 1 | 1s | — | Boss · Overgrown
+Hellspawn | 3 | 1s | 0.9s | —
+Dormant | 2 | 1s | 0.9s | —
+
+## Standard · Wave 26
+https://tde-wiki.github.io/gamemodes/standard/26/
+
+13 enemies · 80s timer · Base bonus $27,500 · Skip vote after 40s
+
+Enemy | Count | Delay | Interval | Wave changes
+Brute | 5 | 0s | 2.35s | —
+Dormant | 2 | 1s | 0.9s | —
+Hellspawn | 5 | 1s | 1.3s | —
+Delver | 1 | 2s | — | —
+
+## Standard · Wave 27
+https://tde-wiki.github.io/gamemodes/standard/27/
+
+24 enemies · 80s timer · Base bonus $32,500 · Skip vote after 40s
+
+Enemy | Count | Delay | Interval | Wave changes
+Raider | 10 | 0s | 0.45s | Speed ×1.35
+Brute | 8 | 1s | 1.85s | —
+Hellspawn | 5 | 1s | 1.3s | —
+Delver | 1 | 2s | — | —
+
+## Standard · Wave 28
+https://tde-wiki.github.io/gamemodes/standard/28/
+
+20 enemies · 90s timer · Base bonus $40,000 · Skip vote after 45s
+
+Enemy | Count | Delay | Interval | Wave changes
+Ironclad | 8 | 0s | 0.5s | Overgrown · Speed ×0.9 · HP ×4
+Hellspawn | 5 | 1s | 1.3s | —
+Occultist | 5 | 1s | 1.3s | —
+Delver | 1 | 2s | — | —
+Bulwark | 1 | 2s | — | Boss · Overgrown
+
+## Standard · Wave 29
+https://tde-wiki.github.io/gamemodes/standard/29/
+
+65 enemies · 140s timer · Base bonus $50,000 · Skip vote after 70s
+
+Enemy | Count | Delay | Interval | Wave changes
+Scavenger | 16 | 0s | 0.3s | Overgrown · Hidden · HP ×1.5
+Torcher | 2 | 1s | 0.65s | —
+Hellspawn | 5 | 1s | 1.3s | —
+Brute | 3 | 1s | 2.5s | —
+Torcher | 2 | 1s | 0.65s | —
+Slinger | 30 | 2s | 0.25s | Overgrown · Hidden
+Dormant | 4 | 3s | 0.95s | Overgrown
+Delver | 2 | 3.5s | 1.1s | Overgrown · Speed ×2 · HP ×1.25
+Warden | 1 | 4s | — | Boss · Overgrown
+
+## Standard · Wave 30
+https://tde-wiki.github.io/gamemodes/standard/30/
+
+61 enemies · Clear all enemies · Base bonus $500,000
+
+Enemy | Count | Delay | Interval | Wave changes
+Raider | 8 | 0s | 0.5s | Overgrown · Speed ×1.4 · HP ×1.5
+Hellspawn | 6 | 1s | 1.3s | —
+Occultist | 5 | 1s | 1.3s | —
+Bulwark | 1 | 1.5s | — | —
+Bulwark | 1 | 1.5s | — | —
+Delver | 1 | 2s | — | —
+Warden | 1 | 2s | — | —
+Warden | 1 | 2s | — | —
+Dormant | 3 | 2s | 0.9s | Focus
+The Bastion | 1 | 2.25s | — | —
+Brute | 2 | 2.5s | 2.35s | —
+Occultist | 5 | 3s | 0.95s | Hidden · HP ×0.5
+Scavenger | 20 | 4s | 0.55s | HP ×0.5
+Ironclad | 6 | 5s | 0.65s | Overgrown
+
+## Trial
+https://tde-wiki.github.io/gamemodes/trial/
+
+Waves = 35
+Base HP = 200
+Victory = 1,400 Tokens
+Experience = 350 XP
+Speedrun = 10 min
+Player limit = 3
+Prop cost = ×1
+
+Overview
+
+Trial combines a 35-wave schedule with a challenge that changes the rules. Executioner returns on waves 20, 25, 30 and 35. Up to three players can join.
+
+Victory rewards are listed before bonuses and modifiers. Winning within 10 minutes adds a 10% speedrun bonus.
+
+Scheduled enemies
+
+Regular · Wasted · Swift · Heavy · Rapid · Faded · Mouse · Bulky · Spiky · Plated · Alchemist · Abwasted · Splatter · Scavenger · Executioner · Raider · Flesh Cluster
+
+Party scaling
+
+Players | Starting cash | Tower limit | Enemy HP | Bonus pool
+1 | $1,100 | 60 | ×1 | ×1
+2 | $900 | 30 | ×1.35 | ×1.6
+3 | $800 | 20 | ×1.6 | ×2.1
+
+Waves (counts exclude summons and modifiers)
+
+Trial · Wave 1
+
+3 enemies · 30s timer · Base bonus $250 · Skip vote after 8s
+
+Enemy | Count | Delay | Interval | Wave changes
+Regular | 3 | 0s | 1.3s | —
+
+Delays start at the beginning of the wave. The bonus pool is split between players.
+
+Trial variants
+
+Variants change the match rules. Availability depends on the map.
+
+Fallen Army
+Larger enemy groups arrive with light shields.
+
+Short Circuit
+Towers expire after 120 seconds. Enemy kills pay 75% more to help you rebuild.
+
+Restricted to hidden maps
+
+Sudden Death
+The base has just 1 HP. Every leak ends the match.
+
+Restricted to hidden maps
+
+No Signal
+Enemy health is hidden. Starting on wave 12, all enemies spawn cloaked.
+
+Raw Numbers
+Larger enemy groups face unlimited towers with a lower upgrade cap.
+
+True Army
+Enemies spawn with shields and gain more health each wave.
+
+Restricted to hidden maps
+
+Fast Forward
+Game speed is locked at 3x and enemies move 10% faster.
+
+Tight Budget
+Towers cost 20% more to place and upgrade. Enemies spawn with light shields.
+
+Blind Burn
+Enemy health is hidden. Enemies spawn with light shields and recover health over time.
+
+Deadlock
+Enemy groups spawn together and recover health over time. Tower upgrades are capped.
+
+Speedrun
+Game speed is locked at 3x, but tower placement limits are removed. Place fast and overwhelm the map.
+
+Defeat rewards
+
+Rewards between these waves scale gradually from one checkpoint to the next.
+
+Wave | Tokens | XP
+0 | 1 | 1
+4 | 10 | 5
+9 | 50 | 30
+14 | 150 | 90
+19 | 350 | 180
+24 | 700 | 200
+29 | 1,000 | 250
+34 | 1,100 | 275
+
+## Trial · Wave 2
+https://tde-wiki.github.io/gamemodes/trial/2/
+
+6 enemies · 30s timer · Base bonus $300 · Skip vote after 10s
+
+Enemy | Count | Delay | Interval | Wave changes
+Regular | 5 | 0s | 1s | —
+Wasted | 1 | 1s | — | —
+
+## Trial · Wave 3
+https://tde-wiki.github.io/gamemodes/trial/3/
+
+7 enemies · 35s timer · Base bonus $400 · Skip vote after 12s
+
+Enemy | Count | Delay | Interval | Wave changes
+Regular | 4 | 0s | 0.85s | —
+Swift | 3 | 1s | 1.45s | —
+
+## Trial · Wave 4
+https://tde-wiki.github.io/gamemodes/trial/4/
+
+10 enemies · 40s timer · Base bonus $500 · Skip vote after 15s
+
+Enemy | Count | Delay | Interval | Wave changes
+Regular | 6 | 0s | 0.75s | —
+Swift | 3 | 1s | 1.05s | —
+Wasted | 1 | 1s | — | —
+
+## Trial · Wave 5
+https://tde-wiki.github.io/gamemodes/trial/5/
+
+11 enemies · 55s timer · Base bonus $1,800 · Skip vote after 20s
+
+Enemy | Count | Delay | Interval | Wave changes
+Heavy | 5 | 0s | 1.65s | —
+Regular | 4 | 0.6s | 0.6s | —
+Wasted | 2 | 1.5s | 0.8s | —
+
+## Trial · Wave 6
+https://tde-wiki.github.io/gamemodes/trial/6/
+
+19 enemies · 60s timer · Base bonus $750 · Skip vote after 20s
+
+Enemy | Count | Delay | Interval | Wave changes
+Swift | 5 | 0s | 0.8s | —
+Heavy | 6 | 1s | 1.25s | —
+Regular | 8 | 1s | 0.55s | —
+
+## Trial · Wave 7
+https://tde-wiki.github.io/gamemodes/trial/7/
+
+16 enemies · 65s timer · Base bonus $850 · Skip vote after 22s
+
+Enemy | Count | Delay | Interval | Wave changes
+Heavy | 9 | 0s | 1.05s | —
+Swift | 4 | 0.7s | 0.72s | —
+Rapid | 3 | 1s | 0.9s | —
+
+## Trial · Wave 8
+https://tde-wiki.github.io/gamemodes/trial/8/
+
+16 enemies · 70s timer · Base bonus $950 · Skip vote after 25s
+
+Enemy | Count | Delay | Interval | Wave changes
+Faded | 2 | 0s | 2.3s | —
+Swift | 7 | 1s | 0.7s | —
+Heavy | 7 | 1.5s | 0.92s | —
+
+## Trial · Wave 9
+https://tde-wiki.github.io/gamemodes/trial/9/
+
+23 enemies · 75s timer · Base bonus $1,050 · Skip vote after 25s
+
+Enemy | Count | Delay | Interval | Wave changes
+Heavy | 12 | 0s | 0.88s | —
+Rapid | 6 | 1s | 0.7s | —
+Mouse | 1 | 1s | — | —
+Faded | 4 | 1.5s | 1.15s | —
+
+## Trial · Wave 10
+https://tde-wiki.github.io/gamemodes/trial/10/
+
+21 enemies · 85s timer · Base bonus $4,500 · Skip vote after 30s
+
+Enemy | Count | Delay | Interval | Wave changes
+Bulky | 1 | 0s | — | —
+Swift | 7 | 1s | 0.62s | —
+Spiky | 1 | 1s | — | —
+Heavy | 12 | 2s | 0.85s | —
+
+## Trial · Wave 11
+https://tde-wiki.github.io/gamemodes/trial/11/
+
+15 enemies · 75s timer · Base bonus $1,400 · Skip vote after 25s
+
+Enemy | Count | Delay | Interval | Wave changes
+Faded | 3 | 0s | 1.5s | —
+Plated | 2 | 1s | 1.55s | —
+Heavy | 6 | 1.5s | 0.92s | —
+Faded | 4 | 1.5s | 1s | —
+
+## Trial · Wave 12
+https://tde-wiki.github.io/gamemodes/trial/12/
+
+20 enemies · 80s timer · Base bonus $1,550 · Skip vote after 28s
+
+Enemy | Count | Delay | Interval | Wave changes
+Faded | 8 | 0s | 0.92s | —
+Mouse | 1 | 0.8s | — | —
+Heavy | 8 | 1s | 0.78s | —
+Plated | 3 | 1.5s | 1.7s | —
+
+## Trial · Wave 13
+https://tde-wiki.github.io/gamemodes/trial/13/
+
+18 enemies · 90s timer · Base bonus $1,750 · Skip vote after 30s
+
+Enemy | Count | Delay | Interval | Wave changes
+Alchemist | 1 | 0s | — | —
+Heavy | 8 | 1s | 0.82s | —
+Faded | 5 | 1s | 0.84s | —
+Plated | 4 | 2s | 1.45s | —
+
+## Trial · Wave 14
+https://tde-wiki.github.io/gamemodes/trial/14/
+
+21 enemies · 90s timer · Base bonus $1,900 · Skip vote after 30s
+
+Enemy | Count | Delay | Interval | Wave changes
+Abwasted | 1 | 0s | — | —
+Bulky | 1 | 1s | — | —
+Swift | 9 | 1s | 0.52s | —
+Faded | 7 | 1s | 0.8s | —
+Plated | 3 | 1.5s | 1.4s | —
+
+## Trial · Wave 15
+https://tde-wiki.github.io/gamemodes/trial/15/
+
+11 enemies · 100s timer · Base bonus $7,500 · Skip vote after 26s
+
+Enemy | Count | Delay | Interval | Wave changes
+Splatter | 1 | 0s | — | HP ×0.85
+Plated | 3 | 0.7s | 0.55s | —
+Faded | 4 | 1s | 0.42s | —
+Plated | 2 | 2s | 0.65s | —
+Bulky | 1 | 5.5s | — | —
+
+## Trial · Wave 16
+https://tde-wiki.github.io/gamemodes/trial/16/
+
+20 enemies · 100s timer · Base bonus $2,450 · Skip vote after 24s
+
+Enemy | Count | Delay | Interval | Wave changes
+Alchemist | 1 | 0s | — | —
+Plated | 3 | 0.7s | 0.48s | —
+Heavy | 5 | 0.7s | 0.36s | —
+Faded | 7 | 0.7s | 0.32s | —
+Scavenger | 1 | 1s | — | HP ×0.85
+Plated | 3 | 1.4s | 0.55s | —
+
+## Trial · Wave 17
+https://tde-wiki.github.io/gamemodes/trial/17/
+
+16 enemies · 110s timer · Base bonus $2,800 · Skip vote after 28s
+
+Enemy | Count | Delay | Interval | Wave changes
+Splatter | 1 | 0s | — | HP ×0.85
+Plated | 3 | 0.6s | 0.5s | —
+Plated | 3 | 0.7s | 0.56s | —
+Bulky | 2 | 0.9s | 0.9s | —
+Faded | 6 | 1s | 0.44s | —
+Abwasted | 1 | 2.8s | — | —
+
+## Trial · Wave 18
+https://tde-wiki.github.io/gamemodes/trial/18/
+
+23 enemies · 110s timer · Base bonus $3,100 · Skip vote after 40s
+
+Enemy | Count | Delay | Interval | Wave changes
+Alchemist | 1 | 0s | — | —
+Plated | 8 | 1s | 0.98s | —
+Faded | 10 | 1s | 0.68s | —
+Scavenger | 1 | 1s | — | HP ×0.85
+Bulky | 3 | 1.5s | 1.9s | —
+
+## Trial · Wave 19
+https://tde-wiki.github.io/gamemodes/trial/19/
+
+24 enemies · 120s timer · Base bonus $9,750 · Skip vote after 45s
+
+Enemy | Count | Delay | Interval | Wave changes
+Splatter | 2 | 0s | 3.2s | HP ×0.85
+Alchemist | 1 | 1s | — | —
+Plated | 8 | 1s | 0.98s | —
+Faded | 10 | 1s | 0.68s | —
+Bulky | 3 | 1.5s | 1.9s | —
+
+## Trial · Wave 20
+https://tde-wiki.github.io/gamemodes/trial/20/
+
+24 enemies · Clear all enemies · Base bonus $5,500
+
+Enemy | Count | Delay | Interval | Wave changes
+Plated | 3 | 0s | 1.6s | —
+Swift | 10 | 1s | 0.5s | —
+Plated | 2 | 2s | 1.6s | —
+Executioner | 1 | 3s | — | HP ×0.36 · Heal ×0.15
+Faded | 8 | 3s | 0.9s | —
+
+## Trial · Wave 21
+https://tde-wiki.github.io/gamemodes/trial/21/
+
+28 enemies · 106s timer · Base bonus $3,600 · Skip vote after 38s
+
+Enemy | Count | Delay | Interval | Wave changes
+Scavenger | 3 | 0s | 1.25s | —
+Abwasted | 3 | 0.8s | 1.05s | —
+Plated | 11 | 1s | 0.6s | —
+Rapid | 10 | 1.1s | 0.38s | —
+Raider | 1 | 2s | — | HP ×0.9 · Speed ×0.85
+
+## Trial · Wave 22
+https://tde-wiki.github.io/gamemodes/trial/22/
+
+34 enemies · 105s timer · Base bonus $3,900 · Skip vote after 38s
+
+Enemy | Count | Delay | Interval | Wave changes
+Splatter | 2 | 0s | 2.25s | —
+Flesh Cluster | 9 | 0.6s | 0.35s | —
+Mouse | 9 | 0.6s | 0.48s | —
+Plated | 10 | 1s | 0.65s | —
+Abwasted | 4 | 1.1s | 1s | —
+
+## Trial · Wave 23
+https://tde-wiki.github.io/gamemodes/trial/23/
+
+25 enemies · 110s timer · Base bonus $4,200 · Skip vote after 40s
+
+Enemy | Count | Delay | Interval | Wave changes
+Alchemist | 2 | 0s | 2s | —
+Spiky | 12 | 0.6s | 0.36s | —
+Bulky | 6 | 0.8s | 0.9s | —
+Scavenger | 4 | 0.9s | 1.1s | —
+Raider | 1 | 1.5s | — | Speed ×0.9
+
+## Trial · Wave 24
+https://tde-wiki.github.io/gamemodes/trial/24/
+
+40 enemies · 114s timer · Base bonus $4,600 · Skip vote after 42s
+
+Enemy | Count | Delay | Interval | Wave changes
+Abwasted | 6 | 0s | 0.82s | —
+Plated | 13 | 0.65s | 0.5s | —
+Raider | 2 | 1s | 2s | Speed ×0.9
+Faded | 18 | 1s | 0.37s | —
+Alchemist | 1 | 1s | — | —
+
+## Trial · Wave 25
+https://tde-wiki.github.io/gamemodes/trial/25/
+
+33 enemies · 148s timer · Base bonus $10,000 · Skip vote after 54s
+
+Enemy | Count | Delay | Interval | Wave changes
+Splatter | 1 | 0s | — | —
+Plated | 10 | 0.8s | 0.55s | —
+Rapid | 16 | 0.8s | 0.32s | —
+Raider | 1 | 1s | — | Speed ×0.9
+Scavenger | 4 | 2s | 1.15s | —
+Executioner | 1 | 2.2s | — | HP ×0.63 · Heal ×0.15
+
+## Trial · Wave 26
+https://tde-wiki.github.io/gamemodes/trial/26/
+
+51 enemies · 113s timer · Base bonus $4,900 · Skip vote after 42s
+
+Enemy | Count | Delay | Interval | Wave changes
+Raider | 2 | 0s | 1.7s | Speed ×0.9
+Flesh Cluster | 12 | 0.5s | 0.25s | —
+Plated | 14 | 0.7s | 0.42s | —
+Mouse | 14 | 0.8s | 0.35s | —
+Abwasted | 7 | 0.8s | 0.72s | —
+Splatter | 2 | 1s | 1.9s | —
+
+## Trial · Wave 27
+https://tde-wiki.github.io/gamemodes/trial/27/
+
+51 enemies · 118s timer · Base bonus $5,300 · Skip vote after 44s
+
+Enemy | Count | Delay | Interval | Wave changes
+Scavenger | 5 | 0s | 0.95s | —
+Bulky | 10 | 0.65s | 0.68s | —
+Spiky | 17 | 0.7s | 0.28s | —
+Faded | 15 | 0.75s | 0.35s | —
+Raider | 2 | 0.9s | 1.65s | Speed ×0.9
+Alchemist | 2 | 1s | 1.45s | —
+
+## Trial · Wave 28
+https://tde-wiki.github.io/gamemodes/trial/28/
+
+52 enemies · 120s timer · Base bonus $5,700 · Skip vote after 45s
+
+Enemy | Count | Delay | Interval | Wave changes
+Splatter | 3 | 0s | 1.65s | —
+Rapid | 19 | 0.65s | 0.28s | —
+Alchemist | 2 | 0.65s | 1.55s | —
+Plated | 17 | 0.8s | 0.4s | —
+Abwasted | 8 | 0.8s | 0.68s | —
+Raider | 3 | 1s | 1.5s | Speed ×0.9
+
+## Trial · Wave 29
+https://tde-wiki.github.io/gamemodes/trial/29/
+
+42 enemies · 123s timer · Base bonus $6,100 · Skip vote after 47s
+
+Enemy | Count | Delay | Interval | Wave changes
+Alchemist | 2 | 0s | 1.35s | —
+Faded | 20 | 0.6s | 0.3s | —
+Abwasted | 9 | 0.7s | 0.65s | —
+Raider | 3 | 0.8s | 1.5s | Speed ×0.9
+Scavenger | 5 | 0.8s | 0.85s | —
+Splatter | 3 | 1s | 1.55s | —
+
+## Trial · Wave 30
+https://tde-wiki.github.io/gamemodes/trial/30/
+
+30 enemies · 158s timer · Base bonus $13,500 · Skip vote after 59s
+
+Enemy | Count | Delay | Interval | Wave changes
+Raider | 1 | 0s | — | Speed ×0.9
+Plated | 17 | 0.7s | 0.4s | —
+Scavenger | 6 | 0.9s | 0.85s | —
+Raider | 2 | 1s | 1.5s | Speed ×0.9
+Splatter | 3 | 1.75s | 1.75s | —
+Executioner | 1 | 2s | — | HP ×0.82 · Heal ×0.15
+
+## Trial · Wave 31
+https://tde-wiki.github.io/gamemodes/trial/31/
+
+59 enemies · 124s timer · Base bonus $6,600 · Skip vote after 49s
+
+Enemy | Count | Delay | Interval | Wave changes
+Raider | 4 | 0s | 1.35s | Speed ×0.9
+Faded | 19 | 0.7s | 0.28s | —
+Mouse | 17 | 0.75s | 0.28s | —
+Scavenger | 7 | 0.75s | 0.71s | —
+Abwasted | 9 | 0.8s | 0.62s | —
+Splatter | 3 | 1s | 1.55s | —
+
+## Trial · Wave 32
+https://tde-wiki.github.io/gamemodes/trial/32/
+
+64 enemies · 128s timer · Base bonus $7,000 · Skip vote after 51s
+
+Enemy | Count | Delay | Interval | Wave changes
+Splatter | 4 | 0s | 1.45s | —
+Flesh Cluster | 15 | 0.55s | 0.24s | —
+Plated | 19 | 0.6s | 0.38s | —
+Spiky | 19 | 0.6s | 0.24s | —
+Alchemist | 3 | 0.8s | 1.35s | —
+Raider | 4 | 1s | 1.28s | Speed ×0.9
+
+## Trial · Wave 33
+https://tde-wiki.github.io/gamemodes/trial/33/
+
+61 enemies · 130s timer · Base bonus $7,600 · Skip vote after 53s
+
+Enemy | Count | Delay | Interval | Wave changes
+Bulky | 13 | 0s | 0.58s | —
+Abwasted | 12 | 0.75s | 0.55s | —
+Rapid | 20 | 0.75s | 0.24s | —
+Scavenger | 8 | 0.8s | 0.66s | —
+Splatter | 3 | 0.8s | 1.38s | —
+Raider | 5 | 1s | 1.25s | Speed ×0.9
+
+## Trial · Wave 34
+https://tde-wiki.github.io/gamemodes/trial/34/
+
+57 enemies · 135s timer · Base bonus $8,200 · Skip vote after 56s
+
+Enemy | Count | Delay | Interval | Wave changes
+Raider | 5 | 0s | 1.22s | Speed ×0.9
+Faded | 25 | 0.65s | 0.25s | —
+Abwasted | 12 | 0.8s | 0.53s | —
+Scavenger | 8 | 0.8s | 0.65s | —
+Splatter | 4 | 0.85s | 1.35s | —
+Alchemist | 3 | 1s | 1.22s | —
+
+## Trial · Wave 35
+https://tde-wiki.github.io/gamemodes/trial/35/
+
+46 enemies · Clear all enemies · Base bonus $15,000
+
+Enemy | Count | Delay | Interval | Wave changes
+Raider | 2 | 0s | 1.15s | Speed ×0.9
+Abwasted | 8 | 0.6s | 0.5s | —
+Scavenger | 7 | 0.8s | 0.65s | —
+Plated | 18 | 0.8s | 0.34s | —
+Splatter | 4 | 1s | 1.35s | —
+Raider | 3 | 1s | 1.1s | Speed ×0.9
+Alchemist | 3 | 1.8s | 1.3s | —
+Executioner | 1 | 2.2s | — | HP ×1.06
+
+## Tutorial
+https://tde-wiki.github.io/gamemodes/tutorial/
+
+Waves = 10
+Base HP = 1,000
+Victory = 100 Tokens
+Experience = 60 XP
+
+Overview
+
+Learn to place and upgrade Striker over ten waves. The loadout is fixed. Enemies have no innate traits, shields, resistances, tower attacks or special abilities here.
+
+Victory rewards are listed before bonuses and modifiers.
+
+Scheduled enemies
+
+Regular · Swift · Heavy · Faded · Plated · Bulky · Alchemist · Splatter · Executioner
+
+Starting loadout
+
+Striker · $600 starting cash
+
+Waves (counts exclude summons and modifiers)
+
+Tutorial · Wave 1
+
+9 enemies · Clear all enemies · Base bonus $540
+
+Enemy | Count | Delay | Interval | Wave changes
+Regular | 5 | 0s | 0.95s | —
+Regular | 4 | 1.3s | 0.62s | —
+
+Delays start at the beginning of the wave. The bonus pool is split between players.
+
+Defeat rewards
+
+Rewards between these waves scale gradually from one checkpoint to the next.
+
+Wave | Tokens | XP
+0 | 0 | 0
+4 | 15 | 10
+7 | 35 | 20
+9 | 60 | 35
+
+## Tutorial · Wave 2
+https://tde-wiki.github.io/gamemodes/tutorial/2/
+
+15 enemies · Clear all enemies · Base bonus $530
+
+Enemy | Count | Delay | Interval | Wave changes
+Swift | 5 | 0s | 0.68s | —
+Regular | 6 | 1s | 0.55s | —
+Swift | 4 | 1.25s | 0.39s | —
+
+## Tutorial · Wave 3
+https://tde-wiki.github.io/gamemodes/tutorial/3/
+
+18 enemies · Clear all enemies · Base bonus $600
+
+Enemy | Count | Delay | Interval | Wave changes
+Heavy | 3 | 0s | 1.5s | —
+Swift | 7 | 1.05s | 0.48s | —
+Regular | 8 | 1.8s | 0.42s | —
+
+## Tutorial · Wave 4
+https://tde-wiki.github.io/gamemodes/tutorial/4/
+
+14 enemies · Clear all enemies · Base bonus $675
+
+Enemy | Count | Delay | Interval | Wave changes
+Faded | 6 | 0s | 0.61s | —
+Faded | 5 | 1.55s | 0.53s | —
+Plated | 3 | 1.9s | 1.35s | —
+
+## Tutorial · Wave 5
+https://tde-wiki.github.io/gamemodes/tutorial/5/
+
+16 enemies · Clear all enemies · Base bonus $760
+
+Enemy | Count | Delay | Interval | Wave changes
+Heavy | 4 | 0s | 0.94s | —
+Swift | 8 | 1.3s | 0.35s | —
+Bulky | 1 | 1.55s | — | Boss
+Plated | 3 | 2.1s | 1.2s | —
+
+## Tutorial · Wave 6
+https://tde-wiki.github.io/gamemodes/tutorial/6/
+
+38 enemies · Clear all enemies · Base bonus $820
+
+Enemy | Count | Delay | Interval | Wave changes
+Regular | 12 | 0s | 0.25s | —
+Swift | 11 | 0.45s | 0.29s | —
+Heavy | 7 | 0.95s | 0.7s | —
+Swift | 8 | 1.9s | 0.29s | —
+
+## Tutorial · Wave 7
+https://tde-wiki.github.io/gamemodes/tutorial/7/
+
+24 enemies · Clear all enemies · Base bonus $930
+
+Enemy | Count | Delay | Interval | Wave changes
+Plated | 5 | 0s | 0.77s | —
+Regular | 8 | 0.68s | 0.27s | —
+Faded | 9 | 0.7s | 0.46s | —
+Bulky | 2 | 1.05s | 1.35s | —
+
+## Tutorial · Wave 8
+https://tde-wiki.github.io/gamemodes/tutorial/8/
+
+25 enemies · Clear all enemies · Base bonus $1,030
+
+Enemy | Count | Delay | Interval | Wave changes
+Alchemist | 1 | 0s | — | Boss
+Faded | 8 | 0.55s | 0.44s | —
+Swift | 9 | 0.85s | 0.3s | —
+Alchemist | 1 | 1.1s | — | —
+Heavy | 6 | 1.4s | 0.65s | —
+
+## Tutorial · Wave 9
+https://tde-wiki.github.io/gamemodes/tutorial/9/
+
+34 enemies · Clear all enemies · Base bonus $1,120
+
+Enemy | Count | Delay | Interval | Wave changes
+Swift | 10 | 0s | 0.3s | —
+Faded | 12 | 0.6s | 0.38s | —
+Splatter | 1 | 0.75s | — | Boss
+Plated | 6 | 0.9s | 0.71s | —
+Heavy | 5 | 1.2s | 0.81s | —
+
+## Tutorial · Wave 10
+https://tde-wiki.github.io/gamemodes/tutorial/10/
+
+35 enemies · Clear all enemies · Base bonus $1,200
+
+Enemy | Count | Delay | Interval | Wave changes
+Plated | 4 | 0s | 0.82s | —
+Swift | 12 | 0.6s | 0.32s | —
+Heavy | 4 | 0.65s | 0.69s | —
+Faded | 9 | 0.69s | 0.45s | —
+Executioner | 1 | 1.35s | — | Boss
+Plated | 5 | 1.45s | 0.82s | —

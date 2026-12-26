@@ -1,0 +1,359 @@
+# Tower Defense Elite Wiki — Units, maps, modifiers, Mastery, Cores and achievements
+
+## Achievements
+https://tde-wiki.github.io/achievements/
+
+Complete all 22 achievements to earn 8,600 Tokens, 10 Cores and 3 nametags. Each reward can be claimed once.
+
+Casual
+
+Head Hunter
+Beat Casual.
+
+100 Tokens
+
+Clean Sweep
+Beat Casual without taking base damage.
+
+150 Tokens
+
+One Man Army
+Beat Casual solo.
+
+200 Tokens · Starter Core
+
+Back to Basics
+Beat Casual using only Strikers as a team.
+
+300 Tokens · Intermediate Core
+
+Standard
+
+Castle Crasher
+Beat Standard.
+
+250 Tokens · Starter Core
+
+On a Budget
+Beat Standard with no Factories on the team.
+
+400 Tokens · Intermediate Core
+
+Lone Wolf
+Beat Standard solo.
+
+600 Tokens · Lone Wolf nametag
+
+Untouchable
+Beat Standard without taking base damage.
+
+500 Tokens · Untouchable nametag
+
+Trial
+
+Against the Odds
+Win a Trial.
+
+350 Tokens · Intermediate Core
+
+Three of a Kind
+Win a Trial with a team of three.
+
+300 Tokens
+
+Last Man Standing
+Win a Trial solo.
+
+750 Tokens · Overclocked Core
+
+Any mode
+
+On the Clock
+Earn the speedrun bonus in any mode.
+
+250 Tokens
+
+Progress milestones
+
+Field Notes
+Discover 10 enemies in the journal.
+
+100 Tokens
+
+Know Your Enemy
+Discover 25 enemies in the journal.
+
+250 Tokens · Starter Core
+
+Full Loadout
+Own 5 different towers.
+
+250 Tokens
+
+Groundwork
+Place 100 towers across matches.
+
+200 Tokens
+
+Fortress
+Place 500 towers across matches.
+
+400 Tokens · Intermediate Core
+
+Crowd Control
+Defeat 1,000 enemies as a team.
+
+200 Tokens
+
+War of Attrition
+Defeat 10,000 enemies as a team.
+
+500 Tokens · Intermediate Core
+
+Regular
+Win 10 matches.
+
+300 Tokens
+
+Battle Tested
+Win 50 matches.
+
+750 Tokens · Overclocked Core
+
+Overlord
+Win 100 matches.
+
+1,500 Tokens · Overlord nametag
+
+## Cores
+https://tde-wiki.github.io/cores/
+
+Cores contain tower Modules used for Mastery. A single tower can receive Modules from more than one Core. For example, Factory Modules appear in both Intermediate and Overclocked Cores.
+
+Where to get Cores
+
+Core | Rarity | Victory | Daily reward
+Starter | Common | Casual | Day 3
+Intermediate | Common | Standard | Day 5
+Overclocked | Rare | — | Day 7
+
+Daily rewards
+
+A full seven-day cycle gives 925 Tokens and one of each Core before bonuses.
+
+Day | Tokens | Core
+1 | 50 | —
+2 | 75 | —
+3 | 100 | Starter
+4 | 125 | —
+5 | 150 | Intermediate
+6 | 175 | —
+7 | 250 | Overclocked
+
+Daily rewards become available 24 hours after each claim. After 48 hours without a claim, the cycle resets to day 1.
+
+Starter Core
+
+Achievement rewards include this Core for completing Castle Crasher, One Man Army, Know Your Enemy.
+
+Tower | Modules per drop
+Striker | 4–12
+Survivalist | 4–12
+Anarchist | 4–12
+
+Intermediate Core
+
+Achievement rewards include this Core for completing Against the Odds, Back to Basics, On a Budget, Fortress, War of Attrition.
+
+Tower | Modules per drop
+Cryotech | 4–12
+Factory | 4–12
+
+Overclocked Core
+
+Achievement rewards include this Core for completing Last Man Standing, Battle Tested.
+
+Tower | Modules per drop
+Factory | 8–18
+Anarchist | 8–22
+Assault Outpost | 8–22
+
+The tables cover released towers. Orbital Striker is listed in the Overclocked Core configuration but remains unreleased.
+
+## Maps
+https://tde-wiki.github.io/maps/
+
+Difficulty describes the map. The gamemode determines which enemies appear in each wave.
+
+Map | Difficulty | Path length
+Scorched Desert | Easy | 178 studs
+Pinewood Isles | Normal | 195 studs
+
+Map previews
+
+Scorched Desert Pinewood Isles
+
+## Mastery
+https://tde-wiki.github.io/mastery/
+
+Mastery improves a tower across matches. Each stage adds a bonus over several levels. Earlier bonuses carry over when the next stage begins.
+
+Tower progression
+
+Tower | First upgrade | Stage 1 | Stage 2 | Stage 3
+Striker | 3 Modules, 100 Tokens | Lv. 2–7, Damage +20% | Lv. 8–12, Range +10% | Lv. 13–16, Cooldown -25%
+Survivalist | 3 Modules, 110 Tokens | Lv. 2–10, Cooldown -20% | Lv. 11–15, Damage +20% | Lv. 16–20, HP +50%
+Anarchist | 3 Modules, 150 Tokens | Lv. 2–8, Range +15% | Lv. 9–13, Puddle Duration +50% | Lv. 14–18, Burn Damage +50%
+Cryotech | 4 Modules, 210 Tokens | Lv. 2–7, Range +15% | Lv. 8–12, Chill Duration +30% | Lv. 13–17, Cooldown -15%
+Factory | 4 Modules, 250 Tokens | Lv. 2–6, HP and Range +10% | Lv. 7–11, HP and Range +10% | Lv. 12–15, Income +10%
+Sharpshooter | 3 Modules, 500 Tokens | Lv. 2–9, Damage +10% | Lv. 10, Magazine +1 round | Lv. 11–20, Damage +10%
+Assault Outpost | 6 Modules, 500 Tokens | Lv. 2–8, Unit Damage +15% | Lv. 9–14, Unit HP +25% | Lv. 15–20, Spawn Cooldown -20%
+
+Costs cover the upgrade from level 1 to 2. Percentages show the total gain across each stage. A lower cooldown means less time between attacks or deployments.
+
+How bonuses add up
+
+At Mastery level 7, Striker has gained 20% damage. At level 12 it keeps that damage and gains 10% range. At level 16 its cooldown is also 25% shorter.
+
+## Modifiers
+https://tde-wiki.github.io/modifiers/
+
+Modifiers change the rules of a match. The percentages below apply to final rewards. Availability and values can vary by match.
+
+Lifespan
+Towers expire after 60 seconds. Selling them gives no cash.
+
++44% Final Rewards
+
+Fragile
+The base has 1 HP and can't be healed.
+
++42% Final Rewards
+
+Frail
+Towers have 1 HP.
+
++40% Final Rewards
+
+Mutagen
+Enemies spawn with more HP each wave.
+
++34% Final Rewards
+
+Cloaked
+From wave 5 onward, all enemies are Hidden.
+
++28% Final Rewards
+
+Lowtech
+Towers max out at a lower level.
+
++28% Final Rewards
+
+Inflation
+Placing and upgrading towers costs 50% more.
+
++27% Final Rewards
+
+Immunity
+Enemies ignore status effects.
+
++22% Final Rewards
+
+Stream
+Enemy groups in the same wave can spawn at the same time.
+
++22% Final Rewards
+
+Regen
+Enemies recover 10% of their maximum HP every 2 seconds.
+
++21% Final Rewards
+
+Pillage
+Enemies that reach the base deal half damage to it, destroy a random tower, and hurt all players.
+
++20% Final Rewards
+
+Haste
+Enemies move 25% faster.
+
++18% Final Rewards
+
+Crossroads
+Enemies spawn on every path unless restricted to a single path.
+
++18% Final Rewards
+
+Legion
+More enemies spawn in each wave.
+
++17% Final Rewards
+
+Fortified
+Enemies spawn with extra shield.
+
++17% Final Rewards
+
+Fog
+Hides enemy HP, speed, and damage numbers shown on enemies.
+
++5% Final Rewards
+
+Timelapse
+Game speed is locked at 3x.
+
+-10% Final Rewards
+
+Bounty
+Damaging enemies earns more cash.
+
+-10% Final Rewards
+
+Overflow
+Removes tower placement limits.
+
+-12% Final Rewards
+
+## Units
+https://tde-wiki.github.io/units/
+
+Assault Outpost sends vehicles and infantry along the path toward incoming enemies. The outpost level determines which units deploy and how strong they are.
+
+Deployment cycles
+
+Level | Cycle | Units deployed | Total HP
+Lv. 1 | 20s | 1 × Humvee | 400
+Lv. 2 | 20s | 1 × Humvee, 2 × Soldier | 670
+Lv. 3 | 20s | 1 × Humvee, 1 × Elite Humvee, 2 × Soldier | 1,270
+Lv. 4 | 20s | 1 × Humvee, 1 × Elite Humvee, 2 × Soldier, 1 × Elite Soldier | 1,745
+Lv. 5 | 30s | 2 × Elite Humvee, 1 × Tank, 5 × Elite Soldier | 3,875
+Lv. 6 | 30s | 2 × Elite Humvee, 1 × Elite Tank, 5 × Elite Soldier | 6,700
+
+Each unit type starts two seconds after the previous type. Repeated units of the same type deploy at even intervals. Total HP excludes shields and Vanguard.
+
+Unit stats by outpost level
+
+Unit | Level | HP | Speed | Shot damage | Cooldown | Range
+Humvee | 1 | 400 | 6.4 | — | — | —
+Humvee | 2 | 500 | 6.6 | — | — | —
+Humvee | 3 | 630 | 6.8 | — | — | —
+Humvee | 4 | 800 | 7 | — | — | —
+Elite Humvee | 3 | 420 | 6 | 6 | 0.28s | 17
+Elite Humvee | 4 | 540 | 6.2 | 8 | 0.25s | 19
+Elite Humvee | 5 | 650 | 6.4 | 10 | 0.235s | 21
+Elite Humvee | 6 | 850 | 6.6 | 14 | 0.21s | 23
+Tank | 5 | 1,800 | 3.1 | 20 | 0.25s | 32
+Elite Tank | 6 | 4,000 | 3.3 | 32 | 0.21s | 38
+Soldier | 2 | 85 | 3.1 | 5 | 0.25s | 16
+Soldier | 3 | 110 | 3.2 | 7 | 0.24s | 17
+Soldier | 4 | 140 | 3.3 | 9 | 0.225s | 19
+Elite Soldier | 4 | 125 | 3.4 | 9 | 0.24s | 20
+Elite Soldier | 5 | 155 | 3.5 | 12 | 0.22s | 22
+Elite Soldier | 6 | 200 | 3.6 | 16 | 0.2s | 25
+
+Shot damage covers the primary weapon. Both tanks also fire shells, and the Elite Tank adds rocket salvos. See Assault Outpost for splash damage and weapon cooldowns.
+
+Vanguard
+
+At level 6, press F to buy a Vanguard for $1,500 or take control of the one your outpost already has. Vanguard has 750 HP and a 45-second cooldown. It deploys separately from the regular cycle.

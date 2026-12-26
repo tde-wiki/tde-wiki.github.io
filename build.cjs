@@ -14,6 +14,7 @@ async function build(browser) {
     if (url.origin !== origin || route.request().resourceType() === 'image') return route.abort();
     return route.fulfill({ path: path.join(__dirname, url.pathname === '/' ? 'index.html' : url.pathname) });
   });
+  await page.addInitScript({ path: path.join(__dirname, 'text.js') });
   await page.goto(origin);
   if (errors.length) throw Error(errors.join('\n'));
 
@@ -35,13 +36,23 @@ async function build(browser) {
       const html = document.documentElement.cloneNode(true);
       const tail = html.querySelector('body').lastChild;
       if (tail.nodeType === Node.TEXT_NODE && !tail.textContent.trim()) tail.remove();
-      html.querySelector('#recent').replaceChildren();
-      for (const el of html.querySelectorAll('#directory[hidden], #index[hidden] .topics')) el.replaceChildren();
+      for (const el of html.querySelectorAll('#recent, #directory[hidden], #nav .popup')) el.replaceChildren();
+      // Static readers cannot operate the JS switches. Keep both comparisons and the full level tables.
+      const compare = html.querySelector('.compare');
+      if (compare) {
+        compare.querySelector('.stat-toolbar').remove();
+        compare.querySelector('.comparison-body').innerHTML = '<h2>At placement</h2>' + comparisonTables(false) +
+          '<h2>At max level</h2>' + comparisonTables(true);
+      }
+      for (const el of html.querySelectorAll('.level-picker, .level-readout, .enemy-tools, .enemy-empty')) el.remove();
+      for (const th of html.querySelectorAll('.enemy-table thead th')) th.textContent = th.querySelector('button').firstChild.data;
+      if (!html.querySelector('.stat-toolbar .stat-switch')) html.querySelector('.article-body .stat-toolbar')?.remove();
       // The tables already contain all levels. Expose both upgrade branches as links.
       for (const [i, button] of html.querySelectorAll('[aria-label="Upgrade path"] button').entries()) {
         const a = document.createElement('a');
         a.href = '/towers/orbital-striker/' + (i ? 'b/' : '');
         a.textContent = button.textContent;
+        if (button.getAttribute('aria-pressed') === 'true') a.setAttribute('aria-current', 'page');
         button.replaceWith(a);
       }
       for (const button of html.querySelectorAll('.skin-thumb, .gallery-preview')) {
@@ -63,7 +74,20 @@ async function build(browser) {
         }
       }
       if (url !== '/' && !html.querySelector('#index').hidden) throw Error('Unknown page ' + url);
-      pages.push({ url, index: index && canonical === location.href, html: '<!doctype html>\n' + html.outerHTML + '\n' });
+      // Separate values even in readers that simply strip tags.
+      for (const el of html.querySelectorAll('main tr, main dd, main h2, main h3, main p')) {
+        if (el.nextSibling?.nodeType !== Node.TEXT_NODE) el.after('\n');
+      }
+      for (const el of html.querySelectorAll('main th + *, main td + td, main dd, main a + a, main small, .wave-info span + span')) {
+        if (!/\s$/.test(el.previousSibling?.textContent)) el.before(' ');
+      }
+      const page = { url, index: index && canonical === location.href, html: '<!doctype html>\n' + html.outerHTML + '\n' };
+      if (page.index) {
+        page.title = html.querySelector('h1').textContent;
+        page.file = html.querySelector('#plain-text').pathname;
+        page.text = articleText(html, url);
+      }
+      pages.push(page);
     }
     for (const enemy of enemyCatalog) {
       if (enemyByName.has(enemy.name)) continue;
@@ -72,9 +96,40 @@ async function build(browser) {
           '<meta name="robots" content="noindex,follow"><meta http-equiv="refresh" content="0;url=/enemies/">' +
           '</head><body><a href="/enemies/">Enemies</a></body></html>\n' });
     }
+    const schedules = pages.filter(p => p.index && p.url.startsWith('/gamemodes/') && p.url !== '/gamemodes/');
+    if (schedules.length !== modeList.reduce((sum, mode) => sum + mode.waves.length, 0) ||
+        schedules.some(p => !p.text.includes('Enemy | Count | Delay | Interval'))) {
+      throw Error('Incomplete wave schedules in the text export');
+    }
     return pages;
   }, versions);
   if (errors.length) throw Error(errors.join('\n'));
+  const topics = {
+    towers: 'Towers, upgrades, Mastery and skins',
+    enemies: 'Enemies, bosses and journal rewards',
+    waves: 'Gamemodes and wave schedules',
+    guides: 'Units, maps, modifiers, Mastery, Cores and achievements',
+  };
+  const title = '# Tower Defense Elite Wiki';
+  const directory = [title, '', '> Official wiki for Tower Defense Elite on Roblox.', '',
+    '## Plain text', '', '- [Full wiki](' + origin + '/llms-full.txt)'];
+  const full = [title];
+  fs.mkdirSync(path.join(__dirname, 'text'), { recursive: true });
+  // Order articles by path so numeric wave links stay together, independent of discovery order.
+  const sorted = pages.filter(p => p.index).sort((a, b) => a.url.localeCompare(b.url, 'en', { numeric: true }));
+  for (const [id, label] of Object.entries(topics)) {
+    const file = '/text/' + id + '.txt';
+    const articles = sorted.filter(p => p.file === file && p.text);
+    if (!articles.length) throw Error('Empty text section ' + id);
+    const body = articles.map(p => '## ' + p.title + '\n' + origin + p.url + '\n\n' + p.text).join('\n\n');
+    fs.writeFileSync(path.join(__dirname, file), title + ' — ' + label + '\n\n' + body + '\n');
+    directory.push('- [' + label + '](' + origin + file + ')');
+    full.push(body);
+  }
+  directory.push('', '## Articles', '');
+  for (const p of sorted) directory.push('- [' + p.title + '](' + origin + p.url + ')');
+  fs.writeFileSync(path.join(__dirname, 'llms.txt'), directory.join('\n') + '\n');
+  fs.writeFileSync(path.join(__dirname, 'llms-full.txt'), full.join('\n\n') + '\n');
   const sitemap = [];
   for (const page of pages) {
     const dir = path.join(__dirname, page.url);
